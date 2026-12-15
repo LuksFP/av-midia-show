@@ -1,0 +1,34 @@
+/* Scroll: parallax e scrub ligados à rolagem (o "ScrollTrigger" da casa, sem
+   biblioteca). Usa as propriedades translate/rotate/scale, que compõem com o
+   transform das entradas (movimento.css) e da inclinação no mouse em vez de
+   brigar com eles. Quem escreve as variáveis é o js/scroll.js; "Pausar
+   animações" (.parado) desliga tudo aqui também. */
+
+[data-plx] {
+  translate: var(--plx-x, 0px) var(--plx-y, 0px);
+  rotate: var(--plx-r, 0deg);
+  scale: var(--plx-s, 1);
+}
+.plx-ativo { will-change: translate, rotate, scale; }
+
+/* velocidade da rolagem inclina a logo e as faixas, de leve */
+.topo-logo { rotate: calc(var(--vel, 0) * 2deg); }
+.faixa { rotate: calc(var(--vel, 0) * .35deg); }
+
+/* linha de progresso da seção, desenhada conforme a rolagem atravessa ela */
+.cabeca { position: relative; }
+.cabeca::after {
+  content: ""; position: absolute; left: var(--margem); right: var(--margem);
+  bottom: -20px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--rosa), #fc117600);
+  transform-origin: 0 50%; transform: scaleX(var(--sec-p, 0)); opacity: .75;
+}
+
+/* número da seção ganha brilho quando a seção está no meio da tela */
+.cabeca .num { transition: color .4s, text-shadow .4s; }
+section.sec-ativa .cabeca .num { color: var(--rosa); text-shadow: 0 0 18px #fc117688; }
+
+.parado [data-plx] { translate: none; rotate: none; scale: none; }
+.parado .topo-logo, .parado .faixa { rotate: none; }
+.parado .abertura-texto { opacity: 1 !important; }
+.parado .cabeca::after { transform: scaleX(1); }
