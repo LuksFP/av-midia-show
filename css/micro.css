@@ -31,21 +31,28 @@
 .logo-pecas { position: relative; display: block; width: 132px; aspect-ratio: 700 / 183; transition: transform .5s cubic-bezier(.3,1.6,.5,1); transform-origin: 20% 60%; }
 .topo-logo:hover .logo-pecas { transform: rotate(-4deg) scale(1.04); }
 .logo-peca { position: absolute; inset: 0; width: 100%; height: 100%; }
-.logo-sobe { clip-path: polygon(0 0, 20.5% 0, 30% 100%, 0 100%); animation: logo-sobe .8s cubic-bezier(.2,.9,.25,1) .35s both; }
-.logo-desce { clip-path: polygon(20.5% 0, 52.7% 0, 52.7% 100%, 30% 100%); animation: logo-desce .8s cubic-bezier(.2,.9,.25,1) .35s both; }
-.logo-texto { clip-path: polygon(52.7% 0, 100% 0, 100% 100%, 52.7% 100%); animation: logo-texto .7s cubic-bezier(.2,.9,.25,1) .95s both; }
+.logo-sobe { clip-path: polygon(0 0, 20.5% 0, 30% 100%, 0 100%); animation: logo-sobe 1.15s cubic-bezier(.2,.9,.25,1) .6s both; }
+.logo-desce { clip-path: polygon(20.5% 0, 52.7% 0, 52.7% 100%, 30% 100%); animation: logo-desce 1.15s cubic-bezier(.2,.9,.25,1) .6s both; }
+.logo-texto { clip-path: polygon(52.7% 0, 100% 0, 100% 100%, 52.7% 100%); animation: logo-texto .75s cubic-bezier(.2,.9,.25,1) 1.55s both; }
+/* rodapé: mesma logo, maior, e as setinhas só se encontram quando ele entra na tela */
+.logo-pecas-rodape { width: 170px; }
+.logo-pecas-rodape .logo-sobe, .logo-pecas-rodape .logo-desce { animation-delay: .1s; }
+.logo-pecas-rodape .logo-texto { animation-delay: 1.05s; }
+.logo-pecas-rodape:not(.visto) .logo-peca { animation-play-state: paused; }
 /* com a claquete na tela, a logo espera ela sair (igual à abertura) */
 .intro .logo-peca { animation-play-state: paused; }
+/* a setinha que aponta pra cima VEM DE BAIXO, subindo até o lugar dela */
 @keyframes logo-sobe {
-  0% { transform: translateY(130%); opacity: 0; }
-  55% { opacity: 1; }
-  75% { transform: translateY(-7%); }
+  0% { transform: translateY(240%) rotate(-6deg) scale(.8); opacity: 0; }
+  35% { opacity: 1; }
+  78% { transform: translateY(-10%) rotate(1.5deg) scale(1.03); }
   100% { transform: none; opacity: 1; }
 }
+/* e a que aponta pra baixo VEM DE CIMA, descendo até o lugar dela */
 @keyframes logo-desce {
-  0% { transform: translateY(-130%); opacity: 0; }
-  55% { opacity: 1; }
-  75% { transform: translateY(7%); }
+  0% { transform: translateY(-240%) rotate(6deg) scale(.8); opacity: 0; }
+  35% { opacity: 1; }
+  78% { transform: translateY(10%) rotate(-1.5deg) scale(1.03); }
   100% { transform: none; opacity: 1; }
 }
 @keyframes logo-texto {
