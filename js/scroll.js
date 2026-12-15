@@ -1,0 +1,122 @@
+// Parallax e scrub ligados à rolagem, no estilo ScrollTrigger mas sem
+// biblioteca: cada alvo tem um progresso 0→1 conforme atravessa a tela e o
+// movimento persegue esse progresso com atraso (scrub suave). Só escreve
+// variáveis CSS (translate/rotate/scale compõem com as entradas existentes).
+// Medidas fora do laço, laço só com alvo perto da tela, e "Pausar animações"
+// (.parado) desliga tudo.
+(() => {
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const html = document.documentElement;
+  const parado = () => html.classList.contains("parado");
+  const fator = () => (innerWidth < 760 ? 0.55 : 1); // celular: metade do caminho
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+
+  const itens = [];
+  const registrar = (sel, cfg) => $$(sel).forEach((el, i) => {
+    const c = typeof cfg === "function" ? cfg(i) : cfg;
+    el.dataset.plx = "";
+    itens.push({ el, ...c, cur: null, top: 0, alt: 1, ativo: false, aplicadoY: 0, aplicadoS: 1 });
+  });
+  const alt = (i, v) => (i % 2 ? -v : v); // vizinhos em sentidos opostos = profundidade
+
+  registrar(".visor video", { y: -42, s: 1.18 });                    // vídeo anda dentro da moldura
+  registrar(".cabeca .num", { y: -54, r: 7 });                        // número da seção flutua e gira
+  registrar(".cabeca h2", { x: 38 });                                 // título deriva de lado
+  registrar(".peca img, .peca video", (i) => ({ y: alt(i, 34), r: alt(i, 1.1) }));
+  registrar(".clientes-grade img", (i) => ({ y: alt(i, 11) }));       // logos em duas velocidades
+  registrar(".servicos-lista li h3", (i) => ({ x: alt(i, 22) }));
+  registrar(".demo-ficha", { y: 26, r: -0.8 });                       // ficha e monitor em sentidos opostos
+  registrar(".demo-monitor", { y: -38, r: 0.8 });
+  registrar(".ingresso, .plano", (i) => ({ y: alt(i, 28), r: alt(i, 1) }));
+  registrar(".socio img", { y: -46, s0: 1.05, s1: 1 });
+  registrar(".equipe img", (i) => ({ y: alt(i, 30) }));
+  registrar(".orcamento-texto", { y: -32 });
+  registrar(".final h2", { y: -34, s0: 0.92, s1: 1.04 });             // frase final cresce ao chegar
+  registrar(".rodape > img", { y: -18 });
+
+  const hero = document.querySelector(".abertura-texto");
+  if (hero) hero.dataset.plx = "";
+  const secoes = $$("main > section").map((el) => ({ el, top: 0, alt: 1, ativo: false }));
+
+  // ---------- medidas (fora do laço de rolagem) ----------
+  const medir = () => {
+    const y = window.AV?.sy ?? scrollY;
+    itens.forEach((o) => {
+      const r = o.el.getBoundingClientRect();
+      o.top = r.top + y - o.aplicadoY;          // desconta o parallax já aplicado
+      o.alt = Math.max(1, r.height / (o.aplicadoS || 1));
+    });
+    secoes.forEach((o) => {
+      const r = o.el.getBoundingClientRect();
+      o.top = r.top + y; o.alt = Math.max(1, r.height);
+    });
+  };
+
+  // ---------- laço com scrub suave ----------
+  let rodando = false, ultY = window.AV?.sy ?? scrollY, vel = 0;
+  const aplicar = (o, p) => {
+    const f = fator(), meio = p - 0.5;
+    const y = (o.y || 0) * meio * 2 * f, x = (o.x || 0) * meio * 2 * f;
+    const r = (o.r || 0) * meio * 2 * f;
+    const s = o.s ?? ((o.s0 ?? 1) + ((o.s1 ?? 1) - (o.s0 ?? 1)) * p);
+    if (Math.abs(y - o.aplicadoY) < 0.05 && Math.abs(s - o.aplicadoS) < 0.0005 && o.cur !== null) return;
+    o.aplicadoY = y; o.aplicadoS = s;
+    o.el.style.setProperty("--plx-y", `${y.toFixed(1)}px`);
+    o.el.style.setProperty("--plx-x", `${x.toFixed(1)}px`);
+    o.el.style.setProperty("--plx-r", `${r.toFixed(2)}deg`);
+    o.el.style.setProperty("--plx-s", s.toFixed(4));
+  };
+  const quadro = () => {
+    const y = window.AV?.sy ?? scrollY, vh = innerHeight;
+    let mexendo = false;
+    if (!parado()) {
+      itens.forEach((o) => {
+        if (!o.ativo) return;
+        const alvo = clamp((vh - (o.top - y)) / (vh + o.alt));
+        o.cur = o.cur === null ? alvo : o.cur + (alvo - o.cur) * 0.14;
+        if (Math.abs(alvo - o.cur) > 0.0008) mexendo = true; else o.cur = alvo;
+        aplicar(o, o.cur);
+      });
+      secoes.forEach((o) => {
+        if (!o.ativo) return;
+        const p = clamp((y + vh * 0.85 - o.top) / o.alt);
+        o.el.style.setProperty("--sec-p", p.toFixed(4));
+        o.el.classList.toggle("sec-ativa", y + vh * 0.5 > o.top && y + vh * 0.5 < o.top + o.alt);
+      });
+      if (hero) {
+        const p = clamp(y / (vh * 0.9));
+        hero.style.setProperty("--plx-y", `${(p * 92 * fator()).toFixed(1)}px`);
+        hero.style.opacity = (1 - p * 0.85).toFixed(3);
+      }
+      // velocidade da rolagem (decai sozinha) inclina logo e faixas via --vel
+      vel += (Math.max(-1, Math.min(1, (y - ultY) / 55)) - vel) * 0.18;
+      if (Math.abs(vel) > 0.004) mexendo = true; else vel = 0;
+      html.style.setProperty("--vel", vel.toFixed(3));
+    }
+    ultY = y;
+    rodando = mexendo;
+    if (rodando) requestAnimationFrame(quadro);
+  };
+  const acordar = () => { if (!rodando && !parado()) { rodando = true; requestAnimationFrame(quadro); } };
+
+  const vigia = new IntersectionObserver((es) => es.forEach((e) => {
+    const o = itens.find((i) => i.el === e.target) || secoes.find((i) => i.el === e.target);
+    if (!o) return;
+    o.ativo = e.isIntersecting;
+    e.target.classList.toggle("plx-ativo", e.isIntersecting);
+    if (e.isIntersecting) acordar();
+  }), { rootMargin: "25% 0px 25% 0px" });
+  itens.forEach((o) => vigia.observe(o.el));
+  secoes.forEach((o) => vigia.observe(o.el));
+
+  let espera;
+  new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(() => { medir(); acordar(); }, 140); }).observe(document.body);
+  addEventListener("scroll", acordar, { passive: true });
+  addEventListener("resize", () => { medir(); acordar(); });
+  addEventListener("load", () => { medir(); acordar(); });
+  // ligar/desligar "Pausar animações" no meio da rolagem
+  new MutationObserver(() => { if (parado()) html.style.setProperty("--vel", "0"); else { medir(); acordar(); } })
+    .observe(html, { attributes: true, attributeFilter: ["class"] });
+  medir();
+  acordar();
+})();
