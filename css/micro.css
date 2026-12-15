@@ -259,3 +259,24 @@
 .foguete.decola svg { transform: translateY(-110vh); transition: transform .9s cubic-bezier(.6,0,.9,.4); }
 .foguete.decola .chama { transform: scaleY(1.4); }
 .foguete.volta svg { transform: translateY(40px); opacity: 0; transition: none; }
+
+/* passar o mouse / tocar na logo repete a animação das setinhas */
+.topo-logo:hover .logo-sobe { animation: logo-sobe2 1.15s cubic-bezier(.2,.9,.25,1) both; }
+.topo-logo:hover .logo-desce { animation: logo-desce2 1.15s cubic-bezier(.2,.9,.25,1) both; }
+.topo-logo:hover .logo-texto { animation: logo-texto2 .75s cubic-bezier(.2,.9,.25,1) .95s both; }
+@keyframes logo-sobe2 {
+  0% { transform: translateY(240%) rotate(-6deg) scale(.8); opacity: 0; }
+  35% { opacity: 1; }
+  78% { transform: translateY(-10%) rotate(1.5deg) scale(1.03); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes logo-desce2 {
+  0% { transform: translateY(-240%) rotate(6deg) scale(.8); opacity: 0; }
+  35% { opacity: 1; }
+  78% { transform: translateY(10%) rotate(-1.5deg) scale(1.03); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes logo-texto2 {
+  0% { transform: translateX(26px) scale(.94); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
