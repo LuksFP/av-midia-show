@@ -1,0 +1,85 @@
+/* 3ª rodada: claquete de entrada, portfólio preso, pacotes subindo como folha,
+   prévia dos serviços no cursor, brilho nos ingressos, rolagem suave. */
+
+/* ---------- Claquete ---------- */
+.claquete { display: none; }
+.intro .claquete {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 100;
+  background: var(--tinta); transition: clip-path .9s cubic-bezier(.76, 0, .24, 1);
+  clip-path: inset(0 0 0 0 round 0);
+}
+.intro body { overflow: hidden; }
+.claquete.sai { clip-path: inset(0 0 100% 0 round 0 0 48px 48px); }
+.claquete-peca { width: min(440px, 78vw); position: relative; animation: aparecer .4s both; }
+.claquete-haste, .claquete-base {
+  height: 46px; border-radius: 10px 10px 4px 4px;
+  background: repeating-linear-gradient(-55deg, #fff 0 26px, var(--tinta) 26px 52px);
+  border: 3px solid #fff;
+}
+.claquete-haste { transform-origin: 6px 100%; transform: rotate(-24deg); transition: transform .16s cubic-bezier(.5, 0, .9, .4); }
+.claquete.bate .claquete-haste { transform: rotate(0deg); }
+.claquete-base { border-radius: 4px; margin-top: 4px; background: repeating-linear-gradient(55deg, var(--rosa) 0 26px, var(--tinta) 26px 52px); border-color: var(--rosa); }
+.claquete-quadro {
+  border: 3px solid #fff; border-top: 0; border-radius: 0 0 14px 14px; padding: 22px 20px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+  font: 13px var(--mono); color: var(--cinza); text-transform: uppercase;
+}
+.claquete-quadro b { display: block; font: 700 clamp(48px, 9vw, 76px)/1 var(--display); color: #fff; margin-top: 8px; }
+.claquete-quadro span:last-child { text-align: right; }
+.claquete-quadro span:first-child { color: #fff; }
+.claquete-rec { position: absolute; top: 26px; left: var(--margem); font: 13px var(--mono); display: flex; gap: 8px; align-items: center; color: var(--cinza); }
+.claquete-rec i { width: 9px; height: 9px; border-radius: 50%; background: var(--rosa); animation: piscar 1s steps(2) infinite; }
+.claquete.bate .claquete-peca { animation: tranco .25s; }
+@keyframes tranco { 40% { transform: translateY(5px) scale(.99); } }
+
+/* a abertura espera a claquete sair */
+.intro .abertura-titulo span, .intro .abertura-sub, .intro .abertura-acoes, .intro .visor { animation-play-state: paused; }
+
+/* ---------- Portfólio preso (só computador; o JS liga a classe) ---------- */
+.portfolio.preso { padding: 0; }
+.preso .portfolio-preso { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 64px; }
+.preso .cabeca { margin-bottom: 28px; }
+.preso .cabeca h2 { font-size: clamp(36px, 4vw, 66px); }
+.preso .rolo { overflow: visible; padding-bottom: 0; will-change: transform; scroll-snap-type: none; }
+.preso .peca { flex-basis: clamp(160px, calc((100vh - 440px) * .5625), 300px); }
+.preso .peca:nth-child(even) { margin-top: 24px; }
+.preso .peca:not(.peca-video) { flex-basis: clamp(190px, calc((100vh - 440px) * .8), 380px); }
+.preso .peca figcaption { margin-top: 8px; }
+.preso .rolo-setas { display: none; }
+.portfolio-barra { display: none; }
+.preso .portfolio-barra { display: block; margin: 26px var(--margem) 0; height: 3px; background: var(--linha); border-radius: 3px; overflow: hidden; }
+.preso .portfolio-barra i { display: block; height: 100%; background: var(--rosa); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; border-radius: 3px; }
+
+/* ---------- Pacotes sobem como folha ---------- */
+.pacotes { background: transparent; isolation: isolate; }
+.pacotes-folha {
+  position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; right: 0;
+  background: var(--papel); pointer-events: none;
+}
+
+/* ---------- Ingressos: brilho e inclinação ---------- */
+.js .pacotes .ingresso.visto {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  transition: opacity .9s var(--mola), transform .45s var(--mola);
+}
+.ingresso::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, #ffffff3a 48%, transparent 60%);
+  transform: translateX(-110%); transition: transform 0s;
+}
+.ingresso:hover::after { transform: translateX(110%); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+
+/* ---------- Prévia dos serviços seguindo o cursor ---------- */
+.previa {
+  position: fixed; left: 0; top: 0; z-index: 35; pointer-events: none;
+  width: 230px; aspect-ratio: 4 / 5; border-radius: var(--raio); overflow: hidden;
+  opacity: 0; transition: opacity .3s; box-shadow: 0 20px 50px #000a; will-change: transform;
+}
+.previa.on { opacity: 1; }
+.previa img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: none) { .previa { display: none; } }
+
+/* Rolagem suave: o Lenis cuida, o CSS não pode brigar */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }

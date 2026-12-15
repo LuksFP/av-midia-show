@@ -1,0 +1,113 @@
+/* Mídia Show — base.
+   Clash Display é a fonte que eles já usavam no Framer: mantém a marca.
+   Hanken Grotesk no texto corrido (a Clash cansa em parágrafo), DM Mono só nos
+   números de seção e no timecode, que vêm da linguagem de estúdio (REC, take). */
+@font-face { font-family: "Clash"; src: url(../fonts/clash-1.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Clash"; src: url(../fonts/clash-2.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Clash"; src: url(../fonts/clash-3.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Hanken"; src: url(../fonts/hanken.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Mono"; src: url(../fonts/dmmono.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --tinta: #0b0b0c;
+  --tinta-2: #161518;
+  --linha: #2a282d;
+  --papel: #f3efe8;
+  --rosa: #fc1176;          /* o magenta da logo */
+  --rosa-escuro: #c70a5b;
+  --cinza: #a29fa6;
+  --raio: 18px;            /* fotos, cards, formulário */
+  --raio-p: 11px;          /* botões, campos, selos */
+  --margem: clamp(18px, 4.2vw, 64px);
+  --display: "Clash", "Arial Narrow", sans-serif;
+  --texto: "Hanken", system-ui, sans-serif;
+  --mono: "Mono", ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0; background: var(--tinta); color: #f4f2f5;
+  font: 400 17px/1.55 var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; line-height: .95; letter-spacing: -.01em; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
+.rosa { color: var(--rosa); }
+
+/* Botões: canto quase reto, texto preto no rosa (contraste 5,3:1, melhor que branco) */
+.botao {
+  display: inline-flex; align-items: center; gap: .5em;
+  padding: 15px 22px 14px; border-radius: var(--raio-p); border: 0;
+  font: 600 15px/1 var(--display); letter-spacing: .02em; text-decoration: none;
+  transition: transform .18s, background-color .18s, box-shadow .18s;
+}
+.botao-rosa { background: var(--rosa); color: #0b0b0c; box-shadow: 4px 4px 0 #fff0; }
+.botao-rosa:hover { transform: translate(-3px, -3px); box-shadow: 3px 3px 0 #fff; }
+.botao-rosa:active { transform: none; box-shadow: none; }
+.botao-linha { color: #fff; box-shadow: inset 0 0 0 1.5px #ffffff55; }
+.botao-linha:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+.botao-preto { background: var(--tinta); color: #fff; }
+.botao-preto:hover { background: #000; transform: translateY(-2px); }
+
+/* Topo */
+.topo {
+  position: fixed; inset: 0 0 auto; z-index: 40;
+  display: flex; align-items: center; gap: 28px;
+  padding: 14px var(--margem);
+  transition: background-color .3s, padding .3s;
+}
+.topo.cheio { background: #0b0b0cf2; padding-block: 10px; box-shadow: 0 1px 0 var(--linha); }
+.topo-logo img { width: 132px; height: auto; }
+.topo-nav { display: flex; gap: 24px; margin-left: auto; }
+.topo-nav a { text-decoration: none; font: 500 15px var(--display); color: #e9e6ec; position: relative; }
+.topo-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 2px; background: var(--rosa); transition: right .25s; }
+.topo-nav a:hover::after, .topo-nav a.ativo::after { right: 0; }
+.topo-rec { font: 13px var(--mono); color: var(--cinza); display: flex; align-items: center; gap: 7px; min-width: 150px; }
+.topo-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); animation: piscar 1.2s steps(2) infinite; }
+.topo-cta { padding: 11px 16px 10px; }
+.topo-abrir { display: none; }
+@keyframes piscar { 50% { opacity: .15; } }
+
+/* Cabeça de seção: número fora da coluna do título, na margem */
+.cabeca {
+  display: grid; grid-template-columns: minmax(48px, 7vw) minmax(0, 1fr) minmax(0, .8fr);
+  gap: 10px 28px; align-items: end;
+  padding: 0 var(--margem); margin-bottom: clamp(32px, 5vw, 64px);
+}
+.num { font: 14px var(--mono); color: var(--rosa); align-self: start; padding-top: .7em; }
+.cabeca h2 { font-size: clamp(38px, 5vw, 84px); text-transform: uppercase; }
+.cabeca p { color: var(--cinza); max-width: 38ch; }
+.cabeca p a { color: #fff; }
+
+@media (max-width: 1020px) {
+  .topo-rec { display: none; }
+  .topo-nav { gap: 18px; }
+}
+@media (max-width: 860px) {
+  .topo { gap: 12px; }
+  .topo-abrir { display: block; margin-left: auto; background: none; border: 1.5px solid #ffffff44; border-radius: var(--raio-p); padding: 9px 13px; font: 600 14px var(--display); }
+  .topo-nav {
+    position: fixed; inset: 0 0 auto; top: 0; z-index: -1;
+    flex-direction: column; gap: 0; padding: 84px var(--margem) 28px;
+    background: var(--tinta); border-bottom: 2px solid var(--rosa);
+    transform: translateY(-105%); transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .topo-nav a { font-size: 30px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+  .topo-nav a::after { display: none; }
+  .topo.aberto .topo-nav { transform: none; }
+  .cabeca { grid-template-columns: 1fr; }
+  .cabeca .num { padding: 0; }
+}
+@media (max-width: 420px) { .topo-cta { display: none; } }
+
+/* "Menos movimento" desliga só o que balança a tela (rolagem suave e paralaxe do visor).
+   Entradas, hover e REC piscando continuam: muito celular em economia de bateria cai aqui. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

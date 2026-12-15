@@ -1,0 +1,7 @@
+.vercel
+node_modules
+.env*
+crm/
+api/
+package.json
+package-lock.json

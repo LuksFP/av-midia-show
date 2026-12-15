@@ -1,0 +1,230 @@
+/* Micro-interações: o que responde ao toque e ao mouse, na linguagem de estúdio/ingresso.
+   Botão com texto que rola e onda de som no clique, abas com pílula que desliza,
+   dúvidas que abrem com altura, carimbo no ingresso, confete de canhoto no cupom,
+   luz que segue o mouse nos planos e campos que confirmam quando estão certos. */
+
+/* ---------- Botões ---------- */
+.botao { position: relative; overflow: hidden; isolation: isolate; translate: var(--ima-x, 0) var(--ima-y, 0); }
+.botao.ima { transition: transform .18s, background-color .18s, box-shadow .18s, translate .5s cubic-bezier(.2,.9,.3,1.4); }
+.rola { display: inline-block; position: relative; overflow: hidden; vertical-align: top; line-height: 1.15; padding-block: .02em; }
+.rola > span { display: block; transition: transform .38s cubic-bezier(.45,0,.1,1); }
+.rola::after {
+  content: attr(data-t); position: absolute; left: 0; top: 0; width: 100%; white-space: nowrap;
+  transform: translateY(110%); transition: transform .38s cubic-bezier(.45,0,.1,1);
+}
+.botao:hover .rola > span, .botao:focus-visible .rola > span { transform: translateY(-110%); }
+.botao:hover .rola::after, .botao:focus-visible .rola::after { transform: none; }
+.botao .rola > span, .botao .rola::after { transition-delay: calc(var(--d, 0) * 1ms); }
+
+/* onda sonora no clique: dois anéis saindo do dedo */
+.onda {
+  position: absolute; z-index: -1; left: var(--x); top: var(--y); width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; pointer-events: none; border: 2px solid currentColor; opacity: .55;
+  animation: onda .7s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.onda + .onda { animation-delay: .12s; opacity: .35; }
+@keyframes onda { to { transform: scale(var(--s, 30)); opacity: 0; border-width: .2px; } }
+
+/* ---------- Topo ---------- */
+.topo-logo img { transition: transform .5s cubic-bezier(.3,1.6,.5,1); transform-origin: 20% 60%; }
+.topo-logo:hover img { transform: rotate(-4deg) scale(1.04); }
+.topo-nav a { font-variant-numeric: tabular-nums; }
+.topo-nav a.embaralha { color: var(--rosa); }
+
+/* ---------- Abas dos pacotes: pílula que desliza ---------- */
+.abas { position: relative; }
+.abas-pilula {
+  position: absolute; top: 5px; left: 0; height: calc(100% - 10px); border-radius: 999px; background: var(--tinta);
+  box-shadow: 0 6px 18px #0b0b0c30; pointer-events: none; z-index: 0;
+  transition: transform .55s cubic-bezier(.6,0,.2,1.15), width .55s cubic-bezier(.6,0,.2,1.15);
+}
+.abas.com-pilula button { position: relative; z-index: 1; }
+.abas.com-pilula button[aria-selected="true"] { background: transparent; box-shadow: none; }
+.abas.com-pilula button:active { transform: scale(.96); }
+
+/* ---------- Ingressos e planos ---------- */
+.carimbo {
+  position: absolute; z-index: 5; left: 50%; top: 42%; pointer-events: none;
+  font: 700 clamp(26px, 2.6vw, 38px)/1 var(--display); text-transform: uppercase; letter-spacing: .04em;
+  color: var(--rosa); border: 3px solid currentColor; border-radius: 10px; padding: 10px 16px 8px;
+  background: #0b0b0c14; mix-blend-mode: multiply;
+  transform: translate(-50%, -50%) rotate(-14deg) scale(2.2); opacity: 0;
+  animation: carimbo 1.6s cubic-bezier(.2,1.4,.4,1) forwards;
+}
+.destaque .carimbo, .plano .carimbo { color: var(--tinta); mix-blend-mode: normal; background: #f3efe8d0; }
+@keyframes carimbo {
+  0% { transform: translate(-50%, -50%) rotate(-14deg) scale(2.2); opacity: 0; }
+  14% { transform: translate(-50%, -50%) rotate(-11deg) scale(.94); opacity: 1; }
+  22% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+  80% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); opacity: 0; }
+}
+.tremor { animation: tremor .35s cubic-bezier(.3,0,.2,1); }
+@keyframes tremor { 20% { translate: 0 3px; } 45% { translate: 0 -1px; } 70% { translate: 0 1px; } }
+
+/* luz que segue o mouse. Nas logos das emissoras a camada só existe com o mouse em cima:
+   elas giram em órbita (transform a cada quadro) e 22 camadas com variável no fundo faziam o
+   navegador recalcular estilo o tempo todo (82% do tempo com a página parada, medido em 2688 px) */
+.plano::after, .clientes-grade li:hover::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 50%), #fc117622, transparent 65%);
+  opacity: 0; transition: opacity .3s;
+}
+.plano:hover::after, .clientes-grade li:hover::after { opacity: 1; }
+.plano, .clientes-grade li { position: relative; }
+
+.lista-itens li.entra { animation: item-entra .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes item-entra { from { opacity: 0; transform: translateX(-10px); } }
+
+/* ---------- Dúvidas ---------- */
+.duvidas details { overflow: hidden; }
+.duvidas summary { transition: color .2s, padding-left .35s cubic-bezier(.2,.8,.2,1); }
+.duvidas summary:hover { padding-left: 10px; }
+.duvidas summary::after { transition: transform .45s cubic-bezier(.3,1.6,.5,1), color .2s; }
+.duvidas details[open] summary::after { transform: rotate(135deg); }
+.duvidas details.abrindo p { animation: none; }
+
+/* ---------- Formulário ---------- */
+.campo { position: relative; }
+.campo > span { transition: color .2s, transform .25s cubic-bezier(.2,.8,.2,1); transform-origin: left; }
+.campo:focus-within > span { color: var(--rosa-escuro); transform: translateX(3px); }
+.campo .certo {
+  position: absolute; right: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--tinta);
+  display: grid; place-items: center; pointer-events: none; transform: scale(0); transition: transform .35s cubic-bezier(.3,1.7,.5,1);
+}
+.campo .certo svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 3; fill: none; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .3s .12s; }
+.campo.ok .certo { transform: scale(1); }
+.campo.ok .certo svg { stroke-dashoffset: 0; }
+.campo.invalido input, .campo.invalido select { animation: nao .4s; }
+@keyframes nao { 20%, 60% { translate: -5px 0; } 40%, 80% { translate: 5px 0; } }
+.contador { position: absolute; right: 10px; bottom: 10px; font: 11px var(--mono); color: #a7a1ad; pointer-events: none; transition: color .2s; }
+.contador.perto { color: var(--rosa-escuro); }
+.form-enviar.enviado { background: var(--tinta); color: #fff; }
+
+/* ---------- Cupom ---------- */
+.confete {
+  position: fixed; z-index: 80; left: 0; top: 0; width: 12px; height: 7px; border-radius: 2px; pointer-events: none;
+  background: var(--c, var(--rosa)); will-change: transform, opacity;
+}
+.cupom-codigo { transition: transform .25s cubic-bezier(.3,1.6,.5,1), border-color .2s; }
+.cupom-codigo:hover { transform: rotate(-1.5deg) scale(1.02); }
+.cupom-codigo:active { transform: scale(.97); }
+.cupom-aba { transition: transform .35s cubic-bezier(.3,1.5,.5,1), padding .2s; }
+.cupom-aba.visivel { animation: aba-chama 4s 2s ease-in-out 4; }
+@keyframes aba-chama { 0%, 86%, 100% { rotate: 0deg; } 89% { rotate: -4deg; } 92% { rotate: 3deg; } 95% { rotate: -2deg; } }
+
+.parado .onda, .parado .confete, .parado .carimbo { display: none; }
+.abas button[aria-selected="true"], .abas button[aria-selected="true"]:hover { color: #fff; }
+.campo select ~ .certo { right: 38px; }
+
+/* ---------- Portfólio: micro-interação nas peças ----------
+   Com o mouse em cima: a peça sobe, as outras apagam, a borda troca rosa/azul/amarelo,
+   um satélite contorna a arte e a legenda ganha o ▶. Rolando: as peças pendem com a velocidade.
+   transition própria aqui pra o hover não herdar o atraso em cascata da entrada. */
+.js .rolo .peca {
+  rotate: calc(var(--arrasto, 0) * var(--k, 1) * 1deg);
+  transition: opacity .9s var(--mola), transform 1s var(--mola), translate .45s var(--mola), scale .45s var(--mola), rotate .35s ease-out, filter .35s;
+  transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s, 0s, 0s;
+}
+.js .rolo .peca:nth-child(even) { --k: .7; }
+.rolo .peca :is(img, video) { transition: transform .5s var(--mola), box-shadow .35s; }
+@media (hover: hover) and (pointer: fine) {
+  .js .rolo:has(.peca:hover) .peca:not(:hover) { filter: brightness(.45) saturate(.5); }
+  .js .rolo .peca:hover { translate: 0 -12px; scale: 1.035; z-index: 3; }
+  .rolo .peca:hover :is(img, video) { animation: borda-espaco 3.2s linear infinite; }
+  .peca::after {
+    content: ""; position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+    background: var(--amarelo, #ffc93c); box-shadow: 0 0 12px var(--amarelo, #ffc93c), 0 0 26px #ffc93c88;
+    offset-path: inset(-8px -8px calc(var(--cap, 34px) - 8px) -8px round calc(var(--raio) + 8px));
+    offset-distance: 0%; offset-rotate: 0deg; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 4;
+  }
+  .peca:hover::after { opacity: 1; animation: contorno 2.6s linear infinite; }
+  @supports not (offset-path: inset(0)) { .peca::after { display: none; } }
+  .peca figcaption { transition: color .3s; }
+  .peca figcaption::before {
+    content: "▶"; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom;
+    color: var(--rosa); opacity: 0; transition: width .35s var(--mola), opacity .25s;
+  }
+  .peca:hover figcaption { color: #fff; }
+  .peca:hover figcaption::before { width: 1.4em; opacity: 1; }
+}
+@keyframes borda-espaco {
+  0%, 100% { box-shadow: 0 0 0 2px var(--rosa), 0 18px 50px #fc117655; }
+  33% { box-shadow: 0 0 0 2px var(--azul, #3f7cff), 0 18px 50px #3f7cff66; }
+  66% { box-shadow: 0 0 0 2px var(--amarelo, #ffc93c), 0 18px 50px #ffc93c55; }
+}
+
+/* ---------- Rodada "mais micro-interações" (2026-12-07) ----------
+   Tudo só no hover, no clique ou uma vez ao entrar na tela: nada fica rodando à toa. */
+::selection { background: var(--azul, #3f7cff); color: #fff; }
+
+/* Títulos: sinal que treme em azul/amarelo ao passar o mouse */
+@media (hover: hover) {
+  .cabeca h2:hover .pal > span, .orcamento h2:hover .pal > span { animation: sinal-titulo .42s steps(4) 1; }
+}
+@keyframes sinal-titulo {
+  0% { text-shadow: -4px 0 var(--azul, #3f7cff), 4px 0 var(--amarelo, #ffc93c); }
+  50% { text-shadow: 3px 0 var(--azul, #3f7cff), -2px 0 var(--amarelo, #ffc93c); }
+  100% { text-shadow: none; }
+}
+
+/* Serviços: traço rosa→azul→amarelo embaixo do título, número acende, fundo azulado */
+.servicos-lista h3 { position: relative; }
+.servicos-lista h3::after {
+  content: ""; position: absolute; left: 0; bottom: -10px; width: min(100%, 12em); height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--rosa), var(--azul, #3f7cff), var(--amarelo, #ffc93c));
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .55s var(--mola);
+}
+.servicos-lista li:hover h3::after { transform: scaleX(1); }
+.servicos-lista li:hover { background: linear-gradient(90deg, #3f7cff1c, #3f7cff05 60%, transparent); }
+.servicos-lista li:hover::before { color: var(--amarelo, #ffc93c); text-shadow: 0 0 12px #ffc93c88; }
+
+/* "Para empresas, agências...": as palavras acendem em onda quando a frase aparece */
+.para-p { display: inline-block; transition: color .25s, transform .3s var(--mola); }
+.servicos-para.acende .para-p { animation: acende-palavra 1.1s ease-out both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes acende-palavra {
+  0% { color: inherit; }
+  35% { color: var(--c, #ffc93c); text-shadow: 0 0 16px var(--c, #ffc93c); }
+  100% { color: inherit; text-shadow: none; }
+}
+@media (hover: hover) { .para-p:hover { color: var(--c, #ffc93c); transform: translateY(-3px); } }
+
+/* Sócios: a sombra rosa vira eco azul + amarelo */
+.socio img { transition: box-shadow .45s var(--mola), transform .5s var(--mola); }
+.socio:hover img { box-shadow: 14px 14px 0 var(--azul, #3f7cff), 26px 26px 0 #ffc93c99; }
+.socio-b:hover img { box-shadow: -14px 14px 0 var(--azul, #3f7cff), -26px 26px 0 #ffc93c99; }
+
+/* Clique solta estrelinhas */
+.faisca {
+  position: fixed; left: 0; top: 0; z-index: 95; width: 14px; height: 14px; margin: -7px; pointer-events: none;
+  background: var(--c); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: faisca .7s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes faisca {
+  from { transform: translate(var(--x), var(--y)) scale(1) rotate(0deg); opacity: 1; }
+  to { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(.2) rotate(160deg); opacity: 0; }
+}
+
+/* Foguete: volta pro topo */
+.foguete {
+  position: absolute; right: var(--margem); top: -34px; z-index: 2; width: 68px; height: 68px; border-radius: 50%;
+  display: grid; place-items: center; background: #121114; border: 1px solid #3f7cff55; color: #fff;
+  box-shadow: 0 0 30px #3f7cff2a; transition: border-color .3s, box-shadow .3s;
+}
+.foguete svg { width: 26px; height: 44px; overflow: visible; transition: transform .45s var(--mola); }
+.foguete .corpo { fill: #f4f2f5; }
+.foguete .janela { fill: var(--azul, #3f7cff); stroke: var(--amarelo, #ffc93c); stroke-width: 1.6; }
+.foguete .asa { fill: var(--rosa); }
+.foguete .chama { fill: var(--amarelo, #ffc93c); transform-origin: 16px 40px; transform: scaleY(0); transition: transform .25s; }
+.foguete-dica {
+  position: absolute; right: calc(100% + 12px); top: 50%; translate: 6px -50%; white-space: nowrap;
+  font: 12px var(--mono); color: var(--cinza); opacity: 0; transition: opacity .25s, translate .35s var(--mola); pointer-events: none;
+}
+.foguete:hover, .foguete:focus-visible { border-color: var(--amarelo, #ffc93c); box-shadow: 0 0 34px #ffc93c40; }
+.foguete:hover svg { transform: translateY(-5px); }
+.foguete:hover .chama { transform: scaleY(1); animation: chama .12s steps(2) infinite alternate; }
+.foguete:hover .foguete-dica { opacity: 1; translate: 0 -50%; }
+@keyframes chama { to { transform: scaleY(.7); } }
+.foguete.decola svg { transform: translateY(-110vh); transition: transform .9s cubic-bezier(.6,0,.9,.4); }
+.foguete.decola .chama { transform: scaleY(1.4); }
+.foguete.volta svg { transform: translateY(40px); opacity: 0; transition: none; }

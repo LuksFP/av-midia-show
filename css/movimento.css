@@ -1,0 +1,83 @@
+/* Movimento: entradas ao rolar, títulos que sobem palavra por palavra, faixas que andam
+   com a rolagem. Só esconde quando o JS está rodando (classe .js no <html>), então sem
+   JS a página aparece inteira. Roda também com "menos movimento": no PC do Lucas e em
+   celular em economia de bateria o sistema liga isso e a página nascia parada. */
+:root { --mola: cubic-bezier(.16, .84, .24, 1); }
+
+.js [data-rev] {
+  opacity: 0;
+  transition: opacity .9s var(--mola), transform 1s var(--mola), clip-path 1.2s var(--mola), filter 1s var(--mola);
+  transition-delay: var(--d, 0s);
+}
+.js [data-rev="sobe"]     { transform: translateY(48px); }
+.js [data-rev="esquerda"] { transform: translateX(-60px); }
+.js [data-rev="direita"]  { transform: translateX(80px); }
+.js [data-rev="salta"]    { transform: translateY(26px) scale(.86); }
+.js [data-rev="gira"]     { transform: translateY(70px) rotate(-4deg); }
+.js [data-rev="desfoca"]  { transform: translateY(20px); filter: blur(10px); }
+.js [data-rev="cortina"]  { opacity: 1; clip-path: inset(100% -40px -40px -40px); transform: scale(1.08); }
+.js [data-rev].visto { opacity: 1; transform: none; filter: none; }
+.js [data-rev="cortina"].visto { clip-path: inset(-40px -40px -40px -40px); }
+
+/* Títulos: cada palavra sobe de trás de uma máscara */
+.js [data-rev="palavras"] { opacity: 1; }
+.pal { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.pal > span { display: inline-block; transform: translateY(110%) rotate(6deg); transform-origin: 0 100%; transition: transform 1s var(--mola); transition-delay: calc(var(--d, 0s) + var(--i) * 70ms); }
+.visto .pal > span { transform: none; }
+
+/* Linha dos serviços que se desenha da esquerda */
+.js .servicos-lista li { border-top-color: transparent; position: relative; }
+.js .servicos-lista li::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--linha); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s var(--mola); transition-delay: var(--d, 0s); }
+.js .servicos-lista li.visto::after { transform: none; }
+
+/* Faixas que andam com a rolagem */
+/* faixa de palavras: menor e mais fina, faixa de céu azul com estrelas de 4 pontas girando
+   (as cores seguem o ciclo de 7 palavras, senão a emenda do loop troca de cor) */
+.faixa {
+  overflow: hidden; padding: clamp(13px, 1.7vw, 22px) 0; background: var(--tinta);
+  border-block: 1px solid #3f7cff3d;
+}
+.faixa:not(.faixa-rosa) {
+  background: radial-gradient(60% 140% at 50% 50%, #18306fcc, #0d1430e6 55%, #0b0b0cf0);
+  box-shadow: inset 0 1px 0 #8fb4ff1f, inset 0 -1px 0 #ffc93c1a, 0 0 40px #3f7cff1f;
+}
+.faixa-trilho { display: flex; width: max-content; will-change: transform; }
+.faixa-trilho span {
+  font: 600 clamp(22px, 2.9vw, 46px)/1 var(--display); text-transform: uppercase; white-space: nowrap; letter-spacing: .03em;
+  padding-right: .7em; display: flex; align-items: center; gap: .7em; color: #f4f2f5;
+}
+.faixa-trilho span::after {
+  /* estrela em SVG de fundo (não clip-path): o giro fica só na placa de vídeo */
+  content: ""; flex: none; width: .5em; height: .5em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4Z' fill='%23ffc93c'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: girar 7s linear infinite paused;
+}
+.faixa.na-tela .faixa-trilho span::after { animation-play-state: running; }
+.parado .faixa .faixa-trilho span::after { animation-play-state: paused; }
+.faixa-trilho span:nth-child(7n+2), .faixa-trilho span:nth-child(7n+7) { color: var(--azul-claro, #8fb4ff); text-shadow: 0 0 22px #3f7cff99; }
+.faixa-trilho span:nth-child(7n+4) { color: var(--amarelo, #ffc93c); text-shadow: 0 0 22px #ffc93c66; }
+.faixa-trilho span:nth-child(7n+6) { color: var(--rosa); }
+.faixa-trilho span:nth-child(7n+2)::after, .faixa-trilho span:nth-child(7n+4)::after, .faixa-trilho span:nth-child(7n+6)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4Z' fill='%238fb4ff'/%3E%3C/svg%3E"); animation-direction: reverse; }
+.faixa-rosa { background: var(--rosa); border: 0; transform: rotate(-2deg); margin: -10px -20px; position: relative; z-index: 3; padding: clamp(11px, 1.4vw, 18px) 0; }
+.faixa-rosa .faixa-trilho span { color: var(--tinta); font-size: clamp(20px, 2.6vw, 40px); text-shadow: none; }
+.faixa-rosa .faixa-trilho span:nth-child(even) { color: #fff; }
+.faixa-rosa .faixa-trilho span::after, .faixa-rosa .faixa-trilho span:nth-child(n)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4Z' fill='%230b0b0c'/%3E%3C/svg%3E"); }
+
+/* Números da abertura contam; o REC "pisca" quando entra */
+.abertura-ficha li { transition: background-color .3s; }
+.abertura-ficha li:hover { background: var(--tinta-2); }
+.abertura-ficha b { font-variant-numeric: tabular-nums; }
+
+/* Barrinha de progresso do REC no topo */
+.topo::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--rosa); transform: scaleX(var(--prog, 0)); transform-origin: 0 50%; }
+
+/* Fotos dos trabalhos e da equipe acompanham o mouse, de leve */
+.inclina { transition: transform .5s var(--mola); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+.js [data-rev].visto.inclina { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+/* contadores da ficha: dígitos borrados enquanto rolam, brilho rosa ao chegar */
+.abertura-ficha b { display: inline-block; transition: filter .25s, text-shadow .5s, transform .5s cubic-bezier(.2,1.6,.4,1); }
+.abertura-ficha b.contando { filter: blur(.6px); transform: translateY(-2px); }
+.abertura-ficha b.chegou { text-shadow: 0 0 22px var(--rosa, #ff2d8a); transform: scale(1.06); }
+.abertura-ficha li::after { content: ""; display: block; height: 2px; margin-top: 14px; background: var(--rosa, #ff2d8a); transform: scaleX(0); transform-origin: left; transition: transform 1.7s cubic-bezier(.2,.8,.2,1); }
+.abertura-ficha.visto-n li::after { transform: scaleX(.35); }

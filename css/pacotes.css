@@ -1,0 +1,150 @@
+/* Pacotes em fundo claro: a única seção de papel, pra quebrar o preto.
+   Shows viram ingressos (os nomes já são setores: Área VIP, Camarote, Frontstage). */
+.pacotes { background: var(--papel); color: var(--tinta); }
+.pacotes .cabeca p { color: #5d5962; }
+
+.abas { display: flex; gap: 4px; margin: 0 var(--margem) 36px; padding: 5px; background: #e4ded3; border-radius: 999px; width: fit-content; max-width: calc(100% - 2 * var(--margem)); }
+.abas button {
+  background: none; border: 0; border-radius: 999px; padding: 12px 22px 11px;
+  font: 600 clamp(15px, 1.4vw, 19px) var(--display); color: #7b7680; transition: color .25s, background-color .25s, box-shadow .25s;
+}
+.abas button[aria-selected="true"] { color: #fff; background: var(--tinta); box-shadow: 0 6px 18px #0b0b0c30; }
+.abas button:hover { color: var(--tinta); }
+
+.painel { padding: 0 var(--margem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.painel[hidden] { display: none; }
+
+/* Ingresso */
+.ingresso {
+  --c: var(--tinta); position: relative; background: var(--c); color: #fff;
+  display: flex; flex-direction: column;
+  /* recortes laterais do picote */
+  -webkit-mask: radial-gradient(circle 13px at 0 182px, #0000 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 13px at 100% 182px, #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 13px at 0 182px, #0000 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 13px at 100% 182px, #0000 98%, #000) right / 51% 100% no-repeat;
+  border-radius: var(--raio);
+}
+@keyframes entrar { from { opacity: 0; transform: translateY(26px) rotate(-1.5deg); } }
+.ingresso.destaque { --c: var(--rosa); color: var(--tinta); }
+.ingresso-topo { height: 182px; padding: 22px 24px 0; display: flex; flex-direction: column; border-bottom: 2px dashed #ffffff40; }
+.destaque .ingresso-topo { border-color: #0b0b0c55; }
+.ingresso-setor { font: 12px var(--mono); opacity: .7; display: flex; justify-content: space-between; }
+.ingresso h3 { font-size: 30px; text-transform: uppercase; margin: 14px 0 6px; line-height: 1; }
+.ingresso-preco { margin-top: auto; padding-bottom: 18px; font: 700 44px/1 var(--display); }
+.ingresso-preco small { font-size: 16px; font-weight: 500; margin-right: 4px; vertical-align: .9em; }
+.ingresso-corpo { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.ingresso-frase { font-size: 15px; opacity: .8; margin-bottom: 16px; }
+.selo {
+  position: absolute; top: 20px; right: 22px;
+  background: var(--tinta); color: var(--rosa); font: 600 11px var(--display); text-transform: uppercase;
+  padding: 6px 10px 5px; border-radius: 999px; letter-spacing: .04em;
+}
+.destaque .ingresso-setor span:last-child { visibility: hidden; }
+.lista-itens { list-style: none; padding: 0; margin: 0 0 22px; font-size: 15px; }
+.lista-itens li { padding: 7px 0 7px 20px; position: relative; border-top: 1px solid #ffffff1c; }
+.destaque .lista-itens li { border-color: #0b0b0c22; }
+.lista-itens li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 8px; height: 2px; background: var(--rosa); }
+.destaque .lista-itens li::before { background: var(--tinta); }
+.lista-itens .base { font-weight: 600; border-top: 0; padding-left: 0; }
+.lista-itens .base::before { display: none; }
+.lista-itens li.oculto { display: none; }
+.mais-itens { background: none; border: 0; padding: 4px 0 18px; font: 600 14px var(--display); text-decoration: underline; text-align: left; color: inherit; opacity: .8; }
+.ingresso .botao { margin-top: auto; justify-content: center; }
+.ingresso .botao-rosa:hover { box-shadow: 3px 3px 0 #fff; }
+.destaque .botao { background: var(--tinta); color: #fff; }
+.destaque .botao:hover { box-shadow: 3px 3px 0 #fff; transform: translate(-3px, -3px); }
+
+/* Publicidade: sem preço no site, então sem canhoto. Folha de planos em linha. */
+.planos { gap: 16px; }
+.plano { padding: 28px 24px; background: #fff; border-radius: var(--raio); display: flex; flex-direction: column; position: relative; height: 100%; box-shadow: 0 1px 0 #0b0b0c14; }
+.pacotes .plano.visto:hover { transform: translateY(-6px); transition-delay: 0s; }
+.plano.destaque { background: var(--tinta); color: #fff; }
+.plano h3 { font-size: 40px; text-transform: uppercase; }
+.plano .ingresso-setor { color: inherit; }
+.plano .ingresso-frase { margin: 6px 0 18px; }
+.plano-preco { font: 600 18px var(--display); margin-bottom: 18px; }
+.plano .lista-itens li { border-color: #0b0b0c18; }
+.plano.destaque .lista-itens li { border-color: #ffffff1c; }
+.plano .botao { margin-top: auto; justify-content: center; }
+.plano:not(.destaque) .botao { background: var(--tinta); color: #fff; }
+.plano:not(.destaque) .botao:hover { box-shadow: 3px 3px 0 var(--rosa); transform: translate(-3px, -3px); }
+.plano .selo-plano { position: absolute; top: 26px; right: 24px; font: 11px var(--mono); color: var(--rosa); text-transform: uppercase; }
+
+.pacotes-avulso { padding: 40px var(--margem) 0; font-size: 18px; }
+.pacotes-avulso a { color: var(--rosa-escuro); font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .painel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .painel { grid-template-columns: 1fr; gap: 22px; }
+  .planos { gap: 16px; }
+  .abas { width: auto; }
+  .abas button { flex: 1; padding-inline: 10px; font-size: 14px; }
+}
+
+/* ---------- Cupom (popup) ---------- */
+.cupom { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 18px; }
+.cupom[hidden] { display: none; }
+.cupom-fundo { position: absolute; inset: 0; background: #0b0b0cd0; animation: aparecer .3s both; }
+.cupom-ingresso {
+  position: relative; width: min(680px, 100%); display: grid; grid-template-columns: 1.35fr 1fr;
+  background: var(--rosa); color: var(--tinta); border-radius: calc(var(--raio) + 4px);
+  -webkit-mask: radial-gradient(circle 14px at 57.4% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 14px at 57.4% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 14px at 57.4% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 14px at 57.4% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  animation: chegar .55s cubic-bezier(.2,.9,.25,1.15) both;
+}
+@keyframes chegar { from { opacity: 0; transform: translateY(40px) rotate(-5deg) scale(.94); } }
+.cupom-x { position: absolute; top: 6px; right: 10px; z-index: 2; width: 38px; height: 38px; background: none; border: 0; font-size: 28px; line-height: 1; color: var(--tinta); }
+.cupom-corpo { padding: 30px 28px; border-right: 2px dashed #0b0b0c66; }
+.cupom-setor { font: 12px var(--mono); }
+.cupom-valor { margin: 18px 0 14px; font: 600 22px/1.15 var(--display); text-transform: uppercase; }
+.cupom-valor b { display: block; font-size: clamp(72px, 13vw, 112px); line-height: .85; letter-spacing: -.03em; }
+.cupom-regra { font-size: 14px; max-width: 30ch; }
+.cupom-canhoto { background: var(--papel); padding: 30px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+.cupom-canhoto > span { font: 12px var(--mono); color: #6c6870; }
+.cupom-codigo { background: #fff; border: 2px dashed var(--tinta); border-radius: var(--raio-p); padding: 14px 10px 10px; text-align: center; }
+.cupom-codigo b { display: block; font: 22px var(--mono); letter-spacing: .04em; }
+.cupom-codigo small { font-size: 12px; color: #6c6870; }
+.cupom-codigo.copiado { border-style: solid; border-color: var(--rosa); }
+.cupom-canhoto .botao { justify-content: center; }
+.cupom-validade { font: 12px var(--mono); color: #6c6870; text-align: center; }
+@media (max-width: 560px) {
+  .cupom-ingresso { grid-template-columns: 1fr;
+    -webkit-mask: radial-gradient(circle 14px at 0 var(--corte, 62%), #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 14px at 100% var(--corte, 62%), #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 14px at 0 var(--corte, 62%), #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 14px at 100% var(--corte, 62%), #0000 98%, #000) right / 51% 100% no-repeat; }
+  .cupom-corpo { border-right: 0; border-bottom: 2px dashed #0b0b0c66; padding: 26px 22px 22px; }
+}
+
+.cupom-aba {
+  position: fixed; right: 0; top: 50%; z-index: 30;
+  writing-mode: vertical-rl; transform-origin: right center;
+  background: var(--rosa); color: var(--tinta); border: 0; border-radius: var(--raio-p) 0 0 var(--raio-p);
+  padding: 14px 9px 14px 10px; font: 600 13px var(--display);
+  transform: translate(110%, -50%); transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.cupom-aba.visivel { transform: translate(0, -50%); }
+.cupom-aba:hover { padding-right: 13px; }
+.cupom-aba b { font-family: var(--mono); font-weight: 400; margin-top: 6px; }
+.cupom-aba[hidden] { display: none; }
+
+/* Passo 1 do cupom: nome + WhatsApp antes de mostrar o código */
+.cupom-canhoto[hidden] { display: none; }
+.cupom-campo { display: grid; gap: 4px; }
+.cupom-campo small { font: 12px var(--mono); color: #6c6870; }
+.cupom-campo input {
+  width: 100%; padding: 11px 12px; border: 1.5px solid #0b0b0c40; border-radius: var(--raio-p);
+  background: #fff; color: var(--tinta); font: 16px var(--texto);
+}
+.cupom-campo input:focus { outline: none; border-color: var(--rosa); }
+.cupom-campo input[aria-invalid="true"] { border-color: var(--rosa-escuro); }
+.cupom-erro { min-height: 0; font-size: 13px; color: var(--rosa-escuro); }
+.cupom-erro:empty { display: none; }
+.cupom-lgpd { font-size: 11.5px !important; line-height: 1.35; }
+.cupom-armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cupom-passo button[disabled] { opacity: .6; cursor: progress; }

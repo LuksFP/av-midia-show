@@ -1,0 +1,207 @@
+/* 4ª rodada: "coisa mais espacial". O fio é o sinal: a Mídia Show grava, e o que
+   ela grava sobe pro ar em rádio e TV. Daí o céu de fundo, os anéis em volta do
+   visor (o estúdio é o planeta), as emissoras clientes como satélites em órbita
+   e o cursor que carrega um satélite. Tudo criado pelo js/orbita.js. */
+
+/* Cores do espaço (5ª rodada, "alguns amarelos e azuis espaciais"): o rosa da logo
+   segue mandando; azul de nebulosa e amarelo de estrela entram só na camada espacial. */
+:root { --azul: #3f7cff; --azul-claro: #8fb4ff; --amarelo: #ffc93c; }
+
+/* ---------- Céu ---------- */
+.ceu { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict;
+  background:
+    radial-gradient(42vw 30vw at 86% 18%, #3f7cff5c, #3f7cff00 70%),
+    radial-gradient(34vw 26vw at 8% 78%, #2a4fd650, #2a4fd600 70%),
+    radial-gradient(18vw 14vw at 70% 92%, #ffc93c2e, #ffc93c00 70%); }
+.ceu-camada { position: absolute; left: 0; top: -60px; will-change: transform; transform-origin: 50% 0; }
+/* sem "piscar" nas camadas: eram 3 telas inteiras misturando opacidade a cada quadro, mesmo parado.
+   (o @keyframes piscar daqui também sobrescrevia o do base.css e o REC parava de piscar) */
+.cadente {
+  position: absolute; left: 0; top: 0; width: 180px; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--cor-cadente, var(--amarelo))); transform-origin: 100% 50%;
+  box-shadow: 0 0 8px var(--cor-cadente, var(--amarelo));
+  translate: var(--x) var(--y); rotate: var(--ang);
+}
+.cadente.vai { animation: cadente 1.4s cubic-bezier(.3,.1,.4,1) forwards; }
+@keyframes cadente {
+  0% { opacity: 0; translate: var(--x) var(--y); }
+  12% { opacity: 1; }
+  100% { opacity: 0; translate: calc(var(--x) + var(--dx)) calc(var(--y) + 22vh); }
+}
+/* planeta azul de anel amarelo e uma estrela amarela, no céu fixo (andam devagar na rolagem) */
+.planeta { position: absolute; left: 46vw; top: 7vh; width: clamp(84px, 8.5vw, 150px); aspect-ratio: 1; will-change: transform; }
+.planeta-corpo {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #d8e5ff 0, #6b98ff 16%, #2b52d8 44%, #10205f 72%, #060a1f 100%);
+  box-shadow: 0 0 50px #3f7cff70, 0 0 130px #3f7cff38, inset -12px -10px 28px #000b;
+}
+.planeta-anel {
+  position: absolute; left: 50%; top: 50%; width: 200%; height: 44%; margin: -22% 0 0 -100%;
+  border-radius: 50%; border: 2px solid var(--amarelo); box-shadow: 0 0 14px #ffc93c88; rotate: -20deg;
+}
+.planeta-anel.tras { opacity: .55; }
+.planeta-anel.frente { clip-path: inset(50% 0 0 0); }
+.planeta-lua {
+  position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%;
+  background: var(--amarelo); box-shadow: 0 0 12px var(--amarelo);
+  animation: lua-planeta 9s linear infinite;
+}
+@keyframes lua-planeta { from { transform: rotate(0deg) translateX(clamp(70px, 8vw, 130px)) rotate(0deg); } to { transform: rotate(360deg) translateX(clamp(70px, 8vw, 130px)) rotate(-360deg); } }
+.estrela-amarela { position: absolute; left: 7vw; top: 74vh; width: 12px; height: 12px; will-change: transform; }
+.estrela-amarela::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff6d6;
+  box-shadow: 0 0 10px 3px var(--amarelo), 0 0 50px 14px #ffc93c55;
+}
+.estrela-amarela::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px;
+  background: linear-gradient(90deg, transparent 40%, #ffd970cc 50%, transparent 60%), linear-gradient(0deg, transparent 40%, #ffd970cc 50%, transparent 60%);
+  -webkit-mask: radial-gradient(circle, #000 0, #0000 65%); mask: radial-gradient(circle, #000 0, #0000 65%);
+  animation: brilho-estrela 3.4s ease-in-out 4 alternate;  /* algumas vezes e para: mask + animação sem fim pesa */
+}
+@keyframes brilho-estrela { from { opacity: .5; transform: scale(.8) rotate(0deg); } to { opacity: 1; transform: scale(1.1) rotate(12deg); } }
+@media (max-width: 700px) { .planeta { left: auto; right: 6vw; top: 9vh; width: 64px; } .estrela-amarela { top: 82vh; } }
+
+main, .rodape { position: relative; z-index: 1; }
+body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden e o scrollTo ainda anda pro lado */
+/* seções de fundo cinza deixam o céu passar de leve */
+.servicos, .duvidas { background: #161518d9; }
+
+/* ---------- Anéis em volta do visor ---------- */
+.visor { z-index: 1; }
+.orb-svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.orb-tras { z-index: 0; }
+.orb-frente { z-index: 2; }
+.orb-svg path { fill: none; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.orb-tras path { stroke: #ffffff2e; stroke-dasharray: 2 7; }
+.orb-frente path { stroke: #fc1176b0; }
+.orb-frente path:nth-child(2) { stroke: #5b8dff; stroke-width: 1.8; }
+.orb-frente path:nth-child(3) { stroke: #ffc93cd0; stroke-width: 1.8; stroke-dasharray: 14 6 2 6; }
+.astro {
+  position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform;
+  display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  font: 12px/1 var(--mono); color: #fff; letter-spacing: .02em;
+  padding: 7px 10px 7px 8px; border-radius: 7px;
+  background: #121114f0; border: 1px solid #ffffff26;
+}
+.astro i { width: 7px; height: 7px; border-radius: 50%; background: var(--rosa); box-shadow: 0 0 10px var(--rosa); }
+.astro:nth-of-type(3n+2) i { background: var(--azul-claro); box-shadow: 0 0 10px var(--azul); }
+.astro:nth-of-type(3n) i { background: var(--amarelo); box-shadow: 0 0 10px var(--amarelo); }
+.astro.lua { padding: 0; border: 0; background: none; }
+.astro.lua i { width: 10px; height: 10px; background: var(--amarelo); box-shadow: 0 0 12px var(--amarelo); }
+@media (max-width: 600px) { .astro { font-size: 10.5px; padding: 5px 8px 5px 6px; gap: 5px; } }
+
+/* ---------- Clientes em órbita (computador) ---------- */
+.clientes.orbital { height: clamp(640px, 60vw, 900px); padding: 72px 0 0; overflow: hidden; }
+.clientes.orbital .clientes-titulo { position: absolute; top: 72px; left: var(--margem); z-index: 3; margin: 0; }
+.clientes.orbital .clientes-grade { position: absolute; inset: 0; display: block; }
+.clientes.orbital .clientes-grade li {
+  position: absolute; left: 0; top: 0; width: 124px; height: 74px; padding: 12px 14px;
+  will-change: transform; cursor: default;
+  transition: border-color .25s, background-color .25s, box-shadow .25s;
+}
+.clientes.orbital .clientes-grade li:hover { box-shadow: 0 0 0 1px var(--rosa), 0 0 34px #fc117655; z-index: 9 !important; }
+.clientes.orbital .clientes-grade img { max-height: 46px; }
+.clientes-trilhas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.clientes-trilhas ellipse { fill: none; stroke: #ffffff22; stroke-width: 1; stroke-dasharray: 3 8; }
+.clientes-trilhas ellipse:nth-child(2) { stroke: #3f7cff55; stroke-dasharray: none; }
+.clientes-trilhas ellipse:nth-child(3) { stroke: #ffc93c38; }
+.clientes-nucleo {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4;
+  width: 190px; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, #2a1020, #0b0b0c 70%); border: 1px solid #fc117666;
+  box-shadow: 0 0 60px #3f7cff30, inset 0 0 30px #3f7cff1c;
+}
+.clientes-nucleo b { font: 700 54px/1 var(--display); color: #fff; }
+.clientes-nucleo span { font: 12px/1.3 var(--mono); color: var(--cinza); margin-top: 6px; }
+.clientes-nucleo::before, .clientes-nucleo::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1px solid var(--rosa);
+  animation: onda-ar 3.2s cubic-bezier(.2, .6, .3, 1) infinite; pointer-events: none;
+}
+.clientes-nucleo::after { animation-delay: 1.6s; border-color: var(--azul); }
+@keyframes onda-ar { from { transform: scale(1); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
+.clientes-nome {
+  position: absolute; left: 50%; top: calc(50% + 118px); translate: -50% 0; z-index: 4;
+  font: 12px var(--mono); color: var(--rosa); opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap;
+}
+.clientes-nome.on { opacity: 1; }
+
+/* ---------- Número de seção com satélite ---------- */
+.cabeca .num, .orcamento .num {
+  position: relative; display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0;
+}
+.cabeca .num::before, .orcamento .num::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px dashed #fc117670;
+}
+.cabeca .num::after, .orcamento .num::after {
+  content: ""; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px;
+  border-radius: 50%; background: var(--amarelo); box-shadow: 0 0 8px var(--amarelo);
+  transform-origin: 3px 26px; animation: girar 4.5s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Sinal no orçamento: anéis que giram com a rolagem ---------- */
+.orcamento { overflow: clip; }  /* clip, não hidden: hidden quebra o sticky do formulário */
+.orcamento-texto { position: relative; }
+.sinal { position: absolute; z-index: -1; width: min(760px, 120vw); aspect-ratio: 1; left: -18%; top: -22%; pointer-events: none; rotate: var(--giro, 0deg); }
+.sinal span { position: absolute; border-radius: 50%; border: 1px solid #ffffff1c; }
+.sinal span:nth-child(1) { inset: 0; border-style: dashed; }
+.sinal span:nth-child(2) { inset: 14%; border-color: #3f7cff4d; }
+.sinal span:nth-child(3) { inset: 30%; }
+.sinal span::after {
+  content: ""; position: absolute; top: 50%; right: -5px; width: 9px; height: 9px; margin-top: -4.5px;
+  border-radius: 50%; background: var(--rosa); box-shadow: 0 0 14px var(--rosa);
+}
+.sinal span:nth-child(2)::after { right: auto; left: -4px; background: var(--azul-claro); box-shadow: 0 0 12px var(--azul); }
+.sinal span:nth-child(3)::after { background: var(--amarelo); box-shadow: 0 0 14px var(--amarelo); }
+.sinal span:nth-child(1) { animation: girar 60s linear infinite; }
+.sinal span:nth-child(2) { animation: girar 38s linear infinite reverse; }
+.sinal span:nth-child(3) { animation: girar 24s linear infinite; }
+
+/* ---------- Ficha técnica: satélite em volta da foto no hover ---------- */
+.equipe li { position: relative; }
+.equipe li::after {
+  content: ""; position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
+  background: var(--rosa); box-shadow: 0 0 12px var(--rosa); opacity: 0; pointer-events: none;
+  offset-path: inset(-6px round var(--raio)); offset-distance: 0%; offset-rotate: 0deg;
+  transition: opacity .3s;
+}
+.equipe li:hover::after { opacity: 1; animation: contorno 2.4s linear infinite; }
+@keyframes contorno { to { offset-distance: 100%; } }
+@supports not (offset-path: inset(0)) { .equipe li::after { display: none; } }
+
+/* ---------- Cursor com satélite (só mouse) ---------- */
+.mira, .mira-ponto { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.mira.on, .mira-ponto.on { opacity: 1; }
+.mira-ponto { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--rosa); }
+.mira { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+.mira-anel {
+  position: absolute; inset: 0; border-radius: 50%; border: 1px solid #ffffff80;
+  transition: transform .35s var(--mola, ease), border-color .25s, background-color .25s;
+}
+.mira-orbita { position: absolute; inset: 0; animation: girar 2.6s linear infinite; transition: transform .35s; }
+.mira-orbita::after {
+  content: ""; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px;
+  border-radius: 50%; background: var(--amarelo); box-shadow: 0 0 6px var(--amarelo);
+}
+.mira-txt { position: absolute; inset: 0; display: grid; place-items: center; font: 600 11px var(--display); color: var(--tinta); opacity: 0; transition: opacity .2s; text-transform: uppercase; }
+.mira.alvo .mira-anel { transform: scale(1.7); border-color: var(--rosa); background: #fc11761f; }
+.mira.alvo .mira-orbita { transform: scale(1.7); animation-duration: 1s; }
+.mira.som .mira-anel { transform: scale(2); background: var(--rosa); border-color: var(--rosa); }
+.mira.som .mira-orbita { transform: scale(2); }
+.mira.som .mira-txt { opacity: 1; }
+.mira.som .mira-txt { transform: scale(1); }
+.mira.claro .mira-anel { border-color: #0b0b0c80; }
+.mira.claro .mira-orbita::after { background: var(--tinta); box-shadow: none; }
+
+/* Botão do rodapé: pausar animações */
+.pausar { background: none; border: 1px solid var(--linha); border-radius: var(--raio-p); color: var(--cinza); font: 12px var(--mono); padding: 8px 12px; display: inline-flex; gap: 8px; align-items: center; justify-self: start; }
+.pausar i { width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); }
+.pausar:hover { color: #fff; border-color: #fff5; }
+.parado .pausar i { background: var(--cinza); }
+.parado *, .parado *::before, .parado *::after { animation-play-state: paused !important; }
+
+/* Animações infinitas só rodam com o elemento na tela (o orbita.js liga .orb-visivel).
+   Fora da tela elas seguiam vivas e pesavam ~30% da rolagem no PC fraco. */
+.cabeca .num:not(.orb-visivel)::after, .orcamento .num:not(.orb-visivel)::after,
+.sinal:not(.orb-visivel) span,
+.clientes-nucleo:not(.orb-visivel)::before, .clientes-nucleo:not(.orb-visivel)::after { animation: none; }

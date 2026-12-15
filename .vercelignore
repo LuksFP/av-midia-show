@@ -1,0 +1,5 @@
+fonte
+scripts
+*.png.tmp
+.env*
+node_modules
