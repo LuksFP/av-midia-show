@@ -5,6 +5,14 @@
    Quem escreve as variáveis é o js/scroll.js; "Pausar animações" (.parado)
    desliga tudo aqui também. Nenhum layout/conteúdo muda: só movimento. */
 
+/* variáveis que o JS escreve a cada quadro: registradas sem herança, assim
+   mudar uma delas recalcula só o próprio elemento, não tudo que está dentro */
+@property --plx-x { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --plx-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --plx-r { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --plx-s { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --vel { syntax: "<number>"; inherits: false; initial-value: 0; }
+
 [data-plx] {
   translate: var(--plx-x, 0px) var(--plx-y, 0px);
   rotate: var(--plx-r, 0deg);

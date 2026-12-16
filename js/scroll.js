@@ -51,7 +51,11 @@
   if (hero) hero.dataset.plx = "";
   const visor = document.querySelector(".visor");
   if (visor) visor.dataset.plx = "";
-  const secoes = $$("main > section").map((el) => ({ el, top: 0, alt: 1, ativo: false }));
+  const secoes = $$("main > section").map((el) => ({ el, cab: el.querySelector(".cabeca"), top: 0, alt: 1, ativo: false }));
+  // --vel vai só em quem usa: escrito no <html>, recalculava o estilo da página
+  // inteira a cada quadro da rolagem (medido: dobrava o tempo de estilo)
+  const inclinam = $$(".topo-logo, .faixa");
+  let velAplicada = "";
 
   // ---------- scroll-reveal da demo (a única seção que entrava seca) ----------
   const revelaveis = $$(".demo-cabeca > *, .demo-mesa");
@@ -110,7 +114,7 @@
       secoes.forEach((o) => {
         if (!o.ativo) return;
         const p = clamp((y + vh * 0.85 - o.top) / o.alt);
-        o.el.style.setProperty("--sec-p", p.toFixed(4));
+        if (o.cab) o.cab.style.setProperty("--sec-p", p.toFixed(4)); // só a .cabeca, não a seção toda
         o.el.classList.toggle("sec-ativa", y + vh * 0.5 > o.top && y + vh * 0.5 < o.top + o.alt);
       });
       // abertura: texto fica pra trás e some, visor acelera pra cima (profundidade)
@@ -127,7 +131,8 @@
       // velocidade da rolagem (decai sozinha) inclina logo e faixas via --vel
       vel += (Math.max(-1, Math.min(1, (y - ultY) / 55)) - vel) * 0.18;
       if (Math.abs(vel) > 0.004) mexendo = true; else vel = 0;
-      html.style.setProperty("--vel", vel.toFixed(3));
+      const v = vel.toFixed(3);
+      if (v !== velAplicada) { velAplicada = v; inclinam.forEach((el) => el.style.setProperty("--vel", v)); }
     }
     ultY = y;
     rodando = mexendo;
@@ -151,7 +156,7 @@
   addEventListener("resize", () => { medir(); acordar(); });
   addEventListener("load", () => { medir(); acordar(); });
   // ligar/desligar "Pausar animações" no meio da rolagem
-  new MutationObserver(() => { if (parado()) html.style.setProperty("--vel", "0"); else { medir(); acordar(); } })
+  new MutationObserver(() => { if (parado()) { velAplicada = "0"; inclinam.forEach((el) => el.style.setProperty("--vel", "0")); } else { medir(); acordar(); } })
     .observe(html, { attributes: true, attributeFilter: ["class"] });
   medir();
   acordar();
