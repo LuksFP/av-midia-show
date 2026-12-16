@@ -1,8 +1,9 @@
-/* Scroll: parallax e scrub ligados à rolagem (o "ScrollTrigger" da casa, sem
-   biblioteca). Usa as propriedades translate/rotate/scale, que compõem com o
-   transform das entradas (movimento.css) e da inclinação no mouse em vez de
-   brigar com eles. Quem escreve as variáveis é o js/scroll.js; "Pausar
-   animações" (.parado) desliga tudo aqui também. */
+/* Scroll v2: parallax e scrub ligados à rolagem (o "ScrollTrigger" da casa, sem
+   biblioteca) + scroll-reveal da seção demo, que era a única sem entrada.
+   Usa as propriedades translate/rotate/scale, que compõem com o transform das
+   entradas (movimento.css) e da inclinação no mouse em vez de brigar com eles.
+   Quem escreve as variáveis é o js/scroll.js; "Pausar animações" (.parado)
+   desliga tudo aqui também. Nenhum layout/conteúdo muda: só movimento. */
 
 [data-plx] {
   translate: var(--plx-x, 0px) var(--plx-y, 0px);
@@ -11,24 +12,35 @@
 }
 .plx-ativo { will-change: translate, rotate, scale; }
 
-/* velocidade da rolagem inclina a logo e as faixas, de leve */
-.topo-logo { rotate: calc(var(--vel, 0) * 2deg); }
-.faixa { rotate: calc(var(--vel, 0) * .35deg); }
+/* velocidade da rolagem inclina a logo e as faixas (skew de pobre, mas lê igual) */
+.topo-logo { rotate: calc(var(--vel, 0) * 3deg); }
+.faixa { rotate: calc(var(--vel, 0) * .6deg); }
+
+/* scroll-reveal da demo: sobe girando de leve, em cascata (--d2 vem do JS) */
+.js .rev2 {
+  opacity: 0; transform: translateY(64px) rotate(-1.2deg);
+  transition: opacity .95s cubic-bezier(.16, .84, .24, 1),
+              transform 1.05s cubic-bezier(.16, .84, .24, 1);
+  transition-delay: var(--d2, 0s);
+}
+.js .rev2.visto2 { opacity: 1; transform: none; }
 
 /* linha de progresso da seção, desenhada conforme a rolagem atravessa ela */
 .cabeca { position: relative; }
 .cabeca::after {
   content: ""; position: absolute; left: var(--margem); right: var(--margem);
-  bottom: -20px; height: 2px; pointer-events: none;
+  bottom: -20px; height: 3px; pointer-events: none; border-radius: 3px;
   background: linear-gradient(90deg, var(--rosa), #fc117600);
-  transform-origin: 0 50%; transform: scaleX(var(--sec-p, 0)); opacity: .75;
+  box-shadow: 0 0 14px #fc117655;
+  transform-origin: 0 50%; transform: scaleX(var(--sec-p, 0)); opacity: .85;
 }
 
-/* número da seção ganha brilho quando a seção está no meio da tela */
+/* número da seção acende quando a seção está no meio da tela */
 .cabeca .num { transition: color .4s, text-shadow .4s; }
-section.sec-ativa .cabeca .num { color: var(--rosa); text-shadow: 0 0 18px #fc117688; }
+section.sec-ativa .cabeca .num { color: var(--rosa); text-shadow: 0 0 22px #fc1176aa; }
 
 .parado [data-plx] { translate: none; rotate: none; scale: none; }
 .parado .topo-logo, .parado .faixa { rotate: none; }
-.parado .abertura-texto { opacity: 1 !important; }
+.parado .abertura-texto, .parado .visor { opacity: 1 !important; }
 .parado .cabeca::after { transform: scaleX(1); }
+.parado .rev2 { opacity: 1; transform: none; transition: none; }
