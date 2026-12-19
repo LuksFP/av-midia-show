@@ -252,3 +252,28 @@
     }, { threshold: 0.55 }).observe(final);
   }
 })();
+
+// Claquete "Em mais uma produção": uma vez por carregamento, depois que a abertura sai e o
+// vídeo da hero começa a rodar (ou em 2,5 s, se ele demorar). Some sozinha.
+(() => {
+  const abertura = document.querySelector(".abertura"), video = document.getElementById("video-abertura");
+  if (!abertura) return;
+  const html = document.documentElement;
+  const abriu = new Promise((ok) => (html.classList.contains("intro") ? document.addEventListener("av:pronto", ok, { once: true }) : ok()));
+  const rodando = new Promise((ok) => {
+    if (!video || (!video.paused && video.readyState > 2)) return ok();
+    video.addEventListener("playing", ok, { once: true });
+    setTimeout(ok, 2500);
+  });
+  Promise.all([abriu, rodando]).then(() => setTimeout(() => {
+    const c = document.createElement("p");
+    c.className = "no-set"; c.setAttribute("role", "status");
+    c.innerHTML = '<i aria-hidden="true"></i>Em mais uma produção';
+    abertura.append(c);
+    setTimeout(() => {
+      if (html.classList.contains("parado")) return c.remove();
+      c.classList.add("sai");
+      c.addEventListener("animationend", (e) => { if (e.target === c) c.remove(); });
+    }, 6500);
+  }, 900));
+})();
