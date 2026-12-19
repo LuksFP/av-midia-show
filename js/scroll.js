@@ -27,7 +27,6 @@
   const alt = (i, v) => (i % 2 ? -v : v); // vizinhos em sentidos opostos = profundidade
 
   registrar(".visor video", { y: -56, s: 1.24 });                    // vídeo anda dentro da moldura
-    registrar(".clientes-titulo", { x: -36 });
   registrar(".cabeca .num", { y: -34 });                       // número da seção flutua e gira
   registrar(".cabeca h2", { x: 56 });                                 // título deriva de lado
   registrar(".peca img, .peca video", (i) => ({ y: alt(i, 48), r: alt(i, 1.6) }));

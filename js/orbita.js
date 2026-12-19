@@ -1,5 +1,4 @@
 // Camada espacial: céu com estrelas (estica na rolagem rápida, estrela cadente amarela/azul/rosa),
-// carrossel das emissoras clientes empurrado pela rolagem,
 // número de seção com satélite, sinal no orçamento e cursor com satélite.
 // Um laço só de requestAnimationFrame, e cada parte só calcula quando está na tela.
 (() => {
@@ -97,24 +96,6 @@
     }
   };
 
-  // ---------- Carrossel dos clientes: quem empurra é a rolagem ----------
-  const secCli = $(".clientes"), fileiras = $$("#clientes ul");
-  let cliNaTela = false, cliTopo = 0, cliH = 1, cliAnda = [];
-  const medirClientes = () => {
-    cliTopo = secCli.getBoundingClientRect().top + scrollY; cliH = secCli.offsetHeight;
-    const passa = H + cliH;  // quanto se rola enquanto a seção cruza a tela
-    cliAnda = fileiras.map((f) => {
-      const lista = f.scrollWidth / 2;  // a segunda metade é a cópia
-      // anda o bastante pra mostrar a lista inteira, sem disparar nem quase parar
-      return Math.min(lista, Math.max(passa * 0.6, Math.min(passa * 1.4, lista - W + f.firstElementChild.offsetWidth)));
-    });
-  };
-  const desenharClientes = () => {
-    const p = Math.max(0, Math.min(1, (H - (cliTopo - sy)) / (H + cliH)));  // 0 entrando, 1 saindo
-    fileiras.forEach((f, i) => { f.style.transform = `translate3d(${(-cliAnda[i] * (i % 2 ? 1 - p : p)).toFixed(1)}px,0,0)`; });
-  };
-  new IntersectionObserver(([e]) => { cliNaTela = e.isIntersecting; if (cliNaTela) acordar(); }).observe(secCli);
-
   // ---------- Sinal no orçamento ----------
   const orc = $(".orcamento-texto");
   const sinal = document.createElement("div");
@@ -126,10 +107,11 @@
   let orcTopo = 0, orcAlt = 1;
 
   // ---------- Animações infinitas só na tela ----------
-  // satélites dos números, anéis do sinal (regra no fim do orbita.css)
+  // satélites dos números, anéis do sinal, carrossel de logos (regra no fim do orbita.css)
   const vigiaVisivel = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("orb-visivel", e.isIntersecting)), { rootMargin: "80px" });
   $$(".cabeca .num, .orcamento .num").forEach((el) => vigiaVisivel.observe(el));
   vigiaVisivel.observe(sinal);
+  vigiaVisivel.observe($("#clientes"));  // carrossel de logos
 
   // ---------- Cursor com satélite ----------
   let mira = null, ponto = null, ax = mx, ay = my;
@@ -179,9 +161,8 @@
       miraAndando = true;
     }
     mouseMexeu = false;
-    if (parado) { desenharCeu(0); if (cliNaTela) desenharClientes(); return; }
+    if (parado) { desenharCeu(0); return; }
     desenharCeu(t);
-    if (cliNaTela) desenharClientes();
     const roTop = orcTopo - sy;
     // rotate direto + camada própria: a variável --giro recalculava os filhos e repintava o círculo
     if (roTop < H && roTop > -orcAlt) sinal.style.rotate = `${((H - roTop) * 0.08).toFixed(1)}deg`;
@@ -197,7 +178,6 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !parado) { dormindo = false; requestAnimationFrame(quadro); } });
 
   const medirTopos = () => {
-    medirClientes(); desenharClientes();
     orcTopo = secOrc.getBoundingClientRect().top + scrollY; orcAlt = secOrc.offsetHeight;
   };
   const medir = () => { W = innerWidth; H = innerHeight; criarCeu(); medirTopos(); };

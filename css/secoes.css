@@ -64,12 +64,17 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 }
 
 /* ---------- Clientes ---------- */
-.clientes { padding: 72px 0 clamp(56px, 6vw, 100px); overflow: clip; }
+.clientes { padding: 72px 0 clamp(56px, 6vw, 100px); overflow-x: clip; background: var(--tinta); }  /* fundo liso: tapa o céu */
+/* o céu volta aos poucos por trás do portfólio, sem linha de corte */
+.clientes::after { content: ""; position: absolute; inset: 100% 0 auto; height: clamp(140px, 18vw, 360px); background: linear-gradient(var(--tinta), transparent); pointer-events: none; }
 .clientes-titulo { font: 500 15px var(--display); color: var(--cinza); text-transform: none; margin: 0 var(--margem) clamp(26px, 3vw, 44px); letter-spacing: 0; }
-/* carrossel: as logos passam soltas, de ponta a ponta da tela, e só andam com a rolagem */
+/* carrossel: as logos passam sozinhas, de ponta a ponta da tela, uma fileira pra cada lado.
+   A lista vem repetida, então andar metade da fileira emenda sem pulo. */
 .clientes-fileiras { --larg: max(150px, 13vw); --alt: clamp(64px, 6.4vw, 130px); display: grid; gap: clamp(26px, 3.4vw, 64px); }
-.clientes-fileiras ul { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; will-change: transform; }
-.clientes-fileiras ul + ul { margin-left: calc(var(--larg) / -2); }  /* desencontra da de cima */
+.clientes-fileiras ul { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: logos-passam 48s linear infinite; }
+.clientes-fileiras ul + ul { margin-left: calc(var(--larg) / -2); animation-direction: reverse; }  /* desencontra da de cima */
+.clientes-fileiras:not(.orb-visivel) ul { animation-play-state: paused; }  /* fora da tela não gasta nada (orbita.js) */
+@keyframes logos-passam { to { transform: translateX(-50%); } }
 .clientes-fileiras li { flex: none; width: var(--larg); height: var(--alt); display: grid; place-items: center; }
 .clientes-fileiras img { max-width: 66%; max-height: var(--alt); width: auto; height: auto; object-fit: contain; opacity: .85; transition: opacity .25s, scale .45s var(--mola); }
 .clientes-fileiras li:hover img { opacity: 1; scale: 1.1; }

@@ -89,7 +89,7 @@
     ["conexaok", "Conexão K"], ["dlp", "DLP Vinhos e Destilados"], ["bg", "BG"],
   ];
   const escuros = new Set(["bg", "zezo", "classichall"]);
-  // duas fileiras que a rolagem empurra, uma pra cada lado (orbita.js). Cada uma repete a
+  // duas fileiras que passam sozinhas, uma pra cada lado (secoes.css). Cada uma repete a
   // lista uma vez pra nunca sobrar buraco na ponta; a cópia fica fora do leitor de tela.
   const logo = ([id, nome], copia) =>
     `<li${copia ? ' aria-hidden="true"' : ""}><img src="img/cli-${id}.webp" alt="${copia ? "" : nome}"${escuros.has(id) ? ' class="escuro"' : ""}></li>`;
