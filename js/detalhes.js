@@ -274,6 +274,6 @@
       if (html.classList.contains("parado")) return c.remove();
       c.classList.add("sai");
       c.addEventListener("animationend", (e) => { if (e.target === c) c.remove(); });
-    }, 6500);
+    }, 3000);
   }, 900));
 })();
