@@ -29,7 +29,8 @@
 /* Logo em 3 peças recortadas da mesma imagem (triângulo que sobe, triângulo
    que desce e o texto): ao abrir, as setinhas se encontram e o nome entra. */
 .logo-pecas { position: relative; display: block; width: 154px; aspect-ratio: 1153 / 275; transition: transform .5s cubic-bezier(.3,1.6,.5,1); transform-origin: 20% 60%; }
-.topo-logo:hover .logo-pecas { transform: rotate(-4deg) scale(1.04); }
+.topo-logo:hover { rotate: none; }
+.topo-logo:hover .logo-pecas { transform: scale(1.04); }
 .logo-peca { position: absolute; inset: 0; width: 100%; height: 100%; }
 .logo-sobe { clip-path: polygon(0 0, 21% 0, 29% 100%, 0 100%); animation: logo-sobe 1.5s cubic-bezier(.2,.9,.25,1) .15s both; }
 .logo-desce { clip-path: polygon(21% 0, 49.5% 0, 49.5% 100%, 29% 100%); animation: logo-desce 1.5s cubic-bezier(.2,.9,.25,1) .15s both; }
@@ -266,15 +267,15 @@
 .topo-logo:hover .logo-desce { animation: logo-desce2 1.5s cubic-bezier(.2,.9,.25,1) both; }
 .topo-logo:hover .logo-texto { animation: logo-texto2 .85s cubic-bezier(.2,.9,.25,1) 1.2s both; }
 @keyframes logo-sobe2 {
-  0% { transform: translateY(330%) rotate(-7deg) scale(.78); opacity: 0; }
+  0% { transform: translateY(330%) scale(.78); opacity: 0; }
   16% { opacity: 1; }
-  80% { transform: translateY(-14%) rotate(1.5deg) scale(1.04); }
+  80% { transform: translateY(-14%) scale(1.04); }
   100% { transform: none; opacity: 1; }
 }
 @keyframes logo-desce2 {
-  0% { transform: translateY(-330%) rotate(7deg) scale(.78); opacity: 0; }
+  0% { transform: translateY(-330%) scale(.78); opacity: 0; }
   16% { opacity: 1; }
-  80% { transform: translateY(14%) rotate(-1.5deg) scale(1.04); }
+  80% { transform: translateY(14%) scale(1.04); }
   100% { transform: none; opacity: 1; }
 }
 @keyframes logo-texto2 {
