@@ -28,7 +28,7 @@
 
   registrar(".visor video", { y: -56, s: 1.24 });                    // vídeo anda dentro da moldura
   registrar(".cabeca .num", { y: -34 });                       // número da seção flutua e gira
-  registrar(".cabeca h2", { x: 56 });                                 // título deriva de lado
+  registrar(".cabeca h2", { x: innerWidth < 760 ? 12 : 56 });         // título deriva de lado (pouco no celular, senão corta na borda)
   registrar(".peca img, .peca video", (i) => ({ y: alt(i, 48), r: alt(i, 1.6) }));
   registrar(".servicos-lista li h3", (i) => ({ x: alt(i, 34) }));
   registrar(".servicos-para", { y: -24 });

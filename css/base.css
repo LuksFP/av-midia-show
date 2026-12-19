@@ -80,7 +80,8 @@ p { margin: 0; }
   padding: 0 var(--margem); margin-bottom: clamp(32px, 5vw, 64px);
 }
 .num { grid-column: 1 / -1; font: 14px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--rosa); }
-.cabeca h2 { font-size: clamp(38px, 5vw, 84px); text-transform: uppercase; }
+.cabeca h2 { font-size: min(clamp(38px, 5vw, 84px), 10.2vw); text-transform: uppercase; }
+#t-portfolio { text-transform: none; letter-spacing: .015em; }  /* em maiúsculas "aiiiiii!!!!" vira código de barras */
 .cabeca p { color: var(--cinza); max-width: 38ch; }
 .cabeca p a { color: #fff; }
 .pacotes .cabeca p a { color: var(--rosa-escuro); }
