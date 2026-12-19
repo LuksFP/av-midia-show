@@ -80,16 +80,25 @@
     return { b, m, alvo, inicio: alvo > 1900 && alvo < 2100 ? 1960 : 0, ponto: m[2].includes("."), raf: 0 };
   }).filter(Boolean);
   const escreve = (c, v) => { c.b.textContent = c.m[1] + (c.ponto ? fmt.format(v) : v) + c.m[3]; };
+  let fichaNaTela = true;
   const conta = (c, atraso) => {
-    cancelAnimationFrame(c.raf);
+    cancelAnimationFrame(c.raf); clearTimeout(c.timer);
+    if (document.documentElement.classList.contains("parado")) {
+      escreve(c, c.alvo); c.timer = setTimeout(() => conta(c, 0), 2000); return;
+    }
     escreve(c, c.inicio);
     c.b.classList.add("contando");
-    const dur = 2200, t0 = performance.now() + atraso;
+    const dur = 2600, t0 = performance.now() + atraso;
     const passo = (t) => {
       const k = Math.max(0, Math.min(1, (t - t0) / dur));
       escreve(c, Math.round(c.inicio + (c.alvo - c.inicio) * (1 - Math.pow(1 - k, 4))));
       if (k < 1) c.raf = requestAnimationFrame(passo);
-      else { c.b.classList.remove("contando"); c.b.classList.add("chegou"); setTimeout(() => c.b.classList.remove("chegou"), 700); }
+      else {
+        c.b.classList.remove("contando"); c.b.classList.add("chegou");
+        setTimeout(() => c.b.classList.remove("chegou"), 700);
+        // contagem não para: segura o número final um instante e conta de novo
+        c.timer = setTimeout(() => { if (fichaNaTela && !document.hidden) conta(c, 0); else c.timer = setTimeout(() => conta(c, 0), 1200); }, 1500);
+      }
     };
     c.raf = requestAnimationFrame(passo);
   };
@@ -102,6 +111,7 @@
       contadores.forEach((c) => escreve(c, c.inicio));  // começa zerado, sem piscar o número final
       document.addEventListener("av:pronto", () => { liberado = true; setTimeout(roda, 350); }, { once: true });
       new IntersectionObserver(([e]) => {
+        fichaNaTela = e.isIntersecting;
         if (e.isIntersecting && !naTela) { naTela = true; if (liberado && jaContou) roda(); }
         else if (!e.isIntersecting) { naTela = false; ficha.classList.remove("visto-n"); }
       }, { threshold: 0.25 }).observe(ficha);

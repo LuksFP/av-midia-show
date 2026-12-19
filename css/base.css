@@ -63,7 +63,7 @@ p { margin: 0; }
   transition: background-color .3s, padding .3s;
 }
 .topo.cheio { background: #0b0b0cf2; padding-block: 10px; box-shadow: 0 1px 0 var(--linha); }
-.topo-logo img { width: 132px; height: auto; }
+.topo-logo .logo-peca { width: 100%; height: 100%; }
 .topo-nav { display: flex; gap: 24px; margin-left: auto; }
 .topo-nav a { text-decoration: none; font: 500 15px var(--display); color: #e9e6ec; position: relative; }
 .topo-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 2px; background: var(--rosa); transition: right .25s; }
@@ -76,11 +76,11 @@ p { margin: 0; }
 
 /* Cabeça de seção: número fora da coluna do título, na margem */
 .cabeca {
-  display: grid; grid-template-columns: minmax(48px, 7vw) minmax(0, 1fr) minmax(0, .8fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
   gap: 10px 28px; align-items: end;
   padding: 0 var(--margem); margin-bottom: clamp(32px, 5vw, 64px);
 }
-.num { font: 14px var(--mono); color: var(--rosa); align-self: start; padding-top: .7em; }
+.num { grid-column: 1 / -1; font: 14px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--rosa); }
 .cabeca h2 { font-size: clamp(38px, 5vw, 84px); text-transform: uppercase; }
 .cabeca p { color: var(--cinza); max-width: 38ch; }
 .cabeca p a { color: #fff; }
@@ -91,7 +91,8 @@ p { margin: 0; }
 }
 @media (max-width: 860px) {
   .topo { gap: 12px; }
-  .topo-abrir { display: block; margin-left: auto; background: none; border: 1.5px solid #ffffff44; border-radius: var(--raio-p); padding: 9px 13px; font: 600 14px var(--display); }
+  .topo-abrir { display: block; margin-left: auto; background: #17161ab8; backdrop-filter: blur(10px); border: 1px solid #ffffff38; border-radius: 999px; padding: 13px 20px; font: 600 15px var(--display); color: #fff; }
+  .topo-abrir::after { content: "☰"; margin-left: 12px; }
   .topo-nav {
     position: fixed; inset: 0 0 auto; top: 0; z-index: -1;
     flex-direction: column; gap: 0; padding: 84px var(--margem) 28px;

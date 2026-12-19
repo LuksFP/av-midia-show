@@ -23,7 +23,7 @@
     fetch(`/api/${rota}`, { method: "POST", body: corpo, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
   };
   $$("[data-wa]").forEach((a) => {
-    a.href = AV.linkWhats("Olá! Vim pelo site da Mídia Show.");
+    a.href = AV.linkWhats("Olá! Vim pelo site da Mídia Pronta.");
     a.target = "_blank"; a.rel = "noopener";
   });
 

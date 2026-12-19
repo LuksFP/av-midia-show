@@ -27,9 +27,8 @@
   const alt = (i, v) => (i % 2 ? -v : v); // vizinhos em sentidos opostos = profundidade
 
   registrar(".visor video", { y: -56, s: 1.24 });                    // vídeo anda dentro da moldura
-  registrar(".abertura-ficha li", (i) => ({ y: alt(i, 16) }));        // números em duas velocidades
-  registrar(".clientes-titulo", { x: -36 });
-  registrar(".cabeca .num", { y: -78, r: 10 });                       // número da seção flutua e gira
+    registrar(".clientes-titulo", { x: -36 });
+  registrar(".cabeca .num", { y: -34 });                       // número da seção flutua e gira
   registrar(".cabeca h2", { x: 56 });                                 // título deriva de lado
   registrar(".peca img, .peca video", (i) => ({ y: alt(i, 48), r: alt(i, 1.6) }));
   registrar(".clientes-grade img", (i) => ({ y: alt(i, 18) }));       // logos em duas velocidades
@@ -125,8 +124,10 @@
         hero.style.opacity = (1 - p * 0.9).toFixed(3);
       }
       if (visor) {
-        visor.style.setProperty("--plx-y", `${(-p * 64 * f).toFixed(1)}px`);
-        visor.style.opacity = (1 - p * 0.25).toFixed(3);
+        // vídeo em tela cheia: aproxima devagar ao rolar, sem abrir buraco nas bordas
+        visor.style.setProperty("--plx-y", `${(-p * 26 * f).toFixed(1)}px`);
+        visor.style.setProperty("--plx-s", (1 + p * 0.07).toFixed(4));
+        visor.style.opacity = "1";
       }
       // velocidade da rolagem (decai sozinha) inclina logo e faixas via --vel
       vel += (Math.max(-1, Math.min(1, (y - ultY) / 55)) - vel) * 0.18;

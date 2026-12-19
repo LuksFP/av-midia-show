@@ -136,7 +136,7 @@
     [svgTras, svgFrente].forEach((s) => { s.setAttribute("width", ra.width); s.setAttribute("height", ra.height); });
     astros.forEach((a) => { a.el.style.display = W < 600 && a.movel ? "none" : ""; });
   };
-  const desenharAneis = (dt) => {
+  const desenharAneis = (dt) => { return; // hero em tela cheia: anéis desligados
     const sai = Math.min(1, Math.max(0, (sy - aberturaTopo) / (aberturaAlt * 0.8)));  // 0 parado, 1 saiu
     tiltX += (px - tiltX) * 0.05; tiltY += (py - tiltY) * 0.05;
     const abre = 1 + sai * 0.6;

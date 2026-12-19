@@ -33,7 +33,7 @@
 @keyframes tranco { 40% { transform: translateY(5px) scale(.99); } }
 
 /* a abertura espera a claquete sair */
-.intro .abertura-titulo span, .intro .abertura-sub, .intro .abertura-acoes, .intro .visor { animation-play-state: paused; }
+.intro .abertura-titulo span, .intro .abertura-desde, .intro .abertura-acoes, .intro .visor { animation-play-state: paused; }
 
 /* ---------- Portfólio preso (só computador; o JS liga a classe) ---------- */
 .portfolio.preso { padding: 0; }

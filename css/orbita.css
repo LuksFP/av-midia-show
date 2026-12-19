@@ -68,6 +68,8 @@ body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden 
 
 /* ---------- Anéis em volta do visor ---------- */
 .visor { z-index: 1; }
+/* hero em tela cheia: sem anéis/astros por cima do vídeo */
+.abertura .orb-svg, .abertura .astro { display: none; }
 .orb-svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .orb-tras { z-index: 0; }
 .orb-frente { z-index: 2; }

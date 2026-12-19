@@ -9,7 +9,7 @@ window.AV = {
   // Popup de oferta. ativo:false desliga popup, aba e chip do formulário de uma vez.
   cupom: {
     ativo: true,
-    codigo: "MIDIASHOW10",          // CONFERIR
+    codigo: "MIDIAPRONTA10",          // CONFERIR
     valor: "10%",                    // CONFERIR
     titulo: "na sua primeira gravação",
     regra: "Vale para qualquer pacote. Um uso por cliente.", // CONFERIR
