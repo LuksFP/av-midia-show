@@ -2,7 +2,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 
 /* ---------- Abertura: hero antiga, vídeo em tela cheia ---------- */
 .abertura {
-  min-height: 100svh; padding: 100px 0 0; overflow: hidden;  /* 100px: o texto nunca sobe pra trás do topo */
+  min-height: 100svh; padding: 80px 0 0; overflow: hidden;  /* 80px: o texto nunca sobe pra trás do topo */
   display: flex; flex-direction: column; justify-content: flex-end;
 }
 .visor-fundo { position: absolute; inset: 0; margin: 0; background: #000; overflow: hidden;
@@ -21,7 +21,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
   animation: aparecer .8s .2s both; }
 .abertura-desde i { width: 10px; height: 10px; border-radius: 50%; background: var(--rosa);
   box-shadow: 0 0 0 5px #fc117633, 0 0 16px var(--rosa); animation: piscar 1.6s steps(2) infinite; }
-.abertura-titulo { font-size: clamp(52px, min(8.6vw, 15vh), 138px); text-transform: uppercase; line-height: .9; max-width: 9.5ch; }
+.abertura-titulo { font-size: clamp(52px, min(8.6vw, (100svh - 365px) / 2.7), 138px); text-transform: uppercase; line-height: .9; max-width: 9.5ch; }  /* 3 linhas que ocupam a altura que sobra entre o topo e os números */
 .abertura-titulo span { display: inline-block; animation: subir .8s cubic-bezier(.2,.8,.2,1) both; }
 .abertura-titulo span:nth-child(2) { animation-delay: .08s; }
 .abertura-titulo span:nth-child(3) { animation-delay: .16s; }
