@@ -11,7 +11,8 @@
   // já escreveu estilo obriga o Chrome a recalcular a página inteira, e no PC fraco
   // isso somava 4 a 5 recálculos por quadro.
   AV.sy = scrollY;
-  addEventListener("scroll", () => { AV.sy = scrollY; }, { passive: true });
+  // no meio da rolagem suave o Lenis já sabe a posição: ler scrollY forçaria um recálculo a mais
+  addEventListener("scroll", () => { const l = AV.lenis; AV.sy = l?.isScrolling === "smooth" ? l.animatedScroll : scrollY; }, { passive: true });
 
   // ---------- WhatsApp ----------
   AV.linkWhats = (texto) => `https://wa.me/${AV.whatsapp}?text=${encodeURIComponent(texto)}`;
@@ -100,15 +101,28 @@
 
   // Vídeos tocam mudos quando aparecem; "Ouvir a chamada" liga o som (e cala os outros).
   const pecasVideo = $$(".peca-video");
-  const vigiaVideo = new IntersectionObserver((entradas) => entradas.forEach((e) => {
-    const v = e.target;
-    // os dois vídeos abrem com fade do preto: pula os 2 primeiros segundos no modo mudo
-    if (e.isIntersecting) { if (v.muted && v.currentTime < 1.5) v.currentTime = 2; v.play().catch(() => {}); }
-    else { v.pause(); }
-  }), { threshold: 0.5 });
+  // Um por vez (dois juntos pesam no PC fraco): o que está com som, senão o do mouse, senão o primeiro na tela.
+  const naTela = new Set();
+  let noMouse = null;
+  const tocarUm = () => {
+    const vs = pecasVideo.map((p) => $("video", p)).filter((v) => naTela.has(v));
+    const vez = vs.find((v) => !v.muted) ?? vs.find((v) => v === noMouse) ?? vs[0];
+    pecasVideo.forEach((p) => {
+      const v = $("video", p);
+      if (v !== vez) { v.pause(); return; }
+      // os dois vídeos abrem com fade do preto: pula os 2 primeiros segundos no modo mudo
+      if (v.muted && v.currentTime < 1.5) v.currentTime = 2;
+      if (v.paused) v.play().catch(() => {});
+    });
+  };
+  const vigiaVideo = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => { e.isIntersecting ? naTela.add(e.target) : naTela.delete(e.target); });
+    tocarUm();
+  }, { threshold: 0.5 });
   pecasVideo.forEach((p) => {
     const v = $("video", p), b = $(".som", p);
     vigiaVideo.observe(v);
+    p.addEventListener("pointerenter", () => { noMouse = v; tocarUm(); });
     b.addEventListener("click", () => {
       const ligar = v.muted;
       pecasVideo.forEach((o) => { $("video", o).muted = true; $(".som", o).setAttribute("aria-pressed", "false"); $(".som b", o).textContent = "Ouvir a chamada"; });
@@ -116,6 +130,7 @@
         v.muted = false; v.currentTime = 0; v.play().catch(() => {});
         b.setAttribute("aria-pressed", "true"); $("b", b).textContent = "Tirar o som";
       }
+      tocarUm();
     });
   });
 

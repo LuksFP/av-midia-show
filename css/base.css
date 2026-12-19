@@ -92,7 +92,7 @@ p { margin: 0; }
 }
 @media (max-width: 860px) {
   .topo { gap: 12px; }
-  .topo-abrir { display: block; margin-left: auto; background: #17161ab8; backdrop-filter: blur(10px); border: 1px solid #ffffff38; border-radius: 999px; padding: 13px 20px; font: 600 15px var(--display); color: #fff; }
+  .topo-abrir { display: block; margin-left: auto; background: #17161ae6; border: 1px solid #ffffff38; border-radius: 999px; padding: 13px 20px; font: 600 15px var(--display); color: #fff; }
   .topo-abrir::after { content: "☰"; margin-left: 12px; }
   .topo-abrir[aria-expanded="true"]::after { content: "✕"; }
   .topo-nav {

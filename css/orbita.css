@@ -160,7 +160,8 @@ body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden 
   position: absolute; inset: 0; border-radius: 50%; border: 1px solid #ffffff80;
   transition: transform .35s var(--mola, ease), border-color .25s, background-color .25s;
 }
-.mira-orbita { position: absolute; inset: 0; animation: girar 2.6s linear infinite; transition: transform .35s; }
+.mira-orbita { position: absolute; inset: 0; transition: transform .35s; }
+.mira.on .mira-orbita { animation: girar 2.6s linear infinite; }
 .mira-orbita::after {
   content: ""; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px;
   border-radius: 50%; background: var(--amarelo); box-shadow: 0 0 6px var(--amarelo);

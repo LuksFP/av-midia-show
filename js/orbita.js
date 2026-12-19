@@ -68,7 +68,7 @@
       }
     });
   };
-  let ultCeu = "";
+  let ultCeu = "", planetaOn = true;
   const desenharCeu = (t) => {
     const estica = 1 + Math.min(0.35, Math.abs(vel) * 0.006);
     // parado (sem rolar nem mexer o mouse) não reescreve nada: o Chrome nem recompõe
@@ -79,6 +79,9 @@
       const y = -((sy * z * 0.18) % H) - py * z * 16;
       c.style.transform = `translate3d(${(-px * z * 26).toFixed(1)}px,${y.toFixed(1)}px,0) scaleY(${estica.toFixed(3)})`;
     }
+    // atrás da abertura ou já fora da tela, o planeta nem existe (a lua dele gira sem parar)
+    const vePlaneta = sy > H * 0.5 && sy * 0.05 < H * 0.07 + 320;
+    if (vePlaneta !== planetaOn) { planetaOn = vePlaneta; planeta.style.display = vePlaneta ? "" : "none"; }
     planeta.style.transform = `translate3d(${(-px * 14).toFixed(1)}px,${(-sy * 0.05 - py * 10).toFixed(1)}px,0)`;
     estrelaAmarela.style.transform = `translate3d(${(-px * 8).toFixed(1)}px,${(-sy * 0.025).toFixed(1)}px,0)`;
     if (t && t > proximaCadente) soltarCadente(t);

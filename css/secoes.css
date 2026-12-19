@@ -2,26 +2,26 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 
 /* ---------- Abertura: hero antiga, vídeo em tela cheia ---------- */
 .abertura {
-  min-height: 100svh; padding: 0; overflow: hidden;
+  min-height: 100svh; padding: 100px 0 0; overflow: hidden;  /* 100px: o texto nunca sobe pra trás do topo */
   display: flex; flex-direction: column; justify-content: flex-end;
 }
 .visor-fundo { position: absolute; inset: 0; margin: 0; background: #000; overflow: hidden;
   animation: ligar 1s .1s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes ligar { from { clip-path: inset(49% 0 49% 0); } 60% { clip-path: inset(0 0 0 0); } }
-.visor-fundo video { width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%;
-  filter: saturate(.92) contrast(1.05) brightness(.82); }
+.visor-fundo video { width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; }  /* sem filter: num vídeo em tela cheia ele é refeito a cada quadro; quem escurece é o véu */
 .abertura-veu { position: absolute; inset: 0; pointer-events: none;
   background:
     linear-gradient(90deg, #000000c9 0%, #00000073 46%, #00000014 78%),
     linear-gradient(0deg, #0b0b0cf2 0%, #0b0b0c00 42%),
-    linear-gradient(180deg, #0000008c 0%, #00000000 26%); }
+    linear-gradient(180deg, #0000008c 0%, #00000000 26%),
+    #0000002e; }
 .abertura-texto { position: relative; z-index: 2; padding: 0 var(--margem) clamp(30px, 5vh, 56px); max-width: 980px; }
 .abertura-desde { display: flex; align-items: center; gap: 10px;
   font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-bottom: 20px;
   animation: aparecer .8s .2s both; }
 .abertura-desde i { width: 10px; height: 10px; border-radius: 50%; background: var(--rosa);
   box-shadow: 0 0 0 5px #fc117633, 0 0 16px var(--rosa); animation: piscar 1.6s steps(2) infinite; }
-.abertura-titulo { font-size: clamp(52px, 8.6vw, 138px); text-transform: uppercase; line-height: .9; max-width: 9.5ch; }
+.abertura-titulo { font-size: clamp(52px, min(8.6vw, 15vh), 138px); text-transform: uppercase; line-height: .9; max-width: 9.5ch; }
 .abertura-titulo span { display: inline-block; animation: subir .8s cubic-bezier(.2,.8,.2,1) both; }
 .abertura-titulo span:nth-child(2) { animation-delay: .08s; }
 .abertura-titulo span:nth-child(3) { animation-delay: .16s; }
@@ -32,7 +32,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 @keyframes aparecer { from { opacity: 0; transform: translateY(14px); } }
 .botao-pilula { border-radius: 999px; padding: 19px 30px; font-size: 17px; }
 .botao-vidro { border-radius: 999px; padding: 9px 24px 9px 9px; font-size: 16px; gap: 12px;
-  background: #17161acc; color: #fff; border: 1px solid #ffffff2e; backdrop-filter: blur(10px); }
+  background: #17161ae6; color: #fff; border: 1px solid #ffffff2e; }
 .botao-vidro:hover { transform: translateY(-2px); border-color: #ffffff59; }
 .botao-circulo { display: grid; place-content: center; width: 42px; height: 42px; border-radius: 50%;
   background: var(--rosa); color: #fff; font-size: 19px; }
@@ -40,7 +40,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .abertura-ficha {
   position: relative; z-index: 2; list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid #ffffff2b; background: #0b0b0c66; backdrop-filter: blur(8px);
+  border-top: 1px solid #ffffff2b; background: #0b0b0ca6;
 }
 .abertura-ficha li { padding: 20px var(--margem) 24px; color: #cfcbd4; font-size: 14px; border-left: 1px solid #ffffff21; }
 .abertura-ficha li:first-child { border-left: 0; }

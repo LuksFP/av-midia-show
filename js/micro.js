@@ -260,7 +260,7 @@
       requestAnimationFrame(laco);
     };
     addEventListener("scroll", () => {
-      const dy = scrollY - ultY; ultY = scrollY;
+      const y = window.AV?.sy ?? scrollY, dy = y - ultY; ultY = y;
       if (parado() || !document.getElementById("portfolio").classList.contains("preso")) return;
       arrasto = Math.max(-5, Math.min(5, arrasto - dy * 0.06));  // rolo anda pra esquerda: peça pende pra trás
       if (!rodando) { rodando = true; requestAnimationFrame(laco); }
