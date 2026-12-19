@@ -96,8 +96,8 @@
       else {
         c.b.classList.remove("contando"); c.b.classList.add("chegou");
         setTimeout(() => c.b.classList.remove("chegou"), 700);
-        // contagem não para: segura o número final um instante e conta de novo
-        c.timer = setTimeout(() => { if (fichaNaTela && !document.hidden) conta(c, 0); else c.timer = setTimeout(() => conta(c, 0), 1200); }, 1500);
+        // contagem não para: segura o número final 8 s e conta de novo
+        c.timer = setTimeout(() => { if (fichaNaTela && !document.hidden) conta(c, 0); else c.timer = setTimeout(() => conta(c, 0), 1200); }, 8000);
       }
     };
     c.raf = requestAnimationFrame(passo);

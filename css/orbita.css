@@ -129,15 +129,16 @@ body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden 
 
 /* ---------- Número de seção com satélite ---------- */
 .cabeca .num, .orcamento .num {
-  position: relative; display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0;
+  position: relative; display: inline-flex; align-items: center; justify-self: start;
+  height: 30px; padding: 0 0 0 42px; white-space: nowrap;
 }
 .cabeca .num::before, .orcamento .num::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px dashed #fc117670;
+  content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; border: 1px dashed #fc117670;
 }
 .cabeca .num::after, .orcamento .num::after {
-  content: ""; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px;
+  content: ""; position: absolute; left: 12px; top: -3px; width: 6px; height: 6px;
   border-radius: 50%; background: var(--amarelo); box-shadow: 0 0 8px var(--amarelo);
-  transform-origin: 3px 26px; animation: girar 4.5s linear infinite;
+  transform-origin: 3px 18px; animation: girar 4.5s linear infinite;
 }
 @keyframes girar { to { transform: rotate(360deg); } }
 

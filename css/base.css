@@ -84,6 +84,7 @@ p { margin: 0; }
 .cabeca h2 { font-size: clamp(38px, 5vw, 84px); text-transform: uppercase; }
 .cabeca p { color: var(--cinza); max-width: 38ch; }
 .cabeca p a { color: #fff; }
+.pacotes .cabeca p a { color: var(--rosa-escuro); }
 
 @media (max-width: 1020px) {
   .topo-rec { display: none; }
@@ -93,6 +94,7 @@ p { margin: 0; }
   .topo { gap: 12px; }
   .topo-abrir { display: block; margin-left: auto; background: #17161ab8; backdrop-filter: blur(10px); border: 1px solid #ffffff38; border-radius: 999px; padding: 13px 20px; font: 600 15px var(--display); color: #fff; }
   .topo-abrir::after { content: "☰"; margin-left: 12px; }
+  .topo-abrir[aria-expanded="true"]::after { content: "✕"; }
   .topo-nav {
     position: fixed; inset: 0 0 auto; top: 0; z-index: -1;
     flex-direction: column; gap: 0; padding: 84px var(--margem) 28px;
