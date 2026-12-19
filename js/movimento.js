@@ -80,11 +80,10 @@
     return { b, m, alvo, inicio: 0, ponto: m[2].includes("."), raf: 0 };
   }).filter(Boolean);
   const escreve = (c, v) => { c.b.textContent = c.m[1] + (c.ponto ? fmt.format(v) : v) + c.m[3]; };
-  let fichaNaTela = true;
   const conta = (c, atraso) => {
-    cancelAnimationFrame(c.raf); clearTimeout(c.timer);
+    cancelAnimationFrame(c.raf);
     if (document.documentElement.classList.contains("parado")) {
-      escreve(c, c.alvo); c.timer = setTimeout(() => conta(c, 0), 2000); return;
+      escreve(c, c.alvo); return;
     }
     c.inicio = Math.floor(Math.random() * c.alvo * 0.85);  // cada volta sai de um número sorteado e termina sempre no verdadeiro
     escreve(c, c.inicio);
@@ -97,26 +96,22 @@
       else {
         c.b.classList.remove("contando"); c.b.classList.add("chegou");
         setTimeout(() => c.b.classList.remove("chegou"), 700);
-        // contagem não para: segura o número final um instante e conta de novo
-        // fora da tela não agenda nada: quando a faixa volta, o vigia abaixo chama roda()
-        c.timer = setTimeout(() => { if (fichaNaTela) conta(c, 0); }, 1500);
       }
     };
     c.raf = requestAnimationFrame(passo);
   };
   if (ficha && contadores.length) {
     {
-      // conta assim que o site carrega (mesmo com a faixa meio cortada no rodapé da tela)
-      // e de novo toda vez que ela sai e volta pra tela
+      // conta uma vez quando o site carrega (mesmo com a faixa meio cortada no rodapé da tela)
+      // e uma vez a cada volta pra hero; só rearma quando a faixa sai inteira da tela
       let liberado = false, naTela = false, jaContou = false;
       const roda = () => { jaContou = true; ficha.classList.add("visto-n"); contadores.forEach((c, i) => conta(c, i * 160)); };
       contadores.forEach((c) => escreve(c, c.inicio));  // começa zerado, sem piscar o número final
       document.addEventListener("av:pronto", () => { liberado = true; setTimeout(roda, 350); }, { once: true });
       new IntersectionObserver(([e]) => {
-        fichaNaTela = e.isIntersecting;
-        if (e.isIntersecting && !naTela) { naTela = true; if (liberado && jaContou) roda(); }
+        if (e.intersectionRatio >= 0.25 && !naTela) { naTela = true; if (liberado && jaContou) roda(); }
         else if (!e.isIntersecting) { naTela = false; ficha.classList.remove("visto-n"); }
-      }, { threshold: 0.25 }).observe(ficha);
+      }, { threshold: [0, 0.25] }).observe(ficha);
     }
   }
 
