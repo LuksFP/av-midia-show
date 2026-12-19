@@ -118,10 +118,16 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .servicos-lista { list-style: none; margin: 0; padding: 0 var(--margem); counter-reset: s; }
 .servicos-lista li {
   counter-increment: s; border-radius: var(--raio-p); transition: background-color .3s, padding .3s;
-  display: grid; grid-template-columns: minmax(48px, 7vw) minmax(0, 1fr) minmax(0, .8fr);
+  display: grid; grid-template-columns: 44px clamp(360px, 42vw, 700px) minmax(0, 1fr);
   gap: 8px 28px; align-items: baseline;
-  padding: 30px 0; border-top: 1px solid var(--linha);
+  --recuo: calc(var(--n, 0) * var(--degrau, clamp(28px, 4vw, 84px))); padding: 30px 0 30px var(--recuo); border-top: 1px solid var(--linha);
 }
+/* Cascata: cada serviço desce um degrau pra direita, e a linha de cima começa junto */
+.servicos-lista li:nth-child(2) { --n: 1; }
+.servicos-lista li:nth-child(3) { --n: 2; }
+.servicos-lista li:nth-child(4) { --n: 3; }
+.servicos-lista li:nth-child(5) { --n: 4; }
+.js ol.servicos-lista li::after { left: var(--recuo); }
 .servicos-lista li:last-child { border-bottom: 1px solid var(--linha); }
 .servicos-lista li::before { content: "0" counter(s); font: 14px var(--mono); color: var(--cinza); transition: color .2s; }
 .servicos-lista h3 { font-size: clamp(28px, 3.6vw, 56px); font-weight: 600; text-transform: uppercase; transition: transform .3s, color .2s; }
@@ -221,7 +227,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
   .orcamento { grid-template-columns: 1fr; }
   .form { position: static; }
   .duvidas-lista, .servicos-para { margin-left: var(--margem); }
-  .servicos-lista li { grid-template-columns: 1fr; }
+  .servicos-lista li { grid-template-columns: minmax(0, 1fr); --degrau: clamp(8px, 3.4vw, 28px); }
 }
 @media (max-width: 480px) { .campo-dupla { grid-template-columns: 1fr; gap: 0; } }
 
