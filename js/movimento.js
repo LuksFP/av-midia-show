@@ -77,7 +77,7 @@
     const m = b.textContent.match(/^(\D*)([\d.]+)(\D*)$/);
     if (!m) return null;
     const alvo = Number(m[2].replace(/\./g, ""));
-    return { b, m, alvo, inicio: alvo > 1900 && alvo < 2100 ? 1960 : 0, ponto: m[2].includes("."), raf: 0 };
+    return { b, m, alvo, inicio: 0, ponto: m[2].includes("."), raf: 0 };
   }).filter(Boolean);
   const escreve = (c, v) => { c.b.textContent = c.m[1] + (c.ponto ? fmt.format(v) : v) + c.m[3]; };
   let fichaNaTela = true;
@@ -86,6 +86,7 @@
     if (document.documentElement.classList.contains("parado")) {
       escreve(c, c.alvo); c.timer = setTimeout(() => conta(c, 0), 2000); return;
     }
+    c.inicio = Math.floor(Math.random() * c.alvo * 0.85);  // cada volta sai de um número sorteado e termina sempre no verdadeiro
     escreve(c, c.inicio);
     c.b.classList.add("contando");
     const dur = 2600, t0 = performance.now() + atraso;

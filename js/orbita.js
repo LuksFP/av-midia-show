@@ -121,7 +121,7 @@
     trilhaCfg.forEach(() => trilhas.append(document.createElementNS(NS, "ellipse")));
     secCli.prepend(trilhas);
     nucleo = document.createElement("div"); nucleo.className = "clientes-nucleo"; nucleo.setAttribute("aria-hidden", "true");
-    nucleo.innerHTML = "<b>+500</b><span>clientes<br>no ar</span>";
+    nucleo.innerHTML = '<img src="img/logo-midia-pronta.svg" alt="" width="138" height="33">';
     nomeCli = document.createElement("p"); nomeCli.className = "clientes-nome"; nomeCli.setAttribute("aria-hidden", "true");
     secCli.append(nucleo, nomeCli);
     vigiaVisivel.observe(nucleo);
@@ -184,7 +184,7 @@
   let orcTopo = 0, orcAlt = 1;
 
   // ---------- Animações infinitas só na tela ----------
-  // satélites dos números, anéis do sinal e ondas do "+500" (regra no fim do orbita.css)
+  // satélites dos números, anéis do sinal e ondas do centro dos clientes (regra no fim do orbita.css)
   const vigiaVisivel = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("orb-visivel", e.isIntersecting)), { rootMargin: "80px" });
   $$(".cabeca .num, .orcamento .num").forEach((el) => vigiaVisivel.observe(el));
   vigiaVisivel.observe(sinal);
