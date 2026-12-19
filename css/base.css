@@ -70,7 +70,6 @@ p { margin: 0; }
 .topo-nav a:hover::after, .topo-nav a.ativo::after { right: 0; }
 .topo-rec { font: 13px var(--mono); color: var(--cinza); display: flex; align-items: center; gap: 7px; min-width: 150px; }
 .topo-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); animation: piscar 1.2s steps(2) infinite; }
-.topo-cta { padding: 11px 16px 10px; }
 .topo-abrir { display: none; }
 @keyframes piscar { 50% { opacity: .15; } }
 
@@ -107,7 +106,6 @@ p { margin: 0; }
   .cabeca { grid-template-columns: 1fr; }
   .cabeca .num { padding: 0; }
 }
-@media (max-width: 420px) { .topo-cta { display: none; } }
 
 /* "Menos movimento" desliga só o que balança a tela (rolagem suave e paralaxe do visor).
    Entradas, hover e REC piscando continuam: muito celular em economia de bateria cai aqui. */

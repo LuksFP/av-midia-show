@@ -40,7 +40,7 @@
 
   // ---------- Ímã nos botões principais ----------
   if (mouse) {
-    $$(".botao-rosa, .topo-cta, .botao-linha").forEach((b) => {
+    $$(".botao-rosa, .botao-linha").forEach((b) => {
       b.classList.add("ima");
       b.addEventListener("pointermove", (e) => {
         if (parado()) return;
