@@ -94,29 +94,6 @@
 
   if (toque) return; // o resto é coisa de mouse
 
-  // ---------- Prévia dos serviços ----------
-  const previa = $("#previa"), img = previa.querySelector("img");
-  const fotos = ["img/port-priscila-480.webp", "img/port-veraotamandare-480.webp", "img/port-saojoao-480.webp", "img/port-zk-480.webp", "img/port-pegavareta-480.webp"];
-  let mx = 0, my = 0, x = 0, y = 0, rot = 0, escala = 0.6, ativo = false, rodando = false;
-  const segue = () => {
-    const dx = mx - x;
-    x += dx * 0.16; y += (my - y) * 0.16;
-    rot += ((Math.max(-14, Math.min(14, dx * 0.15))) - rot) * 0.12;
-    escala += ((ativo ? 1 : 0.6) - escala) * 0.15;
-    previa.style.transform = `translate3d(${x - 115}px,${y - 150}px,0) rotate(${rot}deg) scale(${escala})`;
-    if (ativo || escala > 0.62) requestAnimationFrame(segue); else rodando = false;
-  };
-  $$(".servicos-lista li").forEach((li, i) => {
-    li.addEventListener("pointerenter", (e) => {
-      img.src = fotos[i % fotos.length];
-      if (!ativo && !rodando) { x = mx = e.clientX; y = my = e.clientY; }
-      ativo = true; previa.classList.add("on");
-      if (!rodando) { rodando = true; requestAnimationFrame(segue); }
-    });
-    li.addEventListener("pointerleave", () => { ativo = false; previa.classList.remove("on"); });
-  });
-  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-
   // ---------- Ingressos inclinam ----------
   $$(".ingresso").forEach((t) => {
     t.addEventListener("pointermove", (e) => {
