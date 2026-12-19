@@ -8,7 +8,7 @@
 // v2: caminho maior (no celular era metade e quase não lia), conserto do alvo
 // só-horizontal que congelava na primeira posição (o "já aplicou?" só olhava
 // Y e escala, então título de seção e serviço paravam de derivar), visor da
-// abertura em contra-parallax com o texto, e scroll-reveal da demo.
+// abertura em contra-parallax com o texto.
 (() => {
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const html = document.documentElement;
@@ -32,9 +32,6 @@
   registrar(".peca img, .peca video", (i) => ({ y: alt(i, 48), r: alt(i, 1.6) }));
   registrar(".servicos-lista li h3", (i) => ({ x: alt(i, 34) }));
   registrar(".servicos-para", { y: -24 });
-  registrar(".demo-cabeca h2", { x: -44 });
-  registrar(".demo-ficha", { y: 20, r: -0.8, s: 1.05 });              // ficha e monitor em sentidos opostos
-  registrar(".demo-monitor", { y: -28, r: 0.8, s: 1.05 });            // escala cobre a borda do overflow hidden
   registrar(".ingresso, .plano", (i) => ({ y: alt(i, 40), r: alt(i, 1.4) }));
   registrar(".socio img", { y: -64, s0: 1.08, s1: 1 });
   registrar(".equipe-titulo", { x: 48 });
@@ -53,19 +50,6 @@
   // inteira a cada quadro da rolagem (medido: dobrava o tempo de estilo)
   const inclinam = $$(".topo-logo, .faixa");
   let velAplicada = "";
-
-  // ---------- scroll-reveal da demo (a única seção que entrava seca) ----------
-  const revelaveis = $$(".demo-cabeca > *, .demo-mesa");
-  revelaveis.forEach((el, i) => {
-    el.classList.add("rev2");
-    el.style.setProperty("--d2", `${(Math.min(i, 4) * 0.09).toFixed(2)}s`);
-  });
-  const vigiaRev = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add("visto2");
-    vigiaRev.unobserve(e.target);
-  }), { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
-  revelaveis.forEach((el) => vigiaRev.observe(el));
 
   // ---------- medidas (fora do laço de rolagem) ----------
   const medir = () => {
