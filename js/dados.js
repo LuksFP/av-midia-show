@@ -9,8 +9,8 @@ window.AV = {
   // Popup de oferta. ativo:false desliga popup, aba e chip do formulário de uma vez.
   cupom: {
     ativo: true,
-    codigo: "MIDIAPRONTA10",          // CONFERIR
-    valor: "10%",                    // CONFERIR
+    codigo: "MIDIAPRONTA50",          // CONFERIR
+    valor: "50%",                    // CONFERIR
     titulo: "na sua primeira gravação",
     regra: "Vale para qualquer pacote. Um uso por cliente.", // CONFERIR
     validade: "2026-12-31",          // AAAA-MM-DD; depois disso o popup some sozinho
