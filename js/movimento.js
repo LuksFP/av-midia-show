@@ -77,11 +77,12 @@
     const m = b.textContent.match(/^(\D*)([\d.]+)(\D*)$/);
     if (!m) return null;
     const alvo = Number(m[2].replace(/\./g, ""));
-    return { b, m, alvo, inicio: 0, ponto: m[2].includes("."), raf: 0 };
+    return { b, m, alvo, base: alvo, sorteia: Number(b.dataset.sorteia) || 0, inicio: 0, ponto: m[2].includes("."), raf: 0 };
   }).filter(Boolean);
   const escreve = (c, v) => { c.b.textContent = c.m[1] + (c.ponto ? fmt.format(v) : v) + c.m[3]; };
   const conta = (c, atraso) => {
     cancelAnimationFrame(c.raf);
+    if (c.sorteia) c.alvo = c.base + 1 + Math.floor(Math.random() * c.sorteia);  // data-sorteia="99": o final muda a cada contagem, de base+1 a base+99
     if (document.documentElement.classList.contains("parado")) {
       escreve(c, c.alvo); return;
     }
@@ -108,10 +109,11 @@
       const roda = () => { jaContou = true; ficha.classList.add("visto-n"); contadores.forEach((c, i) => conta(c, i * 160)); };
       contadores.forEach((c) => escreve(c, c.inicio));  // começa zerado, sem piscar o número final
       document.addEventListener("av:pronto", () => { liberado = true; setTimeout(roda, 350); }, { once: true });
-      new IntersectionObserver(([e]) => {
+      // lê todos os avisos: numa rolagem rápida "saiu" e "entrou" chegam juntos
+      new IntersectionObserver((avisos) => avisos.forEach((e) => {
         if (e.intersectionRatio >= 0.25 && !naTela) { naTela = true; if (liberado && jaContou) roda(); }
         else if (!e.isIntersecting) { naTela = false; ficha.classList.remove("visto-n"); }
-      }, { threshold: [0, 0.25] }).observe(ficha);
+      }), { threshold: [0, 0.25] }).observe(ficha);
     }
   }
 
