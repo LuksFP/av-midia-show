@@ -83,6 +83,10 @@ p { margin: 0; }
 .cabeca h2 { font-size: min(clamp(38px, 5vw, 84px), 10.2vw); text-transform: uppercase; }
 #t-portfolio { text-transform: none; letter-spacing: .015em; }  /* em maiúsculas "aiiiiii!!!!" vira código de barras */
 .cabeca p { color: var(--cinza); max-width: 38ch; }
+/* Portfólio: a frase fica sempre em 2 linhas; no celular a letra encolhe pra caber */
+.portfolio .cabeca p { max-width: none; width: max-content; }
+@media (max-width: 480px) { .portfolio .cabeca p { width: auto; font-size: clamp(11px, 3.5vw, 16px); } }
+@media (min-width: 901px) and (max-width: 1040px) { .portfolio .cabeca p { font-size: 15px; } }
 .cabeca p a { color: #fff; }
 .pacotes .cabeca p a { color: var(--rosa-escuro); }
 
