@@ -105,12 +105,14 @@
     {
       // conta uma vez quando o site carrega (mesmo com a faixa meio cortada no rodapé da tela)
       // e uma vez a cada volta pra hero; só rearma quando a faixa sai inteira da tela
-      let liberado = false, naTela = false, jaContou = false;
-      const roda = () => { jaContou = true; ficha.classList.add("visto-n"); contadores.forEach((c, i) => conta(c, i * 160)); };
+      let liberado = false, naTela = false, jaContou = false, avisou = false;
+      const roda = () => { jaContou = true; if (!avisou) naTela = true;  // o primeiro aviso da tela pode chegar depois da contagem inicial: não conta de novo
+        ficha.classList.add("visto-n"); contadores.forEach((c, i) => conta(c, i * 160)); };
       contadores.forEach((c) => escreve(c, c.inicio));  // começa zerado, sem piscar o número final
       document.addEventListener("av:pronto", () => { liberado = true; setTimeout(roda, 350); }, { once: true });
       // lê todos os avisos: numa rolagem rápida "saiu" e "entrou" chegam juntos
       new IntersectionObserver((avisos) => avisos.forEach((e) => {
+        avisou = true;
         if (e.intersectionRatio >= 0.25 && !naTela) { naTela = true; if (liberado && jaContou) roda(); }
         else if (!e.isIntersecting) { naTela = false; ficha.classList.remove("visto-n"); }
       }), { threshold: [0, 0.25] }).observe(ficha);
