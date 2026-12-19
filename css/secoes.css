@@ -67,7 +67,8 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .clientes { padding: 72px 0 clamp(56px, 6vw, 100px); overflow-x: clip; background: var(--tinta); }  /* fundo liso: tapa o céu */
 /* o céu volta aos poucos por trás do portfólio, sem linha de corte */
 .clientes::after { content: ""; position: absolute; inset: 100% 0 auto; height: clamp(140px, 18vw, 360px); background: linear-gradient(var(--tinta), transparent); pointer-events: none; }
-.clientes-titulo { font: 500 15px var(--display); color: var(--cinza); text-transform: none; margin: 0 var(--margem) clamp(26px, 3vw, 44px); letter-spacing: 0; }
+.clientes .cabeca { margin-bottom: clamp(44px, 4vw, 72px); }
+.clientes .num { font-size: min(14px, 3.5vw); }  /* rótulo comprido: cabe em celular estreito */
 /* carrossel: as logos passam sozinhas, de ponta a ponta da tela, uma fileira pra cada lado.
    A lista vem repetida, então andar metade da fileira emenda sem pulo. */
 .clientes-fileiras { --larg: max(150px, 13vw); --alt: clamp(64px, 6.4vw, 130px); display: grid; gap: clamp(26px, 3.4vw, 64px); }

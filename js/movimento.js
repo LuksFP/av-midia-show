@@ -27,7 +27,6 @@
 
   marcar(".cabeca .num", "desfoca");
   marcar(".cabeca p", "sobe", 0, 0.35);
-  marcar(".clientes-titulo", "sobe");
   cascata(".rolo", ".peca", "direita", 0.09);
   marcar(".rolo-setas", "sobe", 0, 0.3);
   cascata(".servicos-lista", "li", "cai", 0.36);
