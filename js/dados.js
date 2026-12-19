@@ -11,8 +11,8 @@ window.AV = {
     ativo: true,
     codigo: "MIDIAPRONTA50",          // CONFERIR
     valor: "50%",                    // CONFERIR
-    titulo: "na sua primeira gravação",
-    regra: "Vale para qualquer pacote. Um uso por cliente.", // CONFERIR
+    titulo: "de desconto em qualquer um dos nossos serviços",
+    regra: "Válido uma vez por cliente.", // CONFERIR
     validade: "2026-12-31",          // AAAA-MM-DD; depois disso o popup some sozinho
   },
 
