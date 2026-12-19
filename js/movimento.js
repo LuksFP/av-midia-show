@@ -30,7 +30,7 @@
   marcar(".clientes-titulo", "sobe");
   cascata(".rolo", ".peca", "direita", 0.09);
   marcar(".rolo-setas", "sobe", 0, 0.3);
-  cascata(".servicos-lista", "li", "esquerda", 0.1);
+  cascata(".servicos-lista", "li", "cai", 0.36);
   marcar(".servicos-para", "desfoca", 0, 0.2);
   marcar(".abas", "sobe");
   cascata("#painel-shows", ".ingresso", "gira", 0.1, 0.1);
@@ -53,7 +53,15 @@
     (alvoDe.get(e.target) || [e.target]).forEach((el) => el.classList.add("visto"));
     vigia.unobserve(e.target);
   }), { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+  // Serviços caem um por um: quem dispara é a lista, quando o topo dela passa do meio da tela
+  const vigiaQueda = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+    if (!e.isIntersecting) return;
+    $$('[data-rev="cai"]', e.target).forEach((el) => el.classList.add("visto"));
+    vigiaQueda.unobserve(e.target);
+  }), { rootMargin: "0px 0px -45% 0px" });
+  $$(".servicos-lista").forEach((l) => vigiaQueda.observe(l));
   $$("[data-rev]").forEach((el) => {
+    if (el.dataset.rev === "cai") return;
     if (el.dataset.rev === "cortina") {
       const pai = el.parentElement;
       alvoDe.set(pai, [...(alvoDe.get(pai) || []), el]);

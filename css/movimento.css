@@ -19,6 +19,21 @@
 .js [data-rev].visto { opacity: 1; transform: none; filter: none; }
 .js [data-rev="cortina"].visto { clip-path: inset(-40px -40px -40px -40px); }
 
+/* Serviços: caem de cima um por um e quicam ao pousar */
+.js [data-rev="cai"] { transition: background-color .3s; }
+.js [data-rev="cai"].visto { animation: cai .95s both; animation-delay: var(--d, 0s); }
+.js.parado [data-rev="cai"].visto { animation: none; }
+@keyframes cai {
+  0%   { opacity: 0; transform: translateY(-180px) rotate(-2.5deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  30%  { opacity: 0; }
+  50%  { opacity: 1; }
+  58%  { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  74%  { transform: translateY(-26px) rotate(.6deg); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  88%  { transform: none; animation-timing-function: ease-out; }
+  94%  { transform: translateY(-6px); animation-timing-function: ease-in; }
+  100% { opacity: 1; transform: none; }
+}
+
 /* Títulos: cada palavra sobe de trás de uma máscara */
 .js [data-rev="palavras"] { opacity: 1; }
 .pal { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
