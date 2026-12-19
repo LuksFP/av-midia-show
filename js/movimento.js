@@ -73,7 +73,7 @@
   // Contadores da abertura: contam toda vez que a faixa entra na tela
   const fmt = new Intl.NumberFormat("pt-BR");
   const ficha = document.querySelector(".abertura-ficha");
-  const contadores = $$(".abertura-ficha b").map((b) => {
+  const contadores = $$(".abertura-ficha b:not([data-fixo])").map((b) => {
     const m = b.textContent.match(/^(\D*)([\d.]+)(\D*)$/);
     if (!m) return null;
     const alvo = Number(m[2].replace(/\./g, ""));
