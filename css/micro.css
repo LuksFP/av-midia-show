@@ -238,10 +238,11 @@
 
 /* Foguete: volta pro topo */
 .foguete {
-  position: absolute; right: var(--margem); top: -34px; z-index: 2; width: 68px; height: 68px; border-radius: 50%;
+  position: absolute; right: var(--margem); top: 24px; z-index: 2; width: 68px; height: 68px; border-radius: 50%;
   display: grid; place-items: center; background: #121114; border: 1px solid #3f7cff55; color: #fff;
   box-shadow: 0 0 30px #3f7cff2a; transition: border-color .3s, box-shadow .3s;
 }
+@media (min-width: 761px) { .rodape { padding-top: 116px; } }  /* abre lugar pro foguete entre a faixa e os links */
 .foguete svg { width: 26px; height: 44px; overflow: visible; transition: transform .45s var(--mola); }
 .foguete .corpo { fill: #f4f2f5; }
 .foguete .janela { fill: var(--azul, #3f7cff); stroke: var(--amarelo, #ffc93c); stroke-width: 1.6; }
