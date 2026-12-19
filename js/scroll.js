@@ -31,7 +31,6 @@
   registrar(".cabeca .num", { y: -34 });                       // número da seção flutua e gira
   registrar(".cabeca h2", { x: 56 });                                 // título deriva de lado
   registrar(".peca img, .peca video", (i) => ({ y: alt(i, 48), r: alt(i, 1.6) }));
-  registrar(".clientes-grade img", (i) => ({ y: alt(i, 18) }));       // logos em duas velocidades
   registrar(".servicos-lista li h3", (i) => ({ x: alt(i, 34) }));
   registrar(".servicos-para", { y: -24 });
   registrar(".demo-cabeca h2", { x: -44 });

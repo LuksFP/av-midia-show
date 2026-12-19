@@ -64,22 +64,16 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 }
 
 /* ---------- Clientes ---------- */
-.clientes { padding: 72px var(--margem) 40px; }
-.clientes-titulo { font: 500 15px var(--display); color: var(--cinza); text-transform: none; margin-bottom: 22px; letter-spacing: 0; }
-.clientes-grade {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
-  gap: 10px;
-}
-.clientes-grade li {
-  height: 96px; display: grid; place-items: center; padding: 16px 18px;
-  background: var(--tinta-2); border: 1px solid var(--linha); border-radius: var(--raio);
-  transition: border-color .25s, background-color .25s;
-}
-.clientes-grade li:hover { border-color: #fc117666; background: #1c1a1f; }
-.clientes-grade img { max-height: 54px; max-width: 100%; width: auto; object-fit: contain; opacity: .82; transition: opacity .2s, transform .25s; }
-.clientes-grade li:hover img { opacity: 1; transform: scale(1.08); }
-.clientes-grade img.escuro { filter: invert(1) hue-rotate(180deg); } /* logos pretas sobre preto */
+.clientes { padding: 72px 0 clamp(56px, 6vw, 100px); overflow: clip; }
+.clientes-titulo { font: 500 15px var(--display); color: var(--cinza); text-transform: none; margin: 0 var(--margem) clamp(26px, 3vw, 44px); letter-spacing: 0; }
+/* carrossel: as logos passam soltas, de ponta a ponta da tela, e só andam com a rolagem */
+.clientes-fileiras { --larg: max(150px, 13vw); --alt: clamp(64px, 6.4vw, 130px); display: grid; gap: clamp(26px, 3.4vw, 64px); }
+.clientes-fileiras ul { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; will-change: transform; }
+.clientes-fileiras ul + ul { margin-left: calc(var(--larg) / -2); }  /* desencontra da de cima */
+.clientes-fileiras li { flex: none; width: var(--larg); height: var(--alt); display: grid; place-items: center; }
+.clientes-fileiras img { max-width: 66%; max-height: var(--alt); width: auto; height: auto; object-fit: contain; opacity: .85; transition: opacity .25s, scale .45s var(--mola); }
+.clientes-fileiras li:hover img { opacity: 1; scale: 1.1; }
+.clientes-fileiras img.escuro { filter: invert(1) hue-rotate(180deg); } /* logos pretas sobre preto */
 
 /* ---------- Portfólio ---------- */
 .portfolio { padding-bottom: 100px; }

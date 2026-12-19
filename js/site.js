@@ -89,8 +89,13 @@
     ["conexaok", "Conexão K"], ["dlp", "DLP Vinhos e Destilados"], ["bg", "BG"],
   ];
   const escuros = new Set(["bg", "zezo", "classichall"]);
-  $("#clientes").innerHTML = clientes.map(([id, nome]) =>
-    `<li><img src="img/cli-${id}.webp" alt="${nome}" loading="lazy"${escuros.has(id) ? ' class="escuro"' : ""}></li>`).join("");
+  // duas fileiras que a rolagem empurra, uma pra cada lado (orbita.js). Cada uma repete a
+  // lista uma vez pra nunca sobrar buraco na ponta; a cópia fica fora do leitor de tela.
+  const logo = ([id, nome], copia) =>
+    `<li${copia ? ' aria-hidden="true"' : ""}><img src="img/cli-${id}.webp" alt="${copia ? "" : nome}"${escuros.has(id) ? ' class="escuro"' : ""}></li>`;
+  const meio = Math.ceil(clientes.length / 2);
+  $("#clientes").innerHTML = [clientes.slice(0, meio), clientes.slice(meio)].map((f) =>
+    `<ul>${f.map((c) => logo(c, false)).join("")}${f.map((c) => logo(c, true)).join("")}</ul>`).join("");
 
   // ---------- Portfólio ----------
   const rolo = $("#rolo");

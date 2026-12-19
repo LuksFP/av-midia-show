@@ -71,39 +71,6 @@ body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden 
 .abertura { background: var(--tinta); }
 .mira.hero .mira-orbita { display: none; }
 
-/* ---------- Clientes em órbita (computador) ---------- */
-.clientes.orbital { height: clamp(640px, 60vw, 900px); padding: 72px 0 0; overflow: hidden; }
-.clientes.orbital .clientes-titulo { position: absolute; top: 72px; left: var(--margem); z-index: 3; margin: 0; }
-.clientes.orbital .clientes-grade { position: absolute; inset: 0; display: block; }
-.clientes.orbital .clientes-grade li {
-  position: absolute; left: 0; top: 0; width: 124px; height: 74px; padding: 12px 14px;
-  will-change: transform; cursor: default;
-  transition: border-color .25s, background-color .25s, box-shadow .25s;
-}
-.clientes.orbital .clientes-grade li:hover { box-shadow: 0 0 0 1px var(--rosa), 0 0 34px #fc117655; z-index: 9 !important; }
-.clientes.orbital .clientes-grade img { max-height: 46px; }
-.clientes-trilhas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.clientes-trilhas ellipse { fill: none; stroke: #ffffff22; stroke-width: 1; stroke-dasharray: 3 8; }
-.clientes-trilhas ellipse:nth-child(2) { stroke: #3f7cff55; stroke-dasharray: none; }
-.clientes-trilhas ellipse:nth-child(3) { stroke: #ffc93c38; }
-.clientes-nucleo {
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4;
-  width: 190px; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center;
-  background: radial-gradient(circle at 35% 30%, #2a1020, #0b0b0c 70%); border: 1px solid #fc117666;
-  box-shadow: 0 0 60px #3f7cff30, inset 0 0 30px #3f7cff1c;
-}
-.clientes-nucleo::before, .clientes-nucleo::after {
-  content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1px solid var(--rosa);
-  animation: onda-ar 3.2s cubic-bezier(.2, .6, .3, 1) infinite; pointer-events: none;
-}
-.clientes-nucleo::after { animation-delay: 1.6s; border-color: var(--azul); }
-@keyframes onda-ar { from { transform: scale(1); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
-.clientes-nome {
-  position: absolute; left: 50%; top: calc(50% + 118px); translate: -50% 0; z-index: 4;
-  font: 12px var(--mono); color: var(--rosa); opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap;
-}
-.clientes-nome.on { opacity: 1; }
-
 /* ---------- Número de seção com satélite ---------- */
 .cabeca .num, .orcamento .num {
   position: relative; display: inline-flex; align-items: center; justify-self: start;
@@ -184,5 +151,4 @@ body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden 
 /* Animações infinitas só rodam com o elemento na tela (o orbita.js liga .orb-visivel).
    Fora da tela elas seguiam vivas e pesavam ~30% da rolagem no PC fraco. */
 .cabeca .num:not(.orb-visivel)::after, .orcamento .num:not(.orb-visivel)::after,
-.sinal:not(.orb-visivel) span,
-.clientes-nucleo:not(.orb-visivel)::before, .clientes-nucleo:not(.orb-visivel)::after { animation: none; }
+.sinal:not(.orb-visivel) span { animation: none; }

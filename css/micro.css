@@ -95,16 +95,14 @@
 .tremor { animation: tremor .35s cubic-bezier(.3,0,.2,1); }
 @keyframes tremor { 20% { translate: 0 3px; } 45% { translate: 0 -1px; } 70% { translate: 0 1px; } }
 
-/* luz que segue o mouse. Nas logos das emissoras a camada só existe com o mouse em cima:
-   elas giram em órbita (transform a cada quadro) e 22 camadas com variável no fundo faziam o
-   navegador recalcular estilo o tempo todo (82% do tempo com a página parada, medido em 2688 px) */
-.plano::after, .clientes-grade li:hover::after {
+/* luz que segue o mouse */
+.plano::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 50%), #fc117622, transparent 65%);
   opacity: 0; transition: opacity .3s;
 }
-.plano:hover::after, .clientes-grade li:hover::after { opacity: 1; }
-.plano, .clientes-grade li { position: relative; }
+.plano:hover::after { opacity: 1; }
+.plano { position: relative; }
 
 .lista-itens li.entra { animation: item-entra .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 45ms); }
 @keyframes item-entra { from { opacity: 0; transform: translateX(-10px); } }

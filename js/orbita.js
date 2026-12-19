@@ -1,5 +1,5 @@
 // Camada espacial: céu com estrelas (estica na rolagem rápida, estrela cadente amarela/azul/rosa),
-// emissoras clientes em órbita,
+// carrossel das emissoras clientes empurrado pela rolagem,
 // número de seção com satélite, sinal no orçamento e cursor com satélite.
 // Um laço só de requestAnimationFrame, e cada parte só calcula quando está na tela.
 (() => {
@@ -7,8 +7,6 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const html = document.documentElement;
   const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const TAU = Math.PI * 2;
-  const NS = "http://www.w3.org/2000/svg";
 
   let W = innerWidth, H = innerHeight;
   let px = 0, py = 0;          // mouse normalizado, -1..1
@@ -99,79 +97,23 @@
     }
   };
 
-  // ---------- Clientes em órbita (só tela larga) ----------
-  const secCli = $(".clientes"), lista = $("#clientes");
-  let itens = [], trilhas = null, nucleo = null, nomeCli = null, cliNaTela = false, emOrbita = false;
-  const ordem = [5, 8, 9];   // quantos em cada trilha, de dentro pra fora
-  const trilhaCfg = [{ k: 0.2, vel: 0.00009 }, { k: 0.31, vel: -0.00006 }, { k: 0.415, vel: 0.000045 }];
-  const freio = [1, 1, 1];
-  const montarOrbita = () => {
-    const quer = W >= 900;
-    if (quer === emOrbita) return;
-    emOrbita = quer;
-    if (!quer) {
-      secCli.classList.remove("orbital");
-      trilhas?.remove(); nucleo?.remove(); nomeCli?.remove(); trilhas = nucleo = nomeCli = null;
-      itens.forEach(({ li }) => { li.style.transform = ""; li.style.zIndex = ""; li.style.opacity = ""; });
-      itens = [];
-      return;
-    }
-    secCli.classList.add("orbital");
-    trilhas = document.createElementNS(NS, "svg"); trilhas.setAttribute("class", "clientes-trilhas"); trilhas.setAttribute("aria-hidden", "true");
-    trilhaCfg.forEach(() => trilhas.append(document.createElementNS(NS, "ellipse")));
-    secCli.prepend(trilhas);
-    nucleo = document.createElement("div"); nucleo.className = "clientes-nucleo"; nucleo.setAttribute("aria-hidden", "true");
-    nucleo.innerHTML = '<img src="img/logo-midia-pronta.svg" alt="" width="138" height="33">';
-    nomeCli = document.createElement("p"); nomeCli.className = "clientes-nome"; nomeCli.setAttribute("aria-hidden", "true");
-    secCli.append(nucleo, nomeCli);
-    vigiaVisivel.observe(nucleo);
-    const lis = $$("li", lista);
-    let i = 0;
-    itens = [];
-    ordem.forEach((n, t) => {
-      for (let j = 0; j < n && i < lis.length; j++, i++) {
-        const li = lis[i];
-        li.removeAttribute("data-rev"); li.classList.add("visto");  // a órbita já é a entrada (sem transição de entrada brigando com o laço)
-        itens.push({ li, t, ang: (j / n) * TAU + t * 0.7 });
-        li.onpointerenter = () => { freio[t] = 0; nomeCli.textContent = li.querySelector("img").alt; nomeCli.classList.add("on"); };
-        li.onpointerleave = () => { freio[t] = 1; nomeCli.classList.remove("on"); };
-      }
+  // ---------- Carrossel dos clientes: quem empurra é a rolagem ----------
+  const secCli = $(".clientes"), fileiras = $$("#clientes ul");
+  let cliNaTela = false, cliTopo = 0, cliH = 1, cliAnda = [];
+  const medirClientes = () => {
+    cliTopo = secCli.getBoundingClientRect().top + scrollY; cliH = secCli.offsetHeight;
+    const passa = H + cliH;  // quanto se rola enquanto a seção cruza a tela
+    cliAnda = fileiras.map((f) => {
+      const lista = f.scrollWidth / 2;  // a segunda metade é a cópia
+      // anda o bastante pra mostrar a lista inteira, sem disparar nem quase parar
+      return Math.min(lista, Math.max(passa * 0.6, Math.min(passa * 1.4, lista - W + f.firstElementChild.offsetWidth)));
     });
   };
-  const vel_t = [0, 0, 0];
-  let cliW = 0, cliH = 0, cliTopo = 0, ultimoAbre = -1;
-  const medirClientes = () => { cliW = secCli.clientWidth; cliH = secCli.clientHeight; cliTopo = secCli.getBoundingClientRect().top + scrollY; trilhaCfg.forEach((c) => { c.rx1 = 0; }); ultimoAbre = -1; };
-  const desenharClientes = (dt) => {
-    const w = cliW, h = cliH;
-    const ccx = w / 2, ccy = h / 2 + 30;
-    const p = (H - (cliTopo - sy)) / (H + h);       // 0 entrando, 1 saindo
-    const abre = Math.min(1, Math.max(0.35, p * 2.2));
-    const ells = trilhas.children;
-    // trilhas desenhadas abertas UMA vez; o "abrir" da entrada é scale no SVG (sem repintar)
-    trilhaCfg.forEach((c, t) => {
-      vel_t[t] += (c.vel * freio[t] - vel_t[t]) * 0.08;
-      if (!c.rx1) {
-        c.rx1 = w * c.k; c.ry1 = Math.min(c.rx1 * 0.5, (h - 150) / 2 * (t + 1) / 3 + 40);
-        ells[t].setAttribute("cx", ccx); ells[t].setAttribute("cy", ccy);
-        ells[t].setAttribute("rx", c.rx1); ells[t].setAttribute("ry", c.ry1);
-        trilhas.style.transformOrigin = `${ccx}px ${ccy}px`; trilhas.style.willChange = "transform";
-      }
-      c.rx = c.rx1 * abre; c.ry = c.ry1 * abre;
-    });
-    if (Math.abs(abre - ultimoAbre) > 0.0005) { ultimoAbre = abre; trilhas.style.transform = `scale(${abre.toFixed(4)})`; }
-    itens.forEach((it) => {
-      it.ang += vel_t[it.t] * dt * (1 + Math.min(3, Math.abs(vel) * 0.05));
-      const c = trilhaCfg[it.t];
-      const x = ccx + Math.cos(it.ang) * c.rx, y = ccy + Math.sin(it.ang) * c.ry;
-      const prof = Math.sin(it.ang);
-      const esc = 0.82 + 0.18 * (prof + 1) / 2;
-      const z = prof > 0 ? 5 : 2;
-      if (it.z !== z) { it.z = z; it.li.style.zIndex = z; }
-      const tf = `translate3d(${(x - 62).toFixed(1)}px,${(y - 37).toFixed(1)}px,0) scale(${esc.toFixed(3)})`;
-      if (tf !== it.tf) { it.tf = tf; it.li.style.transform = tf; }
-    });
+  const desenharClientes = () => {
+    const p = Math.max(0, Math.min(1, (H - (cliTopo - sy)) / (H + cliH)));  // 0 entrando, 1 saindo
+    fileiras.forEach((f, i) => { f.style.transform = `translate3d(${(-cliAnda[i] * (i % 2 ? 1 - p : p)).toFixed(1)}px,0,0)`; });
   };
-  new IntersectionObserver(([e]) => { cliNaTela = e.isIntersecting; if (cliNaTela) acordar(); }, { rootMargin: "0px" }).observe(secCli);  // margem 0: com 100px o laço girava no topo da página com a seção ainda fora da tela
+  new IntersectionObserver(([e]) => { cliNaTela = e.isIntersecting; if (cliNaTela) acordar(); }).observe(secCli);
 
   // ---------- Sinal no orçamento ----------
   const orc = $(".orcamento-texto");
@@ -184,7 +126,7 @@
   let orcTopo = 0, orcAlt = 1;
 
   // ---------- Animações infinitas só na tela ----------
-  // satélites dos números, anéis do sinal e ondas do centro dos clientes (regra no fim do orbita.css)
+  // satélites dos números, anéis do sinal (regra no fim do orbita.css)
   const vigiaVisivel = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("orb-visivel", e.isIntersecting)), { rootMargin: "80px" });
   $$(".cabeca .num, .orcamento .num").forEach((el) => vigiaVisivel.observe(el));
   vigiaVisivel.observe(sinal);
@@ -199,7 +141,7 @@
     document.addEventListener("pointerover", (e) => {
       const el = e.target;
       mira.classList.toggle("som", !!el.closest(".peca-video"));
-      mira.classList.toggle("alvo", !el.closest(".peca-video") && !!el.closest("a, button, summary, select, input, textarea, label, [role=tab], .clientes-grade li"));
+      mira.classList.toggle("alvo", !el.closest(".peca-video") && !!el.closest("a, button, summary, select, input, textarea, label, [role=tab], .clientes-fileiras li"));
       mira.classList.toggle("hero", !!el.closest(".abertura") || (!!el.closest(".topo") && sy < H * 0.7));  // na hero, sem satélite
       mira.classList.toggle("claro", !!el.closest(".pacotes, .form, .cupom-ingresso"));
     });
@@ -219,15 +161,13 @@
   pausar.addEventListener("click", () => {
     parado = !parado; html.classList.toggle("parado", parado); rotulo();
     try { localStorage.setItem("ms-parado", parado ? "1" : "0"); } catch { /* anônimo */ }
-    if (!parado) { dormindo = false; t0 = performance.now(); requestAnimationFrame(quadro); }
+    if (!parado) { dormindo = false; requestAnimationFrame(quadro); }
   });
   rotulo(); html.classList.toggle("parado", parado);
   $(".rodape-fim")?.before(pausar);
 
   // ---------- Laço ----------
-  let t0 = performance.now();
   const quadro = (t) => {
-    const dt = Math.min(50, t - t0); t0 = t;
     sy = window.AV?.sy ?? scrollY;
     const dy = sy - ultimoY; ultimoY = sy;
     vel += (dy - vel) * 0.2;
@@ -239,28 +179,28 @@
       miraAndando = true;
     }
     mouseMexeu = false;
-    if (parado) { desenharCeu(0); if (cliNaTela && emOrbita) desenharClientes(0); return; }
+    if (parado) { desenharCeu(0); if (cliNaTela) desenharClientes(); return; }
     desenharCeu(t);
-    if (cliNaTela && emOrbita) desenharClientes(dt);
+    if (cliNaTela) desenharClientes();
     const roTop = orcTopo - sy;
     // rotate direto + camada própria: a variável --giro recalculava os filhos e repintava o círculo
     if (roTop < H && roTop > -orcAlt) sinal.style.rotate = `${((H - roTop) * 0.08).toFixed(1)}deg`;
-    // Dorme quando nada pede quadro: clientes fora da tela, sem rolar, sem mouse.
+    // Dorme quando nada pede quadro: sem rolar, sem mouse.
     // Rolagem, mouse ou a seção voltando pra tela acordam (acordar()).
-    const ocupado = (cliNaTela && emOrbita) || miraAndando || Math.abs(vel) > 0.05;
+    const ocupado = miraAndando || Math.abs(vel) > 0.05;
     if (!document.hidden && ocupado) requestAnimationFrame(quadro); else dormindo = true;
   };
   let dormindo = false, mouseMexeu = false;
-  const acordar = () => { if (dormindo && !parado && !document.hidden) { dormindo = false; t0 = performance.now(); requestAnimationFrame(quadro); } };
+  const acordar = () => { if (dormindo && !parado && !document.hidden) { dormindo = false; requestAnimationFrame(quadro); } };
   addEventListener("scroll", acordar, { passive: true });
   addEventListener("pointermove", () => { mouseMexeu = true; acordar(); }, { passive: true });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && !parado) { dormindo = false; t0 = performance.now(); requestAnimationFrame(quadro); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !parado) { dormindo = false; requestAnimationFrame(quadro); } });
 
   const medirTopos = () => {
-    if (emOrbita) medirClientes();
+    medirClientes(); desenharClientes();
     orcTopo = secOrc.getBoundingClientRect().top + scrollY; orcAlt = secOrc.offsetHeight;
   };
-  const medir = () => { W = innerWidth; H = innerHeight; criarCeu(); montarOrbita(); medirTopos(); };
+  const medir = () => { W = innerWidth; H = innerHeight; criarCeu(); medirTopos(); };
   // o portfólio preso muda a altura da página depois do load: remede de tempos em tempos
   new ResizeObserver(() => { clearTimeout(espera2); espera2 = setTimeout(medirTopos, 150); }).observe(document.body);
   let espera2;

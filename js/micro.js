@@ -111,7 +111,7 @@
   // ---------- Luz que segue o mouse ----------
   if (mouse) {
     document.addEventListener("pointermove", (e) => {
-      const alvo = e.target.closest?.(".plano, .clientes-grade li");
+      const alvo = e.target.closest?.(".plano");
       if (!alvo) return;
       const r = alvo.getBoundingClientRect();
       alvo.style.setProperty("--lx", `${e.clientX - r.left}px`);
