@@ -66,31 +66,10 @@ body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden 
 /* seções de fundo cinza deixam o céu passar de leve */
 .servicos, .duvidas { background: #161518d9; }
 
-/* ---------- Anéis em volta do visor ---------- */
+/* ---------- Abertura: nada de espaço aqui, o fundo tapa o céu ---------- */
 .visor { z-index: 1; }
-/* hero em tela cheia: sem anéis/astros por cima do vídeo */
-.abertura .orb-svg, .abertura .astro { display: none; }
-.orb-svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
-.orb-tras { z-index: 0; }
-.orb-frente { z-index: 2; }
-.orb-svg path { fill: none; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.orb-tras path { stroke: #ffffff2e; stroke-dasharray: 2 7; }
-.orb-frente path { stroke: #fc1176b0; }
-.orb-frente path:nth-child(2) { stroke: #5b8dff; stroke-width: 1.8; }
-.orb-frente path:nth-child(3) { stroke: #ffc93cd0; stroke-width: 1.8; stroke-dasharray: 14 6 2 6; }
-.astro {
-  position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform;
-  display: flex; align-items: center; gap: 7px; white-space: nowrap;
-  font: 12px/1 var(--mono); color: #fff; letter-spacing: .02em;
-  padding: 7px 10px 7px 8px; border-radius: 7px;
-  background: #121114f0; border: 1px solid #ffffff26;
-}
-.astro i { width: 7px; height: 7px; border-radius: 50%; background: var(--rosa); box-shadow: 0 0 10px var(--rosa); }
-.astro:nth-of-type(3n+2) i { background: var(--azul-claro); box-shadow: 0 0 10px var(--azul); }
-.astro:nth-of-type(3n) i { background: var(--amarelo); box-shadow: 0 0 10px var(--amarelo); }
-.astro.lua { padding: 0; border: 0; background: none; }
-.astro.lua i { width: 10px; height: 10px; background: var(--amarelo); box-shadow: 0 0 12px var(--amarelo); }
-@media (max-width: 600px) { .astro { font-size: 10.5px; padding: 5px 8px 5px 6px; gap: 5px; } }
+.abertura { background: var(--tinta); }
+.mira.hero .mira-orbita { display: none; }
 
 /* ---------- Clientes em órbita (computador) ---------- */
 .clientes.orbital { height: clamp(640px, 60vw, 900px); padding: 72px 0 0; overflow: hidden; }

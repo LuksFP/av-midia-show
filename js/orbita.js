@@ -1,5 +1,5 @@
 // Camada espacial: céu com estrelas (estica na rolagem rápida, estrela cadente amarela/azul/rosa),
-// anéis em volta do visor com os serviços orbitando, emissoras clientes em órbita,
+// emissoras clientes em órbita,
 // número de seção com satélite, sinal no orçamento e cursor com satélite.
 // Um laço só de requestAnimationFrame, e cada parte só calcula quando está na tela.
 (() => {
@@ -95,93 +95,6 @@
       proximaCadente = t + 6000 + Math.random() * 7000;
     }
   };
-
-  // ---------- Anéis em volta do visor ----------
-  const abertura = $(".abertura"), visor = $(".visor");
-  const svgTras = document.createElementNS(NS, "svg"), svgFrente = document.createElementNS(NS, "svg");
-  svgTras.setAttribute("class", "orb-svg orb-tras"); svgFrente.setAttribute("class", "orb-svg orb-frente");
-  [svgTras, svgFrente].forEach((s) => { s.setAttribute("aria-hidden", "true"); abertura.append(s); });
-  // cada anel: tamanho em relação ao visor, achatamento, inclinação
-  const aneis = [
-    { k: 0.66, ach: 0.26, inc: -16 },
-    { k: 0.84, ach: 0.3, inc: -9 },
-    { k: 1.02, ach: 0.22, inc: -22 },
-  ];
-  aneis.forEach((a) => {
-    a.tras = document.createElementNS(NS, "path"); svgTras.append(a.tras);
-    a.frente = document.createElementNS(NS, "path"); svgFrente.append(a.frente);
-  });
-  const nomes = [["Áudio", 0, 0.0], ["Vídeo", 1, 1.3], ["Locução", 2, 2.4], ["Design", 0, 3.4], ["Fotografia", 1, 4.4], ["Motion", 2, 5.4]];
-  const astros = nomes.map(([nome, anel, ang], i) => {
-    const el = document.createElement("span");
-    el.className = "astro"; el.setAttribute("aria-hidden", "true");
-    el.innerHTML = `<i></i>${nome}`;
-    abertura.append(el);
-    return { el, anel, ang, vel: (anel === 1 ? -1 : 1) * (0.00016 + 0.00005 * (2 - anel)), movel: i > 3 };
-  });
-  // luas: só um ponto, mais rápidas
-  [[0, 2.0], [2, 0.6], [1, 3.9]].forEach(([anel, ang]) => {
-    const el = document.createElement("span");
-    el.className = "astro lua"; el.setAttribute("aria-hidden", "true"); el.innerHTML = "<i></i>";
-    abertura.append(el);
-    astros.push({ el, anel, ang, vel: 0.0005 * (anel === 1 ? -1 : 1), movel: false });
-  });
-  let ultimoAlfa = "", cx = 0, cy = 0, base = 0, aberturaNaTela = true, tiltX = 0, tiltY = 0, aberturaTopo = 0, aberturaAlt = 1, ultimaChave = "";
-  const medirVisor = () => {
-    const ra = abertura.getBoundingClientRect(), rv = visor.getBoundingClientRect();
-    aberturaTopo = ra.top + scrollY; aberturaAlt = ra.height;
-    cx = rv.left - ra.left + rv.width / 2;
-    cy = rv.top - ra.top + rv.height / 2;
-    base = rv.width * (W < 900 ? 0.62 : 0.72);
-    [svgTras, svgFrente].forEach((s) => { s.setAttribute("width", ra.width); s.setAttribute("height", ra.height); });
-    astros.forEach((a) => { a.el.style.display = W < 600 && a.movel ? "none" : ""; });
-  };
-  const desenharAneis = (dt) => { return; // hero em tela cheia: anéis desligados
-    const sai = Math.min(1, Math.max(0, (sy - aberturaTopo) / (aberturaAlt * 0.8)));  // 0 parado, 1 saiu
-    tiltX += (px - tiltX) * 0.05; tiltY += (py - tiltY) * 0.05;
-    const abre = 1 + sai * 0.6;
-    const giro = 1 + sai * 5 + Math.min(4, Math.abs(vel) * 0.08);
-    const alfa = 1 - sai * 0.85;
-    const alfaTxt = alfa.toFixed(2);
-    if (alfaTxt !== ultimoAlfa) { ultimoAlfa = alfaTxt; svgTras.style.opacity = svgFrente.style.opacity = alfaTxt; }
-    // Os caminhos são desenhados UMA vez (tamanho de repouso). Abrir, girar com a rolagem e
-    // inclinar com o mouse viram transform no SVG inteiro, que a placa aplica sem repintar.
-    // Antes o "d" mudava a cada quadro e o SVG (até 4900x4800 px) era repintado inteiro.
-    // Todos os anéis têm o mesmo centro, então girar/escalar o SVG em volta dele dá a mesma figura.
-    if (ultimaChave !== `${base}|${cx}|${cy}`) {
-      ultimaChave = `${base}|${cx}|${cy}`;
-      aneis.forEach((a) => {
-        a.rx0 = base * a.k; a.ry0 = a.rx0 * a.ach;
-        const g = `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${a.inc})`;
-        // y para baixo no SVG: sweep 1 passa por cima (metade de trás), 0 por baixo (frente)
-        a.tras.setAttribute("d", `M${-a.rx0} 0A${a.rx0} ${a.ry0} 0 0 1 ${a.rx0} 0`);
-        a.frente.setAttribute("d", `M${-a.rx0} 0A${a.rx0} ${a.ry0} 0 0 0 ${a.rx0} 0`);
-        a.tras.setAttribute("transform", g); a.frente.setAttribute("transform", g);
-      });
-      [svgTras, svgFrente].forEach((s) => { s.style.transformOrigin = `${cx}px ${cy}px`; s.style.willChange = "transform"; });
-    }
-    const giroSvg = tiltX * 5 - sai * 10;
-    const tf = `rotate(${giroSvg.toFixed(2)}deg) scale(${abre.toFixed(3)})`;
-    if (tf !== svgTras.style.transform) svgTras.style.transform = svgFrente.style.transform = tf;
-    aneis.forEach((a) => {
-      a.rx = a.rx0 * abre; a.ry = a.ry0 * abre;
-      a.rad = ((a.inc + giroSvg) * Math.PI) / 180;
-    });
-    astros.forEach((s) => {
-      s.ang += s.vel * dt * giro;
-      const a = aneis[s.anel];
-      const ex = Math.cos(s.ang) * a.rx, ey = Math.sin(s.ang) * a.ry;
-      const x = cx + ex * Math.cos(a.rad) - ey * Math.sin(a.rad);
-      const y = cy + ex * Math.sin(a.rad) + ey * Math.cos(a.rad);
-      const prof = Math.sin(s.ang);           // >0 na frente do visor
-      const esc = 0.78 + 0.22 * (prof + 1) / 2;
-      const z = prof > 0 ? 3 : 0, op = ((prof > 0 ? 1 : 0.5) * alfa).toFixed(2);
-      if (s.z !== z) { s.z = z; s.el.style.zIndex = z; }
-      if (s.op !== op) { s.op = op; s.el.style.opacity = op; }
-      s.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) scale(${esc.toFixed(3)})`;
-    });
-  };
-  new IntersectionObserver(([e]) => { aberturaNaTela = e.isIntersecting; if (aberturaNaTela) acordar(); }).observe(abertura);
 
   // ---------- Clientes em órbita (só tela larga) ----------
   const secCli = $(".clientes"), lista = $("#clientes");
@@ -284,6 +197,7 @@
       const el = e.target;
       mira.classList.toggle("som", !!el.closest(".peca-video"));
       mira.classList.toggle("alvo", !el.closest(".peca-video") && !!el.closest("a, button, summary, select, input, textarea, label, [role=tab], .clientes-grade li"));
+      mira.classList.toggle("hero", !!el.closest(".abertura") || (!!el.closest(".topo") && sy < H * 0.7));  // na hero, sem satélite
       mira.classList.toggle("claro", !!el.closest(".pacotes, .form, .cupom-ingresso"));
     });
     document.addEventListener("pointerleave", () => { mira.classList.remove("on"); ponto.classList.remove("on"); });
@@ -322,16 +236,15 @@
       miraAndando = true;
     }
     mouseMexeu = false;
-    if (parado) { desenharCeu(0); if (aberturaNaTela) desenharAneis(0); if (cliNaTela && emOrbita) desenharClientes(0); return; }
+    if (parado) { desenharCeu(0); if (cliNaTela && emOrbita) desenharClientes(0); return; }
     desenharCeu(t);
-    if (aberturaNaTela) desenharAneis(dt);
     if (cliNaTela && emOrbita) desenharClientes(dt);
     const roTop = orcTopo - sy;
     // rotate direto + camada própria: a variável --giro recalculava os filhos e repintava o círculo
     if (roTop < H && roTop > -orcAlt) sinal.style.rotate = `${((H - roTop) * 0.08).toFixed(1)}deg`;
-    // Dorme quando nada pede quadro: visor e clientes fora da tela, sem rolar, sem mouse.
-    // Rolagem, mouse ou uma das duas seções voltando pra tela acordam (acordar()).
-    const ocupado = aberturaNaTela || (cliNaTela && emOrbita) || miraAndando || Math.abs(vel) > 0.05;
+    // Dorme quando nada pede quadro: clientes fora da tela, sem rolar, sem mouse.
+    // Rolagem, mouse ou a seção voltando pra tela acordam (acordar()).
+    const ocupado = (cliNaTela && emOrbita) || miraAndando || Math.abs(vel) > 0.05;
     if (!document.hidden && ocupado) requestAnimationFrame(quadro); else dormindo = true;
   };
   let dormindo = false, mouseMexeu = false;
@@ -341,7 +254,7 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !parado) { dormindo = false; t0 = performance.now(); requestAnimationFrame(quadro); } });
 
   const medirTopos = () => {
-    medirVisor(); if (emOrbita) medirClientes();
+    if (emOrbita) medirClientes();
     orcTopo = secOrc.getBoundingClientRect().top + scrollY; orcAlt = secOrc.offsetHeight;
   };
   const medir = () => { W = innerWidth; H = innerHeight; criarCeu(); montarOrbita(); medirTopos(); };
