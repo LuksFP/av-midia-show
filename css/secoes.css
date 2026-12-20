@@ -73,7 +73,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 /* o céu volta aos poucos por trás do portfólio, sem linha de corte */
 .clientes::after { content: ""; position: absolute; inset: 100% 0 auto; height: clamp(140px, 18vw, 360px); background: linear-gradient(var(--tinta), transparent); pointer-events: none; }
 .clientes .cabeca { margin-bottom: clamp(44px, 4vw, 72px); }
-.clientes .num { font-size: min(14px, 3.1vw); }  /* rótulo comprido: cabe em celular estreito */
+.clientes .cabeca h2 { grid-column: 1 / -1; text-wrap: balance; }  /* frase comprida: usa a largura toda, sem palavra sozinha na última linha */
 /* carrossel: as logos passam sozinhas, de ponta a ponta da tela, uma fileira pra cada lado.
    A lista vem repetida, então andar metade da fileira emenda sem pulo. */
 .clientes-fileiras { --larg: max(150px, 13vw); --alt: clamp(64px, 6.4vw, 130px); display: grid; gap: clamp(26px, 3.4vw, 64px); }
