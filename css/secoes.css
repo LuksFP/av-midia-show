@@ -39,7 +39,9 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .botao-vidro:hover { transform: translateY(-2px); border-color: #ffffff59; }
 .botao-circulo { display: grid; place-content: center; width: 42px; height: 42px; border-radius: 50%;
   background: var(--rosa); color: #fff; font-size: 19px; }
-.botao-ponto { width: 9px; height: 9px; border-radius: 50%; background: #2ee66b; box-shadow: 0 0 10px #2ee66b; }
+.botao-ponto { width: 9px; height: 9px; border-radius: 50%; background: #2ee66b; box-shadow: 0 0 10px #2ee66b; animation: piscar 1.2s steps(2) infinite; }  /* pisca igual ao REC do topo */
+.online { white-space: nowrap; }
+.online .botao-ponto { display: inline-block; margin: 0 7px 0 5px; }
 .abertura-ficha {
   position: relative; z-index: 2; list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -61,6 +63,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
   .abertura-ficha li { padding: 16px 8px 18px 14px; font-size: 13px; }
   .abertura-ficha li:first-child { padding-left: var(--margem); }
   .abertura-ficha b { font-size: clamp(23px, 7vw, 40px); }
+  .online .botao-ponto { margin-left: 0; }  /* cai pra linha de baixo: alinha com o 24hs */
 }
 
 /* ---------- Clientes ---------- */
