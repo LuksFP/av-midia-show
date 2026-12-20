@@ -208,7 +208,7 @@
 }
 .servicos-lista li:hover h3::after { transform: scaleX(1); }
 .servicos-lista li:hover { background: linear-gradient(90deg, #3f7cff1c, #3f7cff05 60%, transparent); }
-.servicos-lista li:hover::before { color: var(--amarelo, #ffc93c); text-shadow: 0 0 12px #ffc93c88; }
+.servicos-lista li:hover summary::before { color: var(--amarelo, #ffc93c); text-shadow: 0 0 12px #ffc93c88; }
 
 /* "Para empresas, agências...": as palavras acendem em onda quando a frase aparece */
 .para-p { display: inline-block; transition: color .25s, transform .3s var(--mola); }
