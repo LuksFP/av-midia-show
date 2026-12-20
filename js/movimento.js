@@ -21,7 +21,7 @@
   // Títulos: quebra em palavras
   $$(".cabeca h2, .orcamento h2, .equipe-titulo, .socio h3").forEach((h) => {
     const palavras = h.textContent.trim().split(/\s+/);
-    h.innerHTML = palavras.map((p, i) => `<span class="pal" style="--i:${i}"><span>${p}</span></span>`).join(" ");
+    (h.querySelector("button") || h).innerHTML = palavras.map((p, i) => `<span class="pal" style="--i:${i}"><span>${p}</span></span>`).join(" ");
     h.dataset.rev = "palavras";
   });
 
@@ -29,7 +29,7 @@
   marcar(".cabeca p", "sobe", 0, 0.35);
   cascata(".rolo", ".peca", "direita", 0.09);
   marcar(".rolo-setas", "sobe", 0, 0.3);
-  cascata(".servicos-lista", "li", "cai", 0.36);
+  cascata(".servicos-lista", "li", "cai", 0.17);
   marcar(".abas", "sobe");
   cascata("#painel-shows", ".ingresso", "gira", 0.1, 0.1);
   cascata("#painel-publicidade", ".plano", "sobe", 0.1);
@@ -51,13 +51,33 @@
     (alvoDe.get(e.target) || [e.target]).forEach((el) => el.classList.add("visto"));
     vigia.unobserve(e.target);
   }), { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
-  // Serviços caem um por um: quem dispara é a lista, quando o topo dela passa do meio da tela
-  const vigiaQueda = new IntersectionObserver((entradas) => entradas.forEach((e) => {
-    if (!e.isIntersecting) return;
-    $$('[data-rev="cai"]', e.target).forEach((el) => el.classList.add("visto"));
-    vigiaQueda.unobserve(e.target);
-  }), { rootMargin: "0px 0px -45% 0px" });
-  $$(".servicos-lista").forEach((l) => vigiaQueda.observe(l));
+  // Serviços: clicar em "O que fazemos" abre a lista e eles caem um por um; clicar de novo recolhe
+  const abrir = document.getElementById("servicos-abrir"), lista = document.getElementById("servicos-lista");
+  if (abrir && lista) {
+    const itens = $$("li", lista);
+    let anim = null;
+    abrir.addEventListener("click", () => {
+      const abrindo = abrir.getAttribute("aria-expanded") !== "true";
+      const de = lista.offsetHeight;                    // no meio da animação, parte de onde está
+      anim?.cancel(); anim = null;
+      abrir.setAttribute("aria-expanded", String(abrindo));
+      const fim = () => {
+        anim = null; lista.style.overflow = "";
+        if (!abrindo) lista.classList.remove("aberta");
+      };
+      if (abrindo) {
+        lista.classList.add("aberta");
+        itens.forEach((li) => li.classList.remove("visto"));
+        void lista.offsetWidth;                         // reinicia a queda a cada abertura
+        itens.forEach((li) => li.classList.add("visto"));
+      }
+      if (document.documentElement.classList.contains("parado") || !lista.animate) return fim();
+      lista.style.overflow = "hidden";
+      anim = lista.animate({ height: [`${de}px`, `${abrindo ? lista.offsetHeight : 0}px`] },
+        { duration: abrindo ? 1100 : 450, easing: abrindo ? "cubic-bezier(.3,.6,.4,1)" : "cubic-bezier(.6,0,.2,1)" });
+      anim.onfinish = fim;
+    });
+  }
   $$("[data-rev]").forEach((el) => {
     if (el.dataset.rev === "cai") return;
     if (el.dataset.rev === "cortina") {
