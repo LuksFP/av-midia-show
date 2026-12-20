@@ -132,8 +132,8 @@
     });
   });
 
-  // ---------- Dúvidas e serviços: abrem e fecham com altura ----------
-  $$(".duvidas details, .servicos-lista details").forEach((d) => {
+  // ---------- Dúvidas: abrem e fecham com altura ----------
+  $$(".duvidas details").forEach((d) => {
     const s = $("summary", d);
     let anim = null;
     s.addEventListener("click", (e) => {

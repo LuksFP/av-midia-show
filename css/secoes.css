@@ -124,7 +124,9 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .servicos-lista { list-style: none; margin: 0; padding: 0 var(--margem); counter-reset: s; }
 .servicos-lista li {
   counter-increment: s; border-radius: var(--raio-p); transition: background-color .3s, padding .3s;
-  --recuo: calc(var(--n, 0) * var(--degrau, clamp(28px, 4vw, 84px))); padding: 0 0 0 var(--recuo); border-top: 1px solid var(--linha);
+  display: grid; grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px 28px; align-items: baseline;
+  --recuo: calc(var(--n, 0) * var(--degrau, clamp(28px, 4vw, 84px))); padding: 30px 0 30px var(--recuo); border-top: 1px solid var(--linha);
 }
 /* Cascata: cada serviço desce um degrau pra direita, e a linha de cima começa junto */
 .servicos-lista li:nth-child(2) { --n: 1; }
@@ -133,20 +135,9 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .servicos-lista li:nth-child(5) { --n: 4; }
 .js ol.servicos-lista li::after { left: var(--recuo); }
 .servicos-lista li:last-child { border-bottom: 1px solid var(--linha); }
-/* Acordeão: a linha inteira abre e fecha */
-.servicos-lista details { overflow: hidden; }
-.servicos-lista summary {
-  list-style: none; cursor: pointer; padding: 30px 16px 30px 0;
-  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 28px; align-items: baseline;
-}
-.servicos-lista summary::-webkit-details-marker { display: none; }
-.servicos-lista summary:focus-visible { outline: 2px solid var(--rosa); outline-offset: -3px; border-radius: var(--raio-p); }
-.servicos-lista summary::after { content: "+"; font: 400 36px/1 var(--texto); color: var(--rosa); transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
-.servicos-lista details[open] summary::after { transform: rotate(135deg); }
-.servicos-lista summary::before { content: "0" counter(s); font: 14px var(--mono); color: var(--cinza); transition: color .2s; }
+.servicos-lista li::before { content: "0" counter(s); font: 14px var(--mono); color: var(--cinza); transition: color .2s; }
 .servicos-lista h3 { font-size: clamp(28px, 3.6vw, 56px); font-weight: 600; text-transform: uppercase; transition: transform .3s, color .2s; }
-.servicos-lista p { color: #d9d5dc; font-size: clamp(17px, 1.4vw, 21px); max-width: 60ch; margin: 0; padding: 0 16px 34px 72px; }
-.servicos-lista li:hover summary::before, .servicos-lista li:hover h3 { color: var(--rosa); }
+.servicos-lista li:hover::before, .servicos-lista li:hover h3 { color: var(--rosa); }
 .servicos-lista li:hover h3 { transform: translateX(12px); }
 .servicos-lista li:hover { background: #1d1b20; }
 .servicos-para {
@@ -241,10 +232,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
   .orcamento { grid-template-columns: 1fr; }
   .form { position: static; }
   .duvidas-lista, .servicos-para { margin-left: var(--margem); }
-  .servicos-lista li { --degrau: clamp(8px, 3.4vw, 28px); }
-  .servicos-lista summary { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; padding: 24px 6px 24px 0; }
-  .servicos-lista summary::before { grid-column: 1 / -1; }
-  .servicos-lista p { padding: 0 6px 26px 0; }
+  .servicos-lista li { grid-template-columns: minmax(0, 1fr); --degrau: clamp(8px, 3.4vw, 28px); }
 }
 @media (max-width: 480px) { .campo-dupla { grid-template-columns: 1fr; gap: 0; } }
 
