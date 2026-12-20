@@ -211,10 +211,8 @@
 .servicos-lista li:hover::before { color: var(--amarelo, #ffc93c); text-shadow: 0 0 12px #ffc93c88; }
 
 
-/* Sócios: a sombra rosa vira eco azul + amarelo */
-.socio img { transition: box-shadow .45s var(--mola), transform .5s var(--mola); }
-.socio:hover img { box-shadow: 14px 14px 0 var(--azul, #3f7cff), 26px 26px 0 #ffc93c99; }
-.socio-b:hover img { box-shadow: -14px 14px 0 var(--azul, #3f7cff), -26px 26px 0 #ffc93c99; }
+/* Sócios: a foto volta suave da inclinação do mouse */
+.socio img { transition: transform .5s var(--mola); }
 
 /* Clique solta estrelinhas */
 .faisca {

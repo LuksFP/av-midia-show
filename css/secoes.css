@@ -143,9 +143,9 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 
 /* ---------- Quem somos ---------- */
 .socios { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(28px, 5vw, 80px); padding: 0 var(--margem); }
-.socio img { width: 82%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 20%; box-shadow: 14px 14px 0 var(--rosa); margin-bottom: 36px; border-radius: var(--raio); }
+.socio img { width: 82%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 20%; margin-bottom: 36px; border-radius: var(--raio); }
 .socio-b { margin-top: 140px; }
-.socio-b img { box-shadow: -14px 14px 0 var(--rosa); margin-left: auto; }
+.socio-b img { margin-left: auto; }
 .socio h3 { font-size: clamp(44px, 5.6vw, 88px); text-transform: uppercase; margin: 8px 0 6px; }
 .socio-cargo { font: 13px var(--mono); color: var(--cinza); }
 .socio-frase { font: 600 20px var(--display); color: var(--rosa); margin-bottom: 16px; text-transform: uppercase; }
@@ -165,7 +165,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 @media (max-width: 900px) {
   .socios { grid-template-columns: 1fr; }
   .socio-b { margin-top: 40px; }
-  .socio img { width: calc(100% - 14px); aspect-ratio: 5 / 4; }
+  .socio img { width: 100%; aspect-ratio: 5 / 4; }
   .equipe { grid-template-columns: repeat(2, 1fr); }
   .equipe li:nth-child(even) { margin-top: 36px; }
   .equipe li:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; }
