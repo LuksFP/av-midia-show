@@ -151,8 +151,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .socio-frase { font: 600 20px var(--display); color: var(--rosa); margin-bottom: 16px; text-transform: uppercase; }
 .socio p:not([class]) { color: #d9d5dc; max-width: 52ch; }
 
-.equipe-titulo { font-size: clamp(32px, 3.6vw, 52px); text-transform: uppercase; padding: 0 var(--margem); margin: clamp(80px, 10vw, 140px) 0 36px; }
-.equipe { list-style: none; margin: 0; padding: 0 var(--margem); display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.equipe { list-style: none; margin: clamp(80px, 10vw, 140px) 0 0; padding: 0 var(--margem); display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
 .equipe li:nth-child(even) { margin-top: 48px; }
 .equipe img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; filter: grayscale(1) contrast(1.05); border-radius: var(--raio); transition: filter .35s, transform .5s cubic-bezier(.2,.8,.2,1); }
 .equipe li:hover img { transform: translateY(-6px); }
