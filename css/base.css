@@ -65,7 +65,7 @@ p { margin: 0; }
 .topo.cheio { background: #0b0b0cf2; padding-block: 10px; box-shadow: 0 1px 0 var(--linha); }
 .topo-logo .logo-peca { width: 100%; height: 100%; }
 .topo-nav { display: flex; gap: 24px; margin-left: auto; }
-.topo-nav a { text-decoration: none; font: 500 15px var(--display); color: #e9e6ec; position: relative; }
+.topo-nav a { white-space: nowrap; text-decoration: none; font: 500 15px var(--display); color: #e9e6ec; position: relative; }
 .topo-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 2px; background: var(--rosa); transition: right .25s; }
 .topo-nav a:hover::after, .topo-nav a.ativo::after { right: 0; }
 .topo-rec { font: 13px var(--mono); color: var(--cinza); display: flex; align-items: center; gap: 7px; min-width: 150px; }
@@ -91,9 +91,10 @@ p { margin: 0; }
 .cabeca p a { color: #fff; }
 .pacotes .cabeca p a { color: var(--rosa-escuro); }
 
+@media (max-width: 1160px) { .topo-rec { display: none; } }  /* 7 itens no menu: o REC sai antes */
 @media (max-width: 1020px) {
-  .topo-rec { display: none; }
-  .topo-nav { gap: 18px; }
+  .topo-nav { gap: 12px; }
+  .topo-nav a { font-size: 13.5px; }
 }
 @media (max-width: 860px) {
   .topo { gap: 12px; }
