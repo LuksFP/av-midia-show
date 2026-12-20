@@ -30,7 +30,6 @@
   cascata(".rolo", ".peca", "direita", 0.09);
   marcar(".rolo-setas", "sobe", 0, 0.3);
   cascata(".servicos-lista", "li", "cai", 0.36);
-  marcar(".servicos-para", "desfoca", 0, 0.2);
   marcar(".abas", "sobe");
   cascata("#painel-shows", ".ingresso", "gira", 0.1, 0.1);
   cascata("#painel-publicidade", ".plano", "sobe", 0.1);

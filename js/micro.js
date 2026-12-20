@@ -266,28 +266,6 @@
       if (!rodando) { rodando = true; requestAnimationFrame(laco); }
     }, { passive: true });
   }
-  // ---------- "Para empresas...": cada palavra vira um span que acende em onda ----------
-  const para = $(".servicos-para");
-  if (para) {
-    const cores = ["#ffc93c", "#8fb4ff", "#fc1176"];
-    let i = 0;
-    [...para.childNodes].forEach((n) => {
-      if (n.nodeType !== 3 || !n.textContent.trim()) return;
-      const frag = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach((pedaco) => {
-        if (!pedaco.trim()) { frag.append(pedaco); return; }
-        const s = document.createElement("span");
-        s.className = "para-p"; s.textContent = pedaco;
-        s.style.setProperty("--i", i); s.style.setProperty("--c", cores[i++ % 3]);
-        frag.append(s);
-      });
-      n.replaceWith(frag);
-    });
-    new IntersectionObserver(([e], io) => {
-      if (!e.isIntersecting) return;
-      para.classList.add("acende"); io.disconnect();
-    }, { threshold: 0.6 }).observe(para);
-  }
 
   // ---------- Clique solta estrelinhas (fora de campos e do popup) ----------
   const coresFaisca = ["#ffc93c", "#8fb4ff", "#fc1176", "#ffffff"];

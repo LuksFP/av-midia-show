@@ -140,11 +140,6 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .servicos-lista li:hover::before, .servicos-lista li:hover h3 { color: var(--rosa); }
 .servicos-lista li:hover h3 { transform: translateX(12px); }
 .servicos-lista li:hover { background: #1d1b20; }
-.servicos-para {
-  margin: 48px var(--margem) 0 calc(var(--margem) + max(48px, 7vw) + 28px);
-  max-width: 60ch; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; color: #d9d5dc;
-}
-.servicos-para b { color: var(--rosa); font-weight: 600; }
 
 /* ---------- Quem somos ---------- */
 .socios { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(28px, 5vw, 80px); padding: 0 var(--margem); }
@@ -231,7 +226,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 @media (max-width: 900px) {
   .orcamento { grid-template-columns: 1fr; }
   .form { position: static; }
-  .duvidas-lista, .servicos-para { margin-left: var(--margem); }
+  .duvidas-lista { margin-left: var(--margem); }
   .servicos-lista li { grid-template-columns: minmax(0, 1fr); --degrau: clamp(8px, 3.4vw, 28px); }
 }
 @media (max-width: 480px) { .campo-dupla { grid-template-columns: 1fr; gap: 0; } }

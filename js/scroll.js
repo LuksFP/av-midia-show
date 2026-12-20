@@ -30,7 +30,6 @@
   registrar(".cabeca .num", { y: -34 });                       // número da seção flutua e gira
   registrar(".cabeca h2", { x: innerWidth < 760 ? 12 : 56 });         // título deriva de lado (pouco no celular, senão corta na borda)
   registrar(".peca img, .peca video", (i) => ({ y: alt(i, 48), r: alt(i, 1.6) }));
-  registrar(".servicos-para", { y: -24 });
   registrar(".ingresso, .plano", (i) => ({ y: alt(i, 40), r: alt(i, 1.4) }));
   registrar(".socio img", { y: -64, s0: 1.08, s1: 1 });
   registrar(".equipe-titulo", { x: 48 });
