@@ -15,7 +15,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
     linear-gradient(0deg, #0b0b0cf2 0%, #0b0b0c00 42%),
     linear-gradient(180deg, #0000008c 0%, #00000000 26%),
     #0000002e; }
-.abertura-texto { --titulo: clamp(52px, min(8.6vw, (100svh - 365px) / 2.7), 138px);
+.abertura-texto { --titulo: clamp(52px, min(8.6vw, (100svh - 390px) / 2.7), 138px);
   position: relative; z-index: 2; padding: 0 var(--margem) clamp(30px, 5vh, 56px); }
 .abertura-desde { display: flex; align-items: center; gap: 10px;
   font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-bottom: 20px;
@@ -43,12 +43,15 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .online { white-space: nowrap; }
 .online .botao-ponto { display: inline-block; margin: 0 7px 0 5px; }
 .abertura-ficha {
-  position: relative; z-index: 2; list-style: none; margin: 0; padding: 0;
+  --canto: 28px;
+  position: relative; z-index: 2; list-style: none; margin: 0 var(--margem) clamp(16px, 2.6vh, 28px); padding: 0;
   display: grid; grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid #ffffff2b; background: #0b0b0ca6;
+  border: 1px solid #ffffff2b; border-radius: var(--canto); background: #0b0b0ca6;  /* painel solto das bordas da tela */
 }
-.abertura-ficha li { padding: 20px var(--margem) 24px; color: #cfcbd4; font-size: 14px; border-left: 1px solid #ffffff21; }
-.abertura-ficha li:first-child { border-left: 0; }
+.abertura-ficha li { padding: 20px clamp(18px, 2.6vw, 40px) 24px; color: #cfcbd4; font-size: 14px; border-left: 1px solid #ffffff21; }
+.abertura-ficha li:first-child { border-left: 0; border-radius: var(--canto) 0 0 var(--canto); }  /* o fundo do hover acompanha a curva */
+.abertura-ficha li:last-child { border-radius: 0 var(--canto) var(--canto) 0; border-left: 0; }
+.abertura-ficha li:nth-child(2) { border-right: 1px solid #ffffff21; }
 .abertura-ficha b { display: block; font: 600 clamp(28px, 3.4vw, 50px)/1 var(--display); color: #fff; margin-bottom: 6px;
   font-variant-numeric: tabular-nums; }
 
@@ -59,9 +62,8 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
   .botao-pilula { padding: 17px 24px; font-size: 16px; }
   .botao-vidro { padding: 7px 18px 7px 7px; font-size: 15px; }
   .botao-circulo { width: 38px; height: 38px; }
-  .abertura-ficha { grid-template-columns: 1fr 1.25fr 1fr; }
-  .abertura-ficha li { padding: 16px 8px 18px 14px; font-size: 13px; }
-  .abertura-ficha li:first-child { padding-left: var(--margem); }
+  .abertura-ficha { --canto: 22px; margin-inline: 12px; grid-template-columns: 1fr 1.25fr 1fr; }
+  .abertura-ficha li { padding: 16px 6px 18px 14px; font-size: 13px; }
   .abertura-ficha b { font-size: clamp(23px, 7vw, 40px); }
   .online .botao-ponto { margin-left: 0; }  /* cai pra linha de baixo: alinha com o 24hs */
 }
