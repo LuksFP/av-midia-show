@@ -69,7 +69,8 @@ p { margin: 0; }
 .topo-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 2px; background: var(--rosa); transition: right .25s; }
 .topo-nav a:hover::after, .topo-nav a.ativo::after { right: 0; }
 .topo-rec { font: 13px var(--mono); color: var(--cinza); display: flex; align-items: center; gap: 7px; min-width: 150px; }
-.topo-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); animation: piscar 1.2s steps(2) infinite; }
+.topo-rec i { width: 8px; height: 8px; border-radius: 50%; background: #ff1e1e; box-shadow: 0 0 8px #ff1e1e; animation: piscar-rec 1.2s infinite; }  /* vermelho de gravação, não o rosa da marca */
+@keyframes piscar-rec { 0%, 55% { opacity: 1; } 60%, 95% { opacity: .35; } }
 .topo-abrir { display: none; }
 @keyframes piscar { 50% { opacity: .15; } }
 
