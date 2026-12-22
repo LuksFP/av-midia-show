@@ -120,27 +120,10 @@ p { margin: 0; }
   html { scroll-behavior: auto; }
 }
 
-/* WhatsApp flutuante: sempre no canto, embaixo do menu aberto (40) e do popup do cupom (60) */
-.zap {
-  position: fixed; z-index: 30; right: calc(18px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom));
-  width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%;
-  background: #128a43; color: #fff; text-decoration: none; box-shadow: 0 6px 20px #0b0b0c55; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), background-color .2s;
-}
-.zap svg { width: 34px; height: 34px; }
-.zap span {
-  position: absolute; right: calc(100% + 12px); padding: 10px 14px 9px; border-radius: var(--raio-p); background: #fff; color: var(--tinta);
-  font: 600 15px var(--display); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateX(8px); transition: opacity .2s, transform .2s;
-}
-.zap:hover { transform: scale(1.08); background: #17a251; }
-.zap:focus-visible span { opacity: 1; transform: none; }
-@media (hover: hover) { .zap:hover span { opacity: 1; transform: none; } }
-/* a faixa de números da abertura (e a claquete em cima dela) sobe pra não ficar atrás do botão */
+/* Espaço pro botão do WhatsApp (css/zap.css): a faixa de números da abertura e a claquete sobem */
 @media (min-width: 761px) { .abertura .abertura-ficha { margin-bottom: 88px; } }
 @media (min-width: 901px) { .abertura .no-set { bottom: 236px; } }
-.zap:active { transform: scale(.95); }
-.zap:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @media (max-width: 760px) {
-  .zap { width: 58px; height: 58px; right: calc(14px + env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); }
   .rodape { padding-bottom: 92px !important; }  /* o botão não cobre a última linha do rodapé */
   .abertura .abertura-ficha { margin-bottom: 72px; }  /* nem o "online" da abertura */
 }
