@@ -64,7 +64,7 @@
 main, .rodape { position: relative; z-index: 1; }
 body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden e o scrollTo ainda anda pro lado */
 /* seções de fundo cinza deixam o céu passar de leve */
-.servicos, .duvidas { background: #161518d9; }
+.servicos, .duvidas, .rodape { background: #161518d9; }
 .pacotes { background: #161518d9; }  /* atrás dos cantos da folha clara: continua o cinza dos serviços */
 
 /* ---------- Abertura: nada de espaço aqui, o fundo tapa o céu ---------- */
