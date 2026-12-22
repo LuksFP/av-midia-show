@@ -39,7 +39,7 @@
     <a href="#servicos">Serviços</a>
     <a href="#pacotes">Pacotes</a>
     <a href="#quem-somos">Quem somos</a>
-    <a href="#orcamento">Orçamento</a>
+    <a data-wa="Olá! Vim pelo site da Mídia Pronta e quero um orçamento." href="#">Orçamento</a>
     <a href="#duvidas">Dúvidas</a>
   </nav>
   <p class="topo-rec" aria-hidden="true"><i></i>REC <span id="timecode">00:00:00:00</span></p>
@@ -127,7 +127,7 @@
   <div class="cabeca">
     <span class="num">04 / Pacotes</span>
     <h2 id="t-pacotes">Planos e pacotes</h2>
-    <p>Opções avulsas ou fechadas. Precisa de algo específico? <a href="#orcamento" data-pacote="Produção avulsa (sob medida)">Pedir proposta</a></p>
+    <p>Opções avulsas ou fechadas. Precisa de algo específico? <a data-wa="Olá! Quero uma proposta de produção avulsa (sob medida)." href="#">Pedir proposta</a></p>
   </div>
   <div class="abas" role="tablist" aria-label="Tipo de pacote">
     <button role="tab" id="aba-shows" aria-controls="painel-shows" aria-selected="true">Shows &amp; entretenimento</button>
@@ -135,7 +135,7 @@
   </div>
   <div class="painel ingressos" id="painel-shows" role="tabpanel" aria-labelledby="aba-shows"></div>
   <div class="painel planos" id="painel-publicidade" role="tabpanel" aria-labelledby="aba-publicidade" hidden></div>
-  <p class="pacotes-avulso">Precisa de uma peça só? <a href="#orcamento" data-pacote="Produção avulsa (sob medida)">Peça uma produção avulsa</a>.</p>
+  <p class="pacotes-avulso">Precisa de uma peça só? <a data-wa="Olá! Quero uma proposta de produção avulsa (sob medida)." href="#">Peça uma produção avulsa</a>.</p>
 </section>
 
 <!-- 05 QUEM SOMOS -->
@@ -177,49 +177,6 @@
 
 <div class="faixa faixa-rosa" data-dir="1" aria-hidden="true"><div class="faixa-trilho"><span>Empresas</span><span>Artistas</span><span>Bandas</span><span>Agências</span><span>Prefeituras</span><span>Emissoras</span><span>Eventos</span><span>Produtoras</span><span>Empresas</span><span>Artistas</span><span>Bandas</span><span>Agências</span><span>Prefeituras</span><span>Emissoras</span><span>Eventos</span><span>Produtoras</span></div></div>
 
-<!-- FORMULÁRIO / BRIEFING (WHATSAPP) -->
-<section class="orcamento" id="orcamento" aria-labelledby="t-orcamento">
-  <div class="orcamento-texto">
-    <span class="num">Formulário / Briefing</span>
-    <h2 id="t-orcamento">Solicitar orçamento</h2>
-    <p>Preencha os dados e revise no WhatsApp antes de enviar.</p>
-    <p class="orcamento-aviso">O envio é feito no WhatsApp. Se você informar seu número, guardamos seu contato só pra responder o pedido.</p>
-    <ul class="porque">
-      <li>Atendimento 24h</li>
-      <li>Entrega em até 48 horas</li>
-      <li>Presencial ou online</li>
-      <li>100% personalizado</li>
-      <li>Flexibilidade na contratação</li>
-    </ul>
-  </div>
-  <form class="form" id="form" novalidate>
-    <p class="form-cupom" id="form-cupom" hidden></p>
-    <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required maxlength="80"><em class="erro" aria-live="polite"></em></label>
-    <label class="campo"><span>Seu WhatsApp <small>(opcional, pra gente te chamar)</small></span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(81) 9 9999-9999"><em class="erro" aria-live="polite"></em></label>
-    <label class="campo"><span>O que você precisa</span>
-      <select name="tipo" required>
-        <option value="">Escolha…</option>
-        <option>Chamada de show ou evento</option>
-        <option>Spot ou locução comercial</option>
-        <option>Vídeo ou motion</option>
-        <option>Campanha completa</option>
-        <option>Assessoria de imprensa</option>
-        <option>Outra coisa</option>
-      </select><em class="erro" aria-live="polite"></em></label>
-    <label class="campo"><span>Pacote <small>(opcional)</small></span>
-      <select name="pacote" id="campo-pacote"><option value="">Ainda não sei</option></select></label>
-    <div class="campo-dupla">
-      <label class="campo"><span>Data do evento <small>(opcional)</small></span><input name="data" type="date"></label>
-      <label class="campo"><span>Atração ou tema <small>(opcional)</small></span><input name="tema" maxlength="120"></label>
-    </div>
-    <label class="campo"><span>Detalhes <small>(local, músicas, patrocínio, tempo do comercial…)</small></span><textarea name="detalhes" rows="4" maxlength="1200"></textarea></label>
-    <button class="botao botao-rosa form-enviar" type="submit">Lançar no WhatsApp</button>
-    <p class="form-nota">Abre o WhatsApp com tudo escrito. Você revisa e só aperta enviar.</p>
-  </form>
-</section>
-
-<div class="faixa" data-dir="-1" aria-hidden="true"><div class="faixa-trilho"><span>Áudio</span><span>Vídeo</span><span>Design</span><span>Fotografia</span><span>Comunicação</span><span>Locução</span><span>Motion</span><span>Áudio</span><span>Vídeo</span><span>Design</span><span>Fotografia</span><span>Comunicação</span><span>Locução</span><span>Motion</span></div></div>
-
 <!-- 06 DÚVIDAS -->
 <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
   <div class="cabeca">
@@ -236,7 +193,7 @@
   <button class="foguete" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 32 56" aria-hidden="true"><path class="chama" d="M11 40 Q16 58 21 40 Z"/><path class="corpo" d="M16 2 C24 10 25 22 23 38 H9 C7 22 8 10 16 2Z"/><path class="asa" d="M9 26 L3 40 L9 37Z M23 26 L29 40 L23 37Z"/><circle class="janela" cx="16" cy="17" r="4.2"/></svg><span class="foguete-dica" aria-hidden="true">Voltar ao topo</span></button>
   <span class="logo-pecas logo-pecas-rodape" role="img" aria-label="Mídia Pronta"><img class="logo-peca logo-sobe" src="img/logo-midia-pronta.svg" alt="" width="220" height="53" loading="lazy"><img class="logo-peca logo-desce" src="img/logo-midia-pronta.svg" alt="" width="220" height="53" loading="lazy"><img class="logo-peca logo-texto" src="img/logo-midia-pronta.svg" alt="" width="220" height="53" loading="lazy"></span>
   <p>Áudio e vídeo sob medida.</p>
-  <p class="rodape-privacidade" id="privacidade">Sem cookies de anúncios. O nome e o WhatsApp que você informa no cupom ou no orçamento ficam salvos pra gente falar com você. O envio abre no WhatsApp (política da Meta). Contato: (81) 99751-0008.</p>
+  <p class="rodape-privacidade" id="privacidade">Sem cookies de anúncios. O nome e o WhatsApp que você informa no cupom ficam salvos pra gente falar com você. O envio abre no WhatsApp (política da Meta). Contato: (81) 99751-0008.</p>
   <nav aria-label="Contato">
     <a href="https://www.instagram.com/avalonstudiorec" target="_blank" rel="noopener">Instagram @avalonstudiorec</a>
     <a data-wa href="#">WhatsApp (81) 99751-0008</a>
@@ -275,14 +232,14 @@
 
 <script src="js/vendor/lenis.min.js?v=3"></script>
 <script src="js/dados.js?v=6"></script>
-<script src="js/site.js?v=10"></script>
+<script src="js/site.js?v=11"></script>
 <script src="js/pacotes.js?v=4"></script>
-<script src="js/cupom.js?v=5"></script>
-<script src="js/movimento.js?v=22"></script>
+<script src="js/cupom.js?v=6"></script>
+<script src="js/movimento.js?v=23"></script>
 <script src="js/extra.js?v=6"></script>
-<script src="js/orbita.js?v=13"></script>
-<script src="js/micro.js?v=8"></script>
-<script src="js/detalhes.js?v=4"></script>
-<script src="js/scroll.js?v=11"></script>
+<script src="js/orbita.js?v=14"></script>
+<script src="js/micro.js?v=9"></script>
+<script src="js/detalhes.js?v=5"></script>
+<script src="js/scroll.js?v=12"></script>
 </body>
 </html>

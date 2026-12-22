@@ -1,5 +1,5 @@
 // Mídia Show — comportamento geral: topo, timecode, clientes, portfólio com som,
-// dúvidas e o formulário que monta a mensagem do WhatsApp.
+// dúvidas e os links que abrem o WhatsApp.
 (() => {
   const AV = window.AV;
   const $ = (s, el = document) => el.querySelector(s);
@@ -24,7 +24,13 @@
     fetch(`/api/${rota}`, { method: "POST", body: corpo, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
   };
   $$("[data-wa]").forEach((a) => {
-    a.href = AV.linkWhats("Olá! Vim pelo site da Mídia Pronta.");
+    // data-wa="texto" troca a mensagem; montado no clique também, pra levar o cupom se a pessoa pegou um
+    const atualizar = () => {
+      const cupom = a.dataset.wa && AV.cupomAtivo?.() ? `\nTenho o cupom ${AV.cupom.codigo}.` : "";
+      a.href = AV.linkWhats((a.dataset.wa || "Olá! Vim pelo site da Mídia Pronta.") + cupom);
+    };
+    atualizar();
+    a.addEventListener("pointerdown", atualizar); a.addEventListener("focus", atualizar);
     a.target = "_blank"; a.rel = "noopener";
   });
 
@@ -143,64 +149,4 @@
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   $("#duvidas-lista").innerHTML = AV.duvidas.map(([p, r], i) =>
     `<details${i === 0 ? " open" : ""}><summary>${esc(p)}</summary><p>${esc(r)}</p></details>`).join("");
-
-  // ---------- Formulário → WhatsApp ----------
-  const form = $("#form");
-  const campoPacote = $("#campo-pacote");
-  const grupos = [["Shows & entretenimento", AV.pacotes.shows], ["Publicidade & marketing", AV.pacotes.publicidade]];
-  campoPacote.insertAdjacentHTML("beforeend", grupos.map(([g, lista]) =>
-    `<optgroup label="${esc(g)}">${lista.map((p) => {
-      const rotulo = p.preco ? `${p.nome} (R$ ${p.preco})` : p.nome;
-      return `<option value="${esc(rotulo)}">${esc(rotulo)}</option>`;
-    }).join("")}</optgroup>`).join("") + '<option value="Produção avulsa (sob medida)">Produção avulsa (sob medida)</option>');
-
-  // Links de "pedir avulso" etc. que preenchem o pacote e descem até o formulário
-  AV.escolherPacote = (rotulo) => {
-    if ([...campoPacote.options].some((o) => o.value === rotulo)) campoPacote.value = rotulo;
-  };
-  $$("[data-pacote]").forEach((a) => a.addEventListener("click", () => AV.escolherPacote(a.dataset.pacote)));
-
-  const mensagens = { nome: "Diz seu nome pra gente saber com quem fala.", tipo: "Escolhe o que você precisa." };
-  const validar = (campo) => {
-    const ok = campo.value.trim().length > (campo.name === "nome" ? 1 : 0);
-    const caixa = campo.closest(".campo");
-    caixa.classList.toggle("invalido", !ok);
-    $(".erro", caixa).textContent = ok ? "" : mensagens[campo.name];
-    campo.setAttribute("aria-invalid", String(!ok));
-    return ok;
-  };
-  ["nome", "tipo"].forEach((n) => form[n].addEventListener("change", () => validar(form[n])));
-  form.nome.addEventListener("input", () => { if (form.nome.closest(".invalido")) validar(form.nome); });
-  form.whatsapp.addEventListener("input", () => {
-    const caixa = form.whatsapp.closest(".campo");
-    caixa.classList.remove("invalido"); $(".erro", caixa).textContent = "";
-  });
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const okNome = validar(form.nome), okTipo = validar(form.tipo);
-    if (!okNome || !okTipo) { (okNome ? form.tipo : form.nome).focus(); return; }
-    const d = Object.fromEntries(new FormData(form));
-    const zap = (d.whatsapp ?? "").replace(/\D/g, "");
-    if (zap && (zap.length < 10 || zap.length > 13)) {
-      const caixa = form.whatsapp.closest(".campo");
-      caixa.classList.add("invalido"); $(".erro", caixa).textContent = "Confere o WhatsApp: DDD + número.";
-      return form.whatsapp.focus();
-    }
-    const plano = d.pacote ? d.pacote.replace(/\s*\(R\$.*\)$/, "") : "";
-    if (plano) AV.registrar("evento", { tipo: "orcamento", pacote: plano });
-    if (zap) AV.registrar("inscrever", { origem: "orcamento", nome: d.nome.trim(), whatsapp: zap, plano, interesse: d.tipo,
-      cupom: AV.cupomAtivo?.() ? AV.cupom.codigo : undefined });
-    const data = d.data ? d.data.split("-").reverse().join("/") : "";
-    const linhas = [
-      `Olá! Sou ${d.nome.trim()} e quero um orçamento.`,
-      `• Preciso de: ${d.tipo}`,
-      d.pacote && `• Pacote: ${d.pacote}`,
-      data && `• Data do evento: ${data}`,
-      d.tema?.trim() && `• Atração/tema: ${d.tema.trim()}`,
-      d.detalhes?.trim() && `• Detalhes: ${d.detalhes.trim()}`,
-      AV.cupomAtivo?.() && `• Cupom: ${AV.cupom.codigo}`,
-    ].filter(Boolean);
-    window.open(AV.linkWhats(linhas.join("\n")), "_blank", "noopener");
-  });
 })();

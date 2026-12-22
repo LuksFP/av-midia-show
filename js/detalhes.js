@@ -144,46 +144,6 @@
     });
   }
 
-  // ---------- 4. Orçamento: painel de lançamento ----------
-  const form = $("#form");
-  if (form) {
-    const luzes = [
-      ["Nome", () => form.nome.value.trim().length > 1, true],
-      ["Pedido", () => Boolean(form.tipo.value), true],
-      ["Data ou tema", () => Boolean(form.data.value) || form.tema.value.trim().length > 1, false],
-      ["Detalhes", () => form.detalhes.value.trim().length > 5, false],
-    ];
-    const painel = document.createElement("div");
-    painel.className = "lancamento"; painel.setAttribute("aria-live", "polite");
-    painel.innerHTML = `<p class="lanc-titulo"><span>Checklist de lançamento</span><b class="lanc-status">Aguardando</b></p>
-      <ul>${luzes.map(([n, , obrig]) => `<li><i></i>${n}${obrig ? "" : " <small>extra</small>"}</li>`).join("")}</ul>`;
-    const enviar = $(".form-enviar", form);
-    enviar.before(painel);
-    const lis = $$("li", painel), status = $(".lanc-status", painel);
-    const conferir = () => {
-      let obrigOk = true, total = 0;
-      luzes.forEach(([, ok, obrig], i) => {
-        const v = ok(); lis[i].classList.toggle("on", v);
-        if (v) total++; else if (obrig) obrigOk = false;
-      });
-      status.textContent = obrigOk ? (total === luzes.length ? "Tudo pronto · T-0" : "Pronto pra lançar") : "Aguardando";
-      painel.classList.toggle("pronto", obrigOk); enviar.classList.toggle("pronto", obrigOk);
-    };
-    form.addEventListener("input", conferir); form.addEventListener("change", conferir); conferir();
-    form.addEventListener("submit", () => {
-      setTimeout(() => {
-        if ($(".campo.invalido", form) || parado()) return;
-        const r = enviar.getBoundingClientRect();
-        const f = document.createElement("div");
-        f.className = "foguete-voo"; f.setAttribute("aria-hidden", "true");
-        f.innerHTML = $(".foguete svg")?.outerHTML || "";
-        f.style.left = `${r.left + r.width / 2}px`; f.style.top = `${r.top}px`;
-        document.body.append(f);
-        setTimeout(() => f.remove(), 1500);
-      }, 0);
-    });
-  }
-
   // ---------- 8. Dúvidas: resposta aparece como teleprompter ----------
   const digitar = (p) => {
     if (parado() || p.dataset.digitado) return;

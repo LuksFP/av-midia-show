@@ -19,7 +19,7 @@
     }));
 
   // Títulos: quebra em palavras
-  $$(".cabeca h2, .orcamento h2, .equipe-titulo, .socio h3").forEach((h) => {
+  $$(".cabeca h2, .equipe-titulo, .socio h3").forEach((h) => {
     const palavras = h.textContent.trim().split(/\s+/);
     (h.querySelector("button") || h).innerHTML = palavras.map((p, i) => `<span class="pal" style="--i:${i}"><span>${p}</span></span>`).join(" ");
     h.dataset.rev = "palavras";
@@ -38,7 +38,6 @@
   cascata(".socio > div", ":scope > *", "sobe", 0.08, 0.25);
   cascata(".equipe", "li", "sobe", 0.1);
   cascata(".duvidas-lista", "details", "sobe", 0.07);
-  cascata(".orcamento-texto", ":scope > p", "sobe", 0.1, 0.2);
   cascata(".porque", "li", "esquerda", 0.08, 0.3);
   marcar(".form", "direita", 0, 0.15);
   cascata(".rodape", ":scope > *", "sobe", 0.08);

@@ -157,62 +157,6 @@
     });
   });
 
-  // ---------- Formulário: certinho, contador, máscara, enviado ----------
-  const form = $("#form");
-  if (form) {
-    const certo = '<span class="certo" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>';
-    const regras = {
-      nome: (v) => v.trim().length > 1,
-      whatsapp: (v) => { const d = v.replace(/\D/g, ""); return d.length >= 10 && d.length <= 11; },
-      tipo: (v) => Boolean(v),
-      pacote: (v) => Boolean(v),
-      tema: (v) => v.trim().length > 1,
-      data: (v) => Boolean(v),
-    };
-    const campos = Object.keys(regras).map((n) => form[n]).filter(Boolean);
-    const posicionar = () => campos.forEach((c) => {
-      const marca = c.parentElement.querySelector(".certo");
-      if (marca) marca.style.top = `${c.offsetTop + (c.offsetHeight - 22) / 2}px`;
-    });
-    campos.forEach((c) => {
-      if (c.type === "date") return; // o ícone de calendário já ocupa o canto
-      c.insertAdjacentHTML("afterend", certo);
-      const conferir = () => c.closest(".campo").classList.toggle("ok", regras[c.name](c.value));
-      c.addEventListener("input", conferir); c.addEventListener("change", conferir);
-    });
-    posicionar(); addEventListener("resize", posicionar); document.fonts?.ready.then(posicionar);
-
-    form.whatsapp?.addEventListener("input", (e) => {
-      const d = e.target.value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "").slice(0, 11);
-      e.target.value = d.length <= 2 ? d : d.length <= 6 ? `(${d.slice(0, 2)}) ${d.slice(2)}`
-        : d.length <= 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
-        : `(${d.slice(0, 2)}) ${d.slice(2, 3)} ${d.slice(3, 7)}-${d.slice(7)}`;
-    }, true);
-
-    const det = form.detalhes;
-    if (det) {
-      const cont = document.createElement("span");
-      cont.className = "contador";
-      det.parentElement.append(cont);
-      const max = Number(det.maxLength) || 1200;
-      const contar = () => { cont.textContent = `${det.value.length}/${max}`; cont.classList.toggle("perto", det.value.length > max * 0.9); };
-      det.addEventListener("input", contar); contar();
-    }
-
-    const enviar = $(".form-enviar", form);
-    form.addEventListener("submit", () => {
-      // site.js valida e abre o WhatsApp; aqui só o retorno visual quando passou
-      setTimeout(() => {
-        if ($(".campo.invalido", form)) return;
-        const rola = $(".rola > span", enviar);
-        const antes = rola?.textContent;
-        enviar.classList.add("enviado");
-        if (rola) rola.textContent = "Abrindo o WhatsApp ✓";
-        setTimeout(() => { enviar.classList.remove("enviado"); if (rola) rola.textContent = antes; }, 2600);
-      }, 0);
-    });
-  }
-
   // ---------- Cupom: confete de canhoto ----------
   const CORES = ["#fc1176", "#f3efe8", "#ffffff", "#c70a5b", "#ffb547"];
   const confete = (el, n = 34) => {

@@ -27,7 +27,7 @@
   const gravar = (mudanca) => { try { localStorage.setItem(CHAVE, JSON.stringify({ ...ler(), ...mudanca })); } catch { /* modo anônimo */ } };
   AV.cupomAtivo = () => ler().pegou === c.codigo;
 
-  const caixa = $("#cupom"), aba = $("#cupom-aba"), chip = $("#form-cupom");
+  const caixa = $("#cupom"), aba = $("#cupom-aba");
   const passoForm = $("#cupom-form"), passoCodigo = $("#cupom-liberado"), erro = $("#cupom-erro");
   $("#cupom-valor").textContent = c.valor;
   $("#cupom-desc").textContent = c.titulo;
@@ -40,13 +40,7 @@
   usar.href = AV.linkWhats(`Olá! Peguei o cupom ${c.codigo} (${c.valor} ${c.titulo}) no site e quero fazer um orçamento.`);
   usar.target = "_blank"; usar.rel = "noopener";
 
-  const pegar = () => { gravar({ pegou: c.codigo }); mostrarChip(); };
-  const mostrarChip = () => {
-    if (!AV.cupomAtivo()) { chip.hidden = true; return; }
-    chip.hidden = false;
-    chip.innerHTML = `<span>Cupom <b>${c.codigo}</b> aplicado: ${c.valor} ${c.titulo}</span><button type="button">remover</button>`;
-    chip.querySelector("button").onclick = () => { gravar({ pegou: null }); mostrarChip(); };
-  };
+  const pegar = () => { gravar({ pegou: c.codigo }); };
 
   let focoAntes = null;
   const abrir = () => {
@@ -157,7 +151,6 @@
     $("#cupom-copiar").focus({ preventScroll: true });
   });
 
-  mostrarChip();
 
   // Quando aparecer
   const estado = ler();

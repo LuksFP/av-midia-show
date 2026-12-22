@@ -1,5 +1,5 @@
 // Camada espacial: céu com estrelas (estica na rolagem rápida, estrela cadente amarela/azul/rosa),
-// número de seção com satélite, sinal no orçamento e cursor com satélite.
+// número de seção com satélite e cursor com satélite.
 // Um laço só de requestAnimationFrame, e cada parte só calcula quando está na tela.
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
@@ -96,21 +96,10 @@
     }
   };
 
-  // ---------- Sinal no orçamento ----------
-  const orc = $(".orcamento-texto");
-  const sinal = document.createElement("div");
-  sinal.className = "sinal"; sinal.setAttribute("aria-hidden", "true");
-  sinal.innerHTML = "<span></span><span></span><span></span>";
-  sinal.style.willChange = "rotate";
-  orc.prepend(sinal);
-  const secOrc = $(".orcamento");
-  let orcTopo = 0, orcAlt = 1;
-
   // ---------- Animações infinitas só na tela ----------
-  // satélites dos números, anéis do sinal, carrossel de logos (regra no fim do orbita.css)
+  // satélites dos números, carrossel de logos (regra no fim do orbita.css)
   const vigiaVisivel = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("orb-visivel", e.isIntersecting)), { rootMargin: "80px" });
-  $$(".cabeca .num, .orcamento .num").forEach((el) => vigiaVisivel.observe(el));
-  vigiaVisivel.observe(sinal);
+  $$(".cabeca .num").forEach((el) => vigiaVisivel.observe(el));
   vigiaVisivel.observe($("#clientes"));  // carrossel de logos
 
   // ---------- Cursor com satélite ----------
@@ -163,9 +152,6 @@
     mouseMexeu = false;
     if (parado) { desenharCeu(0); return; }
     desenharCeu(t);
-    const roTop = orcTopo - sy;
-    // rotate direto + camada própria: a variável --giro recalculava os filhos e repintava o círculo
-    if (roTop < H && roTop > -orcAlt) sinal.style.rotate = `${((H - roTop) * 0.08).toFixed(1)}deg`;
     // Dorme quando nada pede quadro: sem rolar, sem mouse.
     // Rolagem, mouse ou a seção voltando pra tela acordam (acordar()).
     const ocupado = miraAndando || Math.abs(vel) > 0.05;
@@ -178,7 +164,6 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !parado) { dormindo = false; requestAnimationFrame(quadro); } });
 
   const medirTopos = () => {
-    orcTopo = secOrc.getBoundingClientRect().top + scrollY; orcAlt = secOrc.offsetHeight;
   };
   const medir = () => { W = innerWidth; H = innerHeight; criarCeu(); medirTopos(); };
   // o portfólio preso muda a altura da página depois do load: remede de tempos em tempos
