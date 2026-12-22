@@ -121,9 +121,9 @@ p { margin: 0; }
 }
 
 /* Espaço pro botão do WhatsApp (css/zap.css): a faixa de números da abertura e a claquete sobem */
-@media (min-width: 761px) { .abertura .abertura-ficha { margin-bottom: 88px; } }
-@media (min-width: 901px) { .abertura .no-set { bottom: 236px; } }
+@media (min-width: 761px) { .abertura .abertura-ficha { margin-bottom: 104px; } }
+@media (min-width: 901px) { .abertura .no-set { bottom: 252px; } }
 @media (max-width: 760px) {
   .rodape { padding-bottom: 92px !important; }  /* o botão não cobre a última linha do rodapé */
-  .abertura .abertura-ficha { margin-bottom: 72px; }  /* nem o "online" da abertura */
+  .abertura .abertura-ficha { margin-bottom: 94px; }  /* nem o "online" da abertura */
 }
