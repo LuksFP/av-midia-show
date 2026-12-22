@@ -157,10 +157,12 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .servicos-lista li:hover { background: #1d1b20; }
 
 /* ---------- Quem somos ---------- */
-.socios { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(28px, 5vw, 80px); padding: 0 var(--margem); }
-.socio img { width: 82%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 20%; margin-bottom: 36px; border-radius: var(--raio); }
+.socios { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(20px, 2.4vw, 40px); padding: 0 var(--margem); }
+/* cada sócio ocupa 82% da coluna encostado no meio: as duas fotos ficam perto uma da outra */
+.socio { width: 82%; justify-self: end; }
+.socio-b { justify-self: start; }
+.socio img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 20%; margin-bottom: 36px; border-radius: var(--raio); }
 .socio-b { margin-top: 0; }
-.socio-b img { margin-left: auto; }
 .socio h3 { font-size: clamp(44px, 5.6vw, 88px); text-transform: uppercase; margin: 8px 0 6px; }
 .socio-cargo { font: 13px var(--mono); color: var(--cinza); }
 .socio-frase { font: 600 20px var(--display); color: var(--rosa); margin-bottom: 16px; text-transform: uppercase; }
@@ -177,6 +179,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 
 @media (max-width: 900px) {
   .socios { grid-template-columns: 1fr; }
+  .socio, .socio-b { width: 100%; justify-self: stretch; }
   .socio-b { margin-top: 40px; }
   .socio img { width: 100%; aspect-ratio: 5 / 4; }
   .equipe { grid-template-columns: repeat(2, 1fr); }
