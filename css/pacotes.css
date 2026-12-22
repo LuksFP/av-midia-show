@@ -26,7 +26,11 @@
   border-radius: var(--raio);
 }
 @keyframes entrar { from { opacity: 0; transform: translateY(26px) rotate(-1.5deg); } }
-.ingresso.destaque { --c: var(--rosa); color: var(--tinta); }
+/* Destaque: rosa só no topo (nome e preço); a lista fica em branco, porque texto fino em cima do rosa não se lê */
+.ingresso.destaque { --c: #fff; color: var(--tinta); box-shadow: inset 0 0 0 3px var(--rosa); }
+.destaque .ingresso-topo { background: var(--rosa); border-radius: var(--raio) var(--raio) 0 0; }
+.destaque .ingresso-setor, .destaque .ingresso-frase, .destaque .mais-itens { opacity: 1; }
+.ingresso.destaque .lista-itens, .ingresso.destaque .ingresso-frase { font-weight: 500; }
 .ingresso-topo { height: 182px; padding: 22px 24px 0; display: flex; flex-direction: column; border-bottom: 2px dashed #ffffff40; }
 .destaque .ingresso-topo { border-color: #0b0b0c55; }
 .ingresso-setor { font: 12px var(--mono); opacity: .7; display: flex; justify-content: space-between; }
@@ -36,8 +40,8 @@
 .ingresso-corpo { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
 .ingresso-frase { font-size: 15px; opacity: .8; margin-bottom: 16px; }
 .selo {
-  position: absolute; top: 20px; right: 22px;
-  background: var(--tinta); color: var(--rosa); font: 600 11px var(--display); text-transform: uppercase;
+  position: absolute; z-index: 1; top: 20px; right: 22px;
+  background: var(--tinta); color: #fff; font: 600 11px var(--display); text-transform: uppercase;
   padding: 6px 10px 5px; border-radius: 999px; letter-spacing: .04em;
 }
 .destaque .ingresso-setor span:last-child { visibility: hidden; }
@@ -45,7 +49,7 @@
 .lista-itens li { padding: 7px 0 7px 20px; position: relative; border-top: 1px solid #ffffff1c; }
 .destaque .lista-itens li { border-color: #0b0b0c22; }
 .lista-itens li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 8px; height: 2px; background: var(--rosa); }
-.destaque .lista-itens li::before { background: var(--tinta); }
+.ingresso.destaque .lista-itens li::before { background: var(--rosa); }
 .lista-itens .base { font-weight: 600; border-top: 0; padding-left: 0; }
 .lista-itens .base::before { display: none; }
 .lista-itens li.oculto { display: none; }
@@ -53,7 +57,7 @@
 .ingresso .botao { margin-top: auto; justify-content: center; }
 .ingresso .botao-rosa:hover { box-shadow: 3px 3px 0 #fff; }
 .destaque .botao { background: var(--tinta); color: #fff; }
-.destaque .botao:hover { box-shadow: 3px 3px 0 #fff; transform: translate(-3px, -3px); }
+.destaque .botao:hover { box-shadow: 3px 3px 0 var(--rosa); transform: translate(-3px, -3px); }
 
 /* Publicidade: sem preço no site, então sem canhoto. Folha de planos em linha. */
 .planos { gap: 16px; }
