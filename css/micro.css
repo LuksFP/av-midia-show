@@ -143,6 +143,14 @@
 .cupom-aba { transition: transform .35s cubic-bezier(.3,1.5,.5,1), padding .2s; }
 .cupom-aba.visivel { animation: aba-chama 4s 2s ease-in-out 4; }
 @keyframes aba-chama { 0%, 86%, 100% { rotate: 0deg; } 89% { rotate: -4deg; } 92% { rotate: 3deg; } 95% { rotate: -2deg; } }
+/* Rolando: a aba sai da borda, acende e balança; o .rolando cai 450ms depois que a rolagem para */
+.cupom-aba.visivel.rolando {
+  transform: translate(0, -50%); padding-right: 30px;
+  box-shadow: -10px 0 28px #fc11768c, 0 0 0 2px #ffffff55 inset;
+  animation: aba-rola .42s ease-in-out infinite alternate;
+}
+@keyframes aba-rola { from { rotate: -3deg; } to { rotate: 3deg; } }
+.cupom-aba { transition: transform .35s cubic-bezier(.3,1.5,.5,1), padding .25s, box-shadow .3s; }
 
 .parado .onda, .parado .confete, .parado .carimbo { display: none; }
 .abas button[aria-selected="true"], .abas button[aria-selected="true"]:hover { color: #fff; }

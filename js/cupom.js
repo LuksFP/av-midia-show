@@ -79,6 +79,14 @@
     }
   });
   aba.addEventListener("click", abrir);
+  // Rolando a página, a aba salta pra fora e balança; parou de rolar, ela volta pro lugar
+  let rolagemParou = 0;
+  addEventListener("scroll", () => {
+    if (aba.hidden || !aba.classList.contains("visivel") || document.documentElement.classList.contains("parado")) return;
+    aba.classList.add("rolando");
+    clearTimeout(rolagemParou);
+    rolagemParou = setTimeout(() => aba.classList.remove("rolando"), 450);
+  }, { passive: true });
 
   $("#cupom-copiar").addEventListener("click", async () => {
     const botao = $("#cupom-copiar"), aviso = $("#cupom-copiado");
