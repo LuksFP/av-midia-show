@@ -69,38 +69,6 @@
     b.textContent = aberto ? `+ ${resto} itens` : "Mostrar menos";
   }));
 
-  // Comanda do avulso: marca serviço e quantidade, sai tudo escrito no WhatsApp
-  const listaAvulsa = document.getElementById("comanda-lista");
-  const conta = document.getElementById("comanda-conta"), pedir = document.getElementById("comanda-pedir");
-  const qtd = AV.avulsos.map(() => 0), MAX = 99;
-  listaAvulsa.innerHTML = AV.avulsos.map((nome, i) => `
-    <li data-i="${i}"><span>${esc(nome)}</span>
-      <span class="qtd"><button type="button" data-soma="-1" aria-label="Tirar ${esc(nome)}" disabled>−</button><output>0</output><button type="button" data-soma="1" aria-label="Pôr ${esc(nome)}">+</button></span></li>`).join("");
-  const linkAvulso = () => {
-    const itens = AV.avulsos.flatMap((nome, i) => (qtd[i] ? [`• ${qtd[i]}x ${nome}`] : []));
-    const cupom = AV.cupomAtivo?.() ? `\nTenho o cupom ${AV.cupom.codigo}.` : "";
-    pedir.href = AV.linkWhats((itens.length
-      ? `Olá! Quero o preço destes serviços avulsos, sem pacote:\n${itens.join("\n")}`
-      : "Olá! Quero contratar um serviço avulso, sem pacote. Como fica o valor?") + cupom);
-  };
-  listaAvulsa.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-soma]");
-    if (!b) return;
-    const li = b.closest("li"), i = Number(li.dataset.i);
-    qtd[i] = Math.min(MAX, Math.max(0, qtd[i] + Number(b.dataset.soma)));
-    li.querySelector("output").textContent = qtd[i];
-    li.classList.toggle("marcado", qtd[i] > 0);
-    const menos = li.querySelector('[data-soma="-1"]');
-    menos.disabled = qtd[i] === 0;
-    if (menos.disabled && b === menos) li.querySelector('[data-soma="1"]').focus({ preventScroll: true });
-    const total = qtd.reduce((a, n) => a + n, 0);
-    conta.textContent = total ? `${total} ${total === 1 ? "item marcado" : "itens marcados"}` : "Nada marcado ainda";
-    linkAvulso();
-  });
-  linkAvulso();
-  pedir.addEventListener("pointerdown", linkAvulso);
-  pedir.addEventListener("focus", linkAvulso);
-
   // Abas com teclado (setas)
   const abas = [...document.querySelectorAll('.abas [role="tab"]')];
   const ativar = (aba) => {

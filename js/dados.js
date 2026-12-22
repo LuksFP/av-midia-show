@@ -69,10 +69,6 @@ window.AV = {
     ],
   },
 
-  // Serviços avulsos (comanda embaixo dos pacotes). Sem preço: depende do serviço e da quantidade.
-  avulsos: ["Chamada de show", "Spot comercial", "Locução", "Vinheta personalizada", "Vídeo promocional",
-    "Motion graphics", "Fotografia profissional", "Arte estática", "Cobertura de evento", "Assessoria de imprensa"],
-
   // Respostas: no Framer as 6 perguntas abriam vazias.
   duvidas: [
     ["Quanto tempo leva a entrega?",

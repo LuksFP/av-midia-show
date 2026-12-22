@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="img/hero.webp">
 <link rel="stylesheet" href="css/base.css?v=10">
 <link rel="stylesheet" href="css/secoes.css?v=28">
-<link rel="stylesheet" href="css/pacotes.css?v=6">
+<link rel="stylesheet" href="css/pacotes.css?v=7">
 <link rel="stylesheet" href="css/movimento.css?v=8">
 <link rel="stylesheet" href="css/extra.css?v=6">
 <link rel="stylesheet" href="css/orbita.css?v=17">
@@ -37,9 +37,8 @@
     <a href="#quem-da-o-play">Clientes</a>
     <a href="#portfolio">Portfólio</a>
     <a href="#servicos">Serviços</a>
-    <a href="#pacotes">Pacotes</a>
+    <a href="#pacotes">Orçamento</a>
     <a href="#quem-somos">Quem somos</a>
-    <a data-wa="Olá! Vim pelo site da Mídia Pronta e quero um orçamento." href="#">Orçamento</a>
     <a href="#duvidas">Dúvidas</a>
   </nav>
   <p class="topo-rec" aria-hidden="true"><i></i>REC <span id="timecode">00:00:00:00</span></p>
@@ -125,8 +124,8 @@
 <!-- 04 PACOTES -->
 <section class="pacotes" id="pacotes" aria-labelledby="t-pacotes">
   <div class="cabeca">
-    <span class="num">04 / Pacotes</span>
-    <h2 id="t-pacotes">Planos e pacotes</h2>
+    <span class="num">04 / Orçamento</span>
+    <h2 id="t-pacotes">Orçamento</h2>
     <p>Não precisa fechar pacote: dá pra pedir só um serviço. <a href="#avulso">Ver serviços avulsos</a></p>
   </div>
   <div class="abas" role="tablist" aria-label="Tipo de pacote">
@@ -135,18 +134,13 @@
   </div>
   <div class="painel ingressos" id="painel-shows" role="tabpanel" aria-labelledby="aba-shows"></div>
   <div class="painel planos" id="painel-publicidade" role="tabpanel" aria-labelledby="aba-publicidade" hidden></div>
-  <!-- Avulso: os pacotes são ingressos, o avulso é a comanda. Itens em js/dados.js, montagem em js/pacotes.js -->
+  <!-- Avulso: contratar um serviço sem fechar pacote -->
   <div class="avulso" id="avulso">
+    <h3>Só quer um serviço?</h3>
     <div class="avulso-texto">
-      <h3>Só quer um serviço?</h3>
-      <p>Peça avulso, sem comprar pacote. Marca na comanda o que você precisa e quantos quer de cada.</p>
+      <p>Peça avulso, sem comprar pacote. São mais de 50 serviços de áudio, vídeo, design e comunicação.</p>
       <p class="avulso-preco">O preço depende do serviço e da quantidade.</p>
-    </div>
-    <div class="comanda">
-      <p class="comanda-topo"><span>Comanda avulsa</span><span>Sem pacote</span></p>
-      <ul class="comanda-lista" id="comanda-lista"></ul>
-      <p class="comanda-total"><span id="comanda-conta" aria-live="polite">Nada marcado ainda</span><b>Valor a combinar</b></p>
-      <a class="botao botao-preto" id="comanda-pedir" href="#" target="_blank" rel="noopener">Pedir preço no WhatsApp</a>
+      <a class="botao botao-preto" data-wa="Olá! Quero contratar um serviço avulso, sem pacote. Como fica o valor?" href="#">Pedir preço no WhatsApp</a>
     </div>
   </div>
 </section>
@@ -244,11 +238,11 @@
 <button class="cupom-aba" id="cupom-aba" hidden>Cupom <b></b></button>
 
 <script src="js/vendor/lenis.min.js?v=3"></script>
-<script src="js/dados.js?v=7"></script>
+<script src="js/dados.js?v=8"></script>
 <script src="js/site.js?v=11"></script>
-<script src="js/pacotes.js?v=5"></script>
+<script src="js/pacotes.js?v=6"></script>
 <script src="js/cupom.js?v=8"></script>
-<script src="js/movimento.js?v=24"></script>
+<script src="js/movimento.js?v=25"></script>
 <script src="js/extra.js?v=6"></script>
 <script src="js/orbita.js?v=14"></script>
 <script src="js/micro.js?v=9"></script>
