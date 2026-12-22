@@ -1,6 +1,6 @@
 // Rodada "faz tds" (2026-12-07): equalizador de verdade no "Ouvir a chamada", cursor que diz
 // o que o clique faz, arte do portfólio em tela cheia, painel de lançamento no orçamento,
-// resposta das dúvidas em teleprompter, estrelas que formam a frase final.
+// resposta das dúvidas em teleprompter.
 // Tudo por evento ou uma vez só: nenhum laço fica rodando com a tela parada.
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
@@ -202,54 +202,6 @@
       if (!e.isIntersecting) return; io.disconnect();
       const p = $("details[open] p", lista); if (p) { p.dataset.digitado = ""; digitar(p); }
     }, { threshold: 0.3 }).observe(lista);
-  }
-
-  // ---------- 9. Final: estrelas que se juntam e formam a frase ----------
-  const final = $(".final"), titulo = final && $(".final h2", final), tela = final && $("canvas", final);
-  if (final && titulo && tela?.getContext) {
-    const palavras = titulo.textContent.trim().split(/\s+/);
-    titulo.innerHTML = palavras.map((w) => `<span>${w}</span>`).join(" ");
-    const formar = () => {
-      if (parado()) return final.classList.add("formou");
-      const rf = final.getBoundingClientRect();
-      tela.width = Math.round(rf.width); tela.height = Math.round(rf.height);
-      const g = tela.getContext("2d");
-      // desenha as palavras exatamente onde o CSS as colocou, numa tela fora da vista, e sorteia pontos
-      const fora = document.createElement("canvas"); fora.width = tela.width; fora.height = tela.height;
-      const go = fora.getContext("2d", { willReadFrequently: true });
-      const cs = getComputedStyle(titulo);
-      go.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; go.textBaseline = "alphabetic"; go.fillStyle = "#fff";
-      const caixa = cs.textTransform === "uppercase";
-      $$("span", titulo).forEach((s) => {
-        const r = s.getBoundingClientRect();
-        const m = go.measureText("H");
-        go.fillText(caixa ? s.textContent.toUpperCase() : s.textContent, r.left - rf.left, r.top - rf.top + (r.height + m.actualBoundingBoxAscent) / 2);
-      });
-      const px = go.getImageData(0, 0, fora.width, fora.height).data;
-      const passo = innerWidth < 700 ? 4 : 5, alvos = [];
-      for (let y = 0; y < fora.height; y += passo) for (let x = 0; x < fora.width; x += passo) if (px[(y * fora.width + x) * 4 + 3] > 140) alvos.push([x, y]);
-      const cores = ["#ffffff", "#ffffff", "#8fb4ff", "#ffc93c", "#fc1176"];
-      const pts = alvos.map(([x, y]) => ({ x, y, sx: Math.random() * tela.width, sy: Math.random() * tela.height, c: cores[(Math.random() * cores.length) | 0], d: Math.random() * 0.35 }));
-      const dur = 1700, t0 = performance.now();
-      final.classList.add("formando");
-      const quadro = (t) => {
-        const k = Math.min(1, (t - t0) / dur);
-        g.clearRect(0, 0, tela.width, tela.height);
-        for (const p of pts) {
-          const kk = Math.max(0, Math.min(1, (k - p.d) / (1 - p.d)));
-          const e = 1 - Math.pow(1 - kk, 3);
-          g.fillStyle = p.c;
-          g.fillRect(p.sx + (p.x - p.sx) * e, p.sy + (p.y - p.sy) * e, 2, 2);
-        }
-        if (k < 1) requestAnimationFrame(quadro);
-        else { final.classList.add("formou"); setTimeout(() => g.clearRect(0, 0, tela.width, tela.height), 900); }
-      };
-      requestAnimationFrame(quadro);
-    };
-    new IntersectionObserver(([e], io) => {
-      if (!e.isIntersecting) return; io.disconnect();
-      (document.fonts?.ready || Promise.resolve()).then(formar);
-    }, { threshold: 0.55 }).observe(final);
   }
 })();
 

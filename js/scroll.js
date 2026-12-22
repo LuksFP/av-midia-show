@@ -36,7 +36,6 @@
   registrar(".equipe img", (i) => ({ y: alt(i, 44) }));
   registrar(".duvidas-lista details", (i) => ({ x: alt(i, 14) }));
   registrar(".orcamento-texto", { y: -48 });
-  registrar(".final h2", { y: -52, s0: 0.9, s1: 1.06 });              // frase final cresce ao chegar
   registrar(".rodape .logo-pecas-rodape", { y: -26 });
 
   const hero = document.querySelector(".abertura-texto");
