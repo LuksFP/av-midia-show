@@ -159,7 +159,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 /* ---------- Quem somos ---------- */
 .socios { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(28px, 5vw, 80px); padding: 0 var(--margem); }
 .socio img { width: 82%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 20%; margin-bottom: 36px; border-radius: var(--raio); }
-.socio-b { margin-top: 140px; }
+.socio-b { margin-top: 0; }
 .socio-b img { margin-left: auto; }
 .socio h3 { font-size: clamp(44px, 5.6vw, 88px); text-transform: uppercase; margin: 8px 0 6px; }
 .socio-cargo { font: 13px var(--mono); color: var(--cinza); }

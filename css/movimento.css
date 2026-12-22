@@ -19,6 +19,15 @@
 .js [data-rev].visto { opacity: 1; transform: none; filter: none; }
 .js [data-rev="cortina"].visto { clip-path: inset(-40px -40px -40px -40px); }
 
+/* Sócios: cada foto entra pelo seu lado, abrindo da borda pra dentro e se endireitando.
+   O JR vem um pouco depois do André. O paralaxe usa translate/scale, então não briga com o transform. */
+.js .socio img[data-rev="cortina"] {
+  opacity: 0; clip-path: inset(0 100% 0 0 round var(--raio)); transform: translateX(-110px) rotate(-4deg) scale(1.06);
+  transition: opacity .6s ease-out, transform 1.4s cubic-bezier(.6, 0, .2, 1), clip-path 1.4s cubic-bezier(.6, 0, .2, 1); transition-delay: var(--d, 0s);
+}
+.js .socio-b img[data-rev="cortina"] { clip-path: inset(0 0 0 100% round var(--raio)); transform: translateX(110px) rotate(4deg) scale(1.06); transition-delay: .18s; }
+.js .socio img[data-rev="cortina"].visto { opacity: 1; clip-path: inset(0 0 0 0 round var(--raio)); transform: none; }
+
 /* Serviços: caem de cima um por um e quicam ao pousar */
 .js [data-rev="cai"] { transition: background-color .3s; }
 .js [data-rev="cai"].visto { animation: cai .95s both; animation-delay: var(--d, 0s); }
