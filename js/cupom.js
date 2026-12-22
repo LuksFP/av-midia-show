@@ -53,11 +53,38 @@
     mostrarPasso();
     primeiroFocavel()?.focus({ preventScroll: true });
   };
+  // A aba entra girando de fora da tela até parar na borda; depois, a cada 10s, chacoalha e acende pra chamar atenção.
+  // Animação pelo JS (Web Animations) pra não brigar com o balanço da rolagem, que é CSS.
+  const quieto = () => document.documentElement.classList.contains("parado") || !aba.animate;
+  let chamada = 0;
+  const chamar = () => {
+    if (aba.hidden || !aba.classList.contains("visivel") || document.hidden || aba.classList.contains("rolando") || quieto()) return;
+    aba.animate([
+      { rotate: "0deg", scale: 1, boxShadow: "0 0 0 #fc117600" },
+      { rotate: "-10deg", scale: 1.16, boxShadow: "-12px 0 30px #fc1176cc", offset: .2 },
+      { rotate: "8deg", scale: 1.12, offset: .4 },
+      { rotate: "-6deg", scale: 1.08, offset: .6 },
+      { rotate: "3deg", scale: 1.03, offset: .8 },
+      { rotate: "0deg", scale: 1, boxShadow: "0 0 0 #fc117600" },
+    ], { duration: 1000, easing: "ease-in-out" });
+  };
+  const mostrarAba = () => {
+    aba.hidden = false;
+    requestAnimationFrame(() => {
+      aba.classList.add("visivel");
+      if (!quieto()) aba.animate([
+        { translate: "160px 0", rotate: "-720deg", scale: .4, opacity: 0, transformOrigin: "50% 50%" },
+        { opacity: 1, offset: .15 },
+        { translate: "0 0", rotate: "0deg", scale: 1, opacity: 1, transformOrigin: "50% 50%" },
+      ], { duration: 1700, easing: "cubic-bezier(.3, .55, .25, 1)" });
+    });
+    clearInterval(chamada);
+    chamada = setInterval(chamar, 10000);
+  };
   const fechar = () => {
     caixa.hidden = true;
     AV.lenis?.start();
-    aba.hidden = false;
-    requestAnimationFrame(() => aba.classList.add("visivel"));
+    mostrarAba();
     focoAntes?.focus?.({ preventScroll: true });
   };
 
@@ -163,7 +190,7 @@
   // Quando aparecer
   const estado = ler();
   const viuRecente = estado.visto && Date.now() - estado.visto < DOIS_DIAS;
-  if (viuRecente) { aba.hidden = false; requestAnimationFrame(() => aba.classList.add("visivel")); return; }
+  if (viuRecente) { mostrarAba(); return; }
 
   const inicio = Date.now();
   let disparou = false;
