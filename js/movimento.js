@@ -33,7 +33,7 @@
   marcar(".abas", "sobe");
   cascata("#painel-shows", ".ingresso", "gira", 0.1, 0.1);
   cascata("#painel-publicidade", ".plano", "sobe", 0.1);
-  marcar(".pacotes-avulso", "sobe");
+  marcar(".avulso-texto", "sobe"); marcar(".comanda", "sobe");
   marcar(".socio img", "cortina");
   cascata(".socio > div", ":scope > *", "sobe", 0.08, 0.25);
   cascata(".equipe", "li", "sobe", 0.1);

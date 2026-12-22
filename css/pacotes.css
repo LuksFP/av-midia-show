@@ -75,8 +75,32 @@
 .plano:not(.destaque) .botao:hover { box-shadow: 3px 3px 0 var(--rosa); transform: translate(-3px, -3px); }
 .plano .selo-plano { position: absolute; top: 26px; right: 24px; font: 11px var(--mono); color: var(--rosa); text-transform: uppercase; }
 
-.pacotes-avulso { padding: 40px var(--margem) 0; font-size: 18px; }
-.pacotes-avulso a { color: var(--rosa-escuro); font-weight: 600; }
+/* Avulso: comanda de papel, picotada em cima, ao lado do texto solto no fundo */
+.avulso { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 80px); align-items: start; padding: clamp(64px, 7vw, 110px) var(--margem) 0; }
+.avulso h3 { font-size: clamp(40px, 5vw, 80px); line-height: .95; text-transform: uppercase; margin-bottom: 20px; }
+.avulso-texto p { font-size: 18px; max-width: 36ch; }
+.avulso-texto .avulso-preco { margin-top: 18px; font: 600 21px/1.25 var(--display); color: var(--rosa-escuro); max-width: 22ch; }
+.comanda {
+  background: #fff; color: var(--tinta); padding: 34px clamp(20px, 2.4vw, 34px) 28px; border-radius: 0 0 var(--raio) var(--raio);
+  -webkit-mask: radial-gradient(circle 6px at 50% 0, #0000 96%, #000) 0 0 / 20px 100% repeat-x;
+          mask: radial-gradient(circle 6px at 50% 0, #0000 96%, #000) 0 0 / 20px 100% repeat-x;
+}
+.comanda-topo { display: flex; justify-content: space-between; font: 13px var(--mono); color: #5d5962; padding-bottom: 12px; border-bottom: 2px solid var(--tinta); }
+.comanda-lista { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 36px; }
+.comanda-lista li { break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #0b0b0c1f; font-size: 16px; }
+.comanda-lista li.marcado { font-weight: 700; border-color: var(--rosa); }
+.qtd { display: flex; align-items: center; flex: none; }
+.qtd output { width: 28px; text-align: center; font: 16px var(--mono); color: #6c6870; }
+.marcado .qtd output { color: var(--rosa-escuro); }
+.qtd button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--tinta); font: 500 22px/1 var(--texto); transition: background-color .15s, color .15s; }
+.qtd button:hover:not(:disabled) { background: var(--rosa); }
+.qtd button:disabled { color: #0b0b0c40; }
+.comanda-total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; padding: 20px 0; font-size: 16px; }
+.comanda-total b { font: 600 24px var(--display); }
+.comanda .botao { width: 100%; justify-content: center; }
+.pacotes .cabeca p a { color: var(--rosa-escuro); font-weight: 600; }
+@media (max-width: 1100px) { .comanda-lista { columns: 1; } }
+@media (max-width: 800px) { .avulso { grid-template-columns: 1fr; } }
 
 @media (max-width: 1100px) {
   .painel { grid-template-columns: repeat(2, minmax(0, 1fr)); }

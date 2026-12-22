@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="img/hero.webp">
 <link rel="stylesheet" href="css/base.css?v=10">
 <link rel="stylesheet" href="css/secoes.css?v=28">
-<link rel="stylesheet" href="css/pacotes.css?v=5">
+<link rel="stylesheet" href="css/pacotes.css?v=6">
 <link rel="stylesheet" href="css/movimento.css?v=8">
 <link rel="stylesheet" href="css/extra.css?v=6">
 <link rel="stylesheet" href="css/orbita.css?v=17">
@@ -127,7 +127,7 @@
   <div class="cabeca">
     <span class="num">04 / Pacotes</span>
     <h2 id="t-pacotes">Planos e pacotes</h2>
-    <p>Opções avulsas ou fechadas. Precisa de algo específico? <a data-wa="Olá! Quero uma proposta de produção avulsa (sob medida)." href="#">Pedir proposta</a></p>
+    <p>Não precisa fechar pacote: dá pra pedir só um serviço. <a href="#avulso">Ver serviços avulsos</a></p>
   </div>
   <div class="abas" role="tablist" aria-label="Tipo de pacote">
     <button role="tab" id="aba-shows" aria-controls="painel-shows" aria-selected="true">Shows &amp; entretenimento</button>
@@ -135,7 +135,20 @@
   </div>
   <div class="painel ingressos" id="painel-shows" role="tabpanel" aria-labelledby="aba-shows"></div>
   <div class="painel planos" id="painel-publicidade" role="tabpanel" aria-labelledby="aba-publicidade" hidden></div>
-  <p class="pacotes-avulso">Precisa de uma peça só? <a data-wa="Olá! Quero uma proposta de produção avulsa (sob medida)." href="#">Peça uma produção avulsa</a>.</p>
+  <!-- Avulso: os pacotes são ingressos, o avulso é a comanda. Itens em js/dados.js, montagem em js/pacotes.js -->
+  <div class="avulso" id="avulso">
+    <div class="avulso-texto">
+      <h3>Só quer um serviço?</h3>
+      <p>Peça avulso, sem comprar pacote. Marca na comanda o que você precisa e quantos quer de cada.</p>
+      <p class="avulso-preco">O preço depende do serviço e da quantidade.</p>
+    </div>
+    <div class="comanda">
+      <p class="comanda-topo"><span>Comanda avulsa</span><span>Sem pacote</span></p>
+      <ul class="comanda-lista" id="comanda-lista"></ul>
+      <p class="comanda-total"><span id="comanda-conta" aria-live="polite">Nada marcado ainda</span><b>Valor a combinar</b></p>
+      <a class="botao botao-preto" id="comanda-pedir" href="#" target="_blank" rel="noopener">Pedir preço no WhatsApp</a>
+    </div>
+  </div>
 </section>
 
 <!-- 05 QUEM SOMOS -->
@@ -231,11 +244,11 @@
 <button class="cupom-aba" id="cupom-aba" hidden>Cupom <b></b></button>
 
 <script src="js/vendor/lenis.min.js?v=3"></script>
-<script src="js/dados.js?v=6"></script>
+<script src="js/dados.js?v=7"></script>
 <script src="js/site.js?v=11"></script>
-<script src="js/pacotes.js?v=4"></script>
+<script src="js/pacotes.js?v=5"></script>
 <script src="js/cupom.js?v=7"></script>
-<script src="js/movimento.js?v=23"></script>
+<script src="js/movimento.js?v=24"></script>
 <script src="js/extra.js?v=6"></script>
 <script src="js/orbita.js?v=14"></script>
 <script src="js/micro.js?v=9"></script>
