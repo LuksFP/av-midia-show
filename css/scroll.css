@@ -12,6 +12,8 @@
 @property --plx-r { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --plx-s { syntax: "<number>"; inherits: false; initial-value: 1; }
 @property --vel { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --plx-g { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --plx-p { syntax: "<number>"; inherits: false; initial-value: .5; }
 
 [data-plx] {
   translate: var(--plx-x, 0px) var(--plx-y, 0px);
@@ -19,6 +21,13 @@
   scale: var(--plx-s, 1);
 }
 .plx-ativo { will-change: translate, rotate, scale; }
+
+/* Sócios: a foto vem em preto e branco e escura, ganha cor no meio da tela e o enquadramento corre por dentro */
+.socio img[data-plx] {
+  filter: grayscale(var(--plx-g, 0)) brightness(calc(1 - var(--plx-g, 0) * .3)) contrast(calc(1 + var(--plx-g, 0) * .08));
+  object-position: 50% calc(8% + var(--plx-p, .5) * 28%);
+}
+.parado .socio img[data-plx] { filter: none; object-position: 50% 20%; }
 
 /* velocidade da rolagem inclina a logo e as faixas (skew de pobre, mas lê igual) */
 .topo-logo { rotate: calc(var(--vel, 0) * 3deg); }

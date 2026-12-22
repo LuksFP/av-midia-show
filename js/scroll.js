@@ -31,7 +31,8 @@
   registrar(".cabeca h2", { x: innerWidth < 760 ? 12 : 56 });         // título deriva de lado (pouco no celular, senão corta na borda)
   registrar(".peca img, .peca video", (i) => ({ y: alt(i, 48), r: alt(i, 1.6) }));
   registrar(".ingresso, .plano", (i) => ({ y: alt(i, 40), r: alt(i, 1.4) }));
-  registrar(".socio img", { y: -64, s0: 1.08, s1: 1 });
+  // sócios: inclinados pra fora endireitam no meio, aproximam, e a cor acende no centro da tela (--plx-g)
+  registrar(".socio img", (i) => ({ y: -70, r: i ? 3 : -3, s0: 1.14, s1: 0.98, cor: true }));
   registrar(".equipe-titulo", { x: 48 });
   registrar(".equipe img", (i) => ({ y: alt(i, 44) }));
   registrar(".duvidas-lista details", (i) => ({ x: alt(i, 14) }));
@@ -70,12 +71,19 @@
     const s = o.s ?? ((o.s0 ?? 1) + ((o.s1 ?? 1) - (o.s0 ?? 1)) * p);
     if (o.cur !== null &&
         Math.abs(x - o.aplicadoX) < 0.05 && Math.abs(y - o.aplicadoY) < 0.05 &&
-        Math.abs(r - o.aplicadoR) < 0.01 && Math.abs(s - o.aplicadoS) < 0.0005) return;
+        Math.abs(r - o.aplicadoR) < 0.01 && Math.abs(s - o.aplicadoS) < 0.0005 &&
+        (!o.cor || Math.abs(p - o.aplicadoP) < 0.001)) return;
+    o.aplicadoP = p;
     o.aplicadoX = x; o.aplicadoY = y; o.aplicadoR = r; o.aplicadoS = s;
     o.el.style.setProperty("--plx-y", `${y.toFixed(1)}px`);
     o.el.style.setProperty("--plx-x", `${x.toFixed(1)}px`);
     o.el.style.setProperty("--plx-r", `${r.toFixed(2)}deg`);
     o.el.style.setProperty("--plx-s", s.toFixed(4));
+    if (o.cor) {
+      // 0 no centro da tela, 1 nas bordas: pinta e enquadra a foto conforme passa
+      o.el.style.setProperty("--plx-g", Math.min(1, Math.abs(meio) * 2.4).toFixed(3));
+      o.el.style.setProperty("--plx-p", p.toFixed(3));
+    }
   };
   const quadro = () => {
     const y = window.AV?.sy ?? scrollY, vh = innerHeight;
