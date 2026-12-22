@@ -188,7 +188,7 @@
     acabouDeEnviar = false;
     setTimeout(() => confete($("#cupom-copiar"), 46), 60);
   }).observe(liberado, { attributes: true, attributeFilter: ["hidden"] });
-  // ---------- Portfólio: satélite contorna só a arte e as peças pendem com a rolagem ----------
+  // ---------- Portfólio: as peças pendem com a rolagem ----------
   const rolo = $("#rolo");
   if (rolo) {
     $$(".peca", rolo).forEach((p) => p.addEventListener("pointerenter", () => {
@@ -211,37 +211,10 @@
     }, { passive: true });
   }
 
-  // ---------- Clique solta estrelinhas (fora de campos e do popup) ----------
-  const coresFaisca = ["#ffc93c", "#8fb4ff", "#fc1176", "#ffffff"];
-  let faiscasNoAr = 0;
-  document.addEventListener("click", (e) => {
-    if (parado() || faiscasNoAr > 2 || e.detail === 0) return;  // detail 0 = teclado
-    if (e.target.closest("input, textarea, select, label, .cupom, dialog, [role=dialog], #crm")) return;
-    faiscasNoAr++;
-    const n = 7;
-    for (let k = 0; k < n; k++) {
-      const f = document.createElement("i");
-      const ang = (k / n) * Math.PI * 2 + Math.random() * 0.6, dist = 34 + Math.random() * 30;
-      f.className = "faisca"; f.setAttribute("aria-hidden", "true");
-      f.style.cssText = `--x:${e.clientX}px;--y:${e.clientY}px;--dx:${(Math.cos(ang) * dist).toFixed(1)}px;--dy:${(Math.sin(ang) * dist).toFixed(1)}px;--c:${coresFaisca[k % 4]}`;
-      document.body.append(f);
-      setTimeout(() => f.remove(), 750);
-    }
-    setTimeout(() => faiscasNoAr--, 750);
-  });
-
-  // ---------- Foguete do rodapé: decola e leva a página pro topo ----------
-  const foguete = $(".foguete");
-  if (foguete) foguete.addEventListener("click", () => {
-    if (foguete.classList.contains("decola")) return;
-    foguete.classList.add("decola");
-    setTimeout(() => {
-      if (window.AV?.lenis) AV.lenis.scrollTo(0, { duration: 1.6 });
-      else scrollTo({ top: 0, behavior: "smooth" });
-    }, parado() ? 0 : 350);
-    setTimeout(() => {
-      foguete.classList.remove("decola"); foguete.classList.add("volta");
-      requestAnimationFrame(() => requestAnimationFrame(() => foguete.classList.remove("volta")));
-    }, 1900);
+  // ---------- Seta do rodapé: leva a página pro topo ----------
+  const topo = $(".foguete");
+  if (topo) topo.addEventListener("click", () => {
+    if (window.AV?.lenis) AV.lenis.scrollTo(0, { duration: parado() ? 0 : 1.6 });
+    else scrollTo({ top: 0, behavior: parado() ? "auto" : "smooth" });
   });
 })();

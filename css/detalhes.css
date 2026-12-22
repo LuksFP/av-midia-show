@@ -101,15 +101,6 @@
 .form-enviar.pronto { animation: pronto-lancar 2.2s ease-in-out 3; }  /* 3 vezes e para: sombra animada repinta */
 @keyframes pronto-lancar { 0%, 100% { box-shadow: 0 0 0 0 #fc117600; } 50% { box-shadow: 0 0 0 6px #fc117633; } }
 @media (max-width: 520px) { .lancamento ul { grid-template-columns: 1fr 1fr; } }
-.foguete-voo { position: fixed; z-index: 96; width: 30px; height: 52px; margin: -26px 0 0 -15px; pointer-events: none;
-  animation: foguete-voa 1.4s cubic-bezier(.55,0,.8,.4) forwards; }
-.foguete-voo svg { width: 100%; height: 100%; overflow: visible; }
-.foguete-voo .corpo { fill: #f4f2f5; } .foguete-voo .asa { fill: var(--rosa); }
-.foguete-voo .janela { fill: var(--azul, #3f7cff); stroke: var(--amarelo, #ffc93c); stroke-width: 1.6; }
-.foguete-voo .chama { fill: var(--amarelo, #ffc93c); animation: chama .1s steps(2) infinite alternate; transform-origin: 16px 40px; }
-.foguete-voo::after { content: ""; position: absolute; left: 50%; top: 90%; width: 4px; height: 120px; margin-left: -2px; border-radius: 4px;
-  background: linear-gradient(#ffc93c, #fc117600); }
-@keyframes foguete-voa { from { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(0, -40px) rotate(4deg); } to { transform: translate(28vw, -120vh) rotate(18deg); } }
 
 /* ---------- 7. Ingressos: leitor de código de barras ---------- */
 .ingresso-topo { position: relative; }

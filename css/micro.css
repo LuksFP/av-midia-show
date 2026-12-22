@@ -158,7 +158,7 @@
 
 /* ---------- Portfólio: micro-interação nas peças ----------
    Com o mouse em cima: a peça sobe, as outras apagam, a borda troca rosa/azul/amarelo,
-   um satélite contorna a arte e a legenda ganha o ▶. Rolando: as peças pendem com a velocidade.
+   e a legenda ganha o ▶. Rolando: as peças pendem com a velocidade.
    transition própria aqui pra o hover não herdar o atraso em cascata da entrada. */
 .js .rolo .peca {
   rotate: calc(var(--arrasto, 0) * var(--k, 1) * 1deg);
@@ -171,14 +171,6 @@
   .js .rolo:has(.peca:hover) .peca:not(:hover) { filter: brightness(.45) saturate(.5); }
   .js .rolo .peca:hover { translate: 0 -12px; scale: 1.035; z-index: 3; }
   .rolo .peca:hover :is(img, video) { animation: borda-espaco 3.2s linear infinite; }
-  .peca::after {
-    content: ""; position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
-    background: var(--amarelo, #ffc93c); box-shadow: 0 0 12px var(--amarelo, #ffc93c), 0 0 26px #ffc93c88;
-    offset-path: inset(-8px -8px calc(var(--cap, 34px) - 8px) -8px round calc(var(--raio) + 8px));
-    offset-distance: 0%; offset-rotate: 0deg; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 4;
-  }
-  .peca:hover::after { opacity: 1; animation: contorno 2.6s linear infinite; }
-  @supports not (offset-path: inset(0)) { .peca::after { display: none; } }
   .peca figcaption { transition: color .3s; }
   .peca figcaption::before {
     content: "▶"; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom;
@@ -222,41 +214,21 @@
 /* Sócios: a foto volta suave da inclinação do mouse */
 .socio img { transition: transform .5s var(--mola); }
 
-/* Clique solta estrelinhas */
-.faisca {
-  position: fixed; left: 0; top: 0; z-index: 95; width: 14px; height: 14px; margin: -7px; pointer-events: none;
-  background: var(--c); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  animation: faisca .7s cubic-bezier(.2,.7,.3,1) forwards;
-}
-@keyframes faisca {
-  from { transform: translate(var(--x), var(--y)) scale(1) rotate(0deg); opacity: 1; }
-  to { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(.2) rotate(160deg); opacity: 0; }
-}
-
-/* Foguete: volta pro topo */
+/* Voltar ao topo: seta no rodapé (era um foguete) */
 .foguete {
-  position: absolute; right: var(--margem); top: 24px; z-index: 2; width: 68px; height: 68px; border-radius: 50%;
-  display: grid; place-items: center; background: #121114; border: 1px solid #3f7cff55; color: #fff;
-  box-shadow: 0 0 30px #3f7cff2a; transition: border-color .3s, box-shadow .3s;
+  position: absolute; right: var(--margem); top: 24px; z-index: 2; width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center; background: #121114; border: 1px solid var(--linha); color: #fff;
+  transition: border-color .3s, background-color .3s;
 }
-@media (min-width: 761px) { .rodape { padding-top: 116px; } }  /* abre lugar pro foguete entre a faixa e os links */
-.foguete svg { width: 26px; height: 44px; overflow: visible; transition: transform .45s var(--mola); }
-.foguete .corpo { fill: #f4f2f5; }
-.foguete .janela { fill: var(--azul, #3f7cff); stroke: var(--amarelo, #ffc93c); stroke-width: 1.6; }
-.foguete .asa { fill: var(--rosa); }
-.foguete .chama { fill: var(--amarelo, #ffc93c); transform-origin: 16px 40px; transform: scaleY(0); transition: transform .25s; }
+@media (min-width: 761px) { .rodape { padding-top: 116px; } }  /* abre lugar pra seta entre a faixa e os links */
+.foguete svg { width: 22px; height: 22px; transition: transform .45s var(--mola); }
 .foguete-dica {
   position: absolute; right: calc(100% + 12px); top: 50%; translate: 6px -50%; white-space: nowrap;
   font: 12px var(--mono); color: var(--cinza); opacity: 0; transition: opacity .25s, translate .35s var(--mola); pointer-events: none;
 }
-.foguete:hover, .foguete:focus-visible { border-color: var(--amarelo, #ffc93c); box-shadow: 0 0 34px #ffc93c40; }
-.foguete:hover svg { transform: translateY(-5px); }
-.foguete:hover .chama { transform: scaleY(1); animation: chama .12s steps(2) infinite alternate; }
+.foguete:hover, .foguete:focus-visible { border-color: var(--rosa); background: #fc117614; }
+.foguete:hover svg { transform: translateY(-4px); }
 .foguete:hover .foguete-dica { opacity: 1; translate: 0 -50%; }
-@keyframes chama { to { transform: scaleY(.7); } }
-.foguete.decola svg { transform: translateY(-110vh); transition: transform .9s cubic-bezier(.6,0,.9,.4); }
-.foguete.decola .chama { transform: scaleY(1.4); }
-.foguete.volta svg { transform: translateY(40px); opacity: 0; transition: none; }
 
 /* passar o mouse / tocar na logo repete a animação das setinhas */
 .topo-logo:hover .logo-sobe { animation: logo-sobe2 1.5s cubic-bezier(.2,.9,.25,1) both; }

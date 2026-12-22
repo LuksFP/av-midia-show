@@ -1,130 +1,38 @@
-/* 4ª rodada: "coisa mais espacial". O fio é o sinal: a Mídia Show grava, e o que
-   ela grava sobe pro ar em rádio e TV. Daí o céu de fundo, os anéis em volta do
-   visor (o estúdio é o planeta), as emissoras clientes como satélites em órbita
-   e o cursor que carrega um satélite. Tudo criado pelo js/orbita.js. */
-
-/* Cores do espaço (5ª rodada, "alguns amarelos e azuis espaciais"): o rosa da logo
-   segue mandando; azul de nebulosa e amarelo de estrela entram só na camada espacial. */
+/* O site já foi "espacial" (céu, planeta, satélites, foguete). Tudo isso saiu: o fundo agora é
+   preto piano, um preto fundo com reflexo de verniz. Aqui ficam o fundo, o cursor e o botão de pausar
+   (js/orbita.js). As cores azul e amarelo continuam como cor de destaque em outras partes. */
 :root { --azul: #3f7cff; --azul-claro: #8fb4ff; --amarelo: #ffc93c; }
+@keyframes girar { to { transform: rotate(360deg); } }  /* estrela da faixa (movimento.css) */
 
-/* ---------- Céu ---------- */
-.ceu { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict;
+/* ---------- Fundo preto piano (fixo atrás da página) ---------- */
+body {
+  overflow-x: clip;  /* o html já corta, mas no html o clip vira hidden e o scrollTo ainda anda pro lado */
   background:
-    radial-gradient(42vw 30vw at 86% 18%, #3f7cff5c, #3f7cff00 70%),
-    radial-gradient(34vw 26vw at 8% 78%, #2a4fd650, #2a4fd600 70%),
-    radial-gradient(18vw 14vw at 70% 92%, #ffc93c2e, #ffc93c00 70%); }
-.ceu-camada { position: absolute; left: 0; top: -60px; will-change: transform; transform-origin: 50% 0; }
-/* sem "piscar" nas camadas: eram 3 telas inteiras misturando opacidade a cada quadro, mesmo parado.
-   (o @keyframes piscar daqui também sobrescrevia o do base.css e o REC parava de piscar) */
-.cadente {
-  position: absolute; left: 0; top: 0; width: 180px; height: 2px; border-radius: 2px; opacity: 0;
-  background: linear-gradient(90deg, transparent, var(--cor-cadente, var(--amarelo))); transform-origin: 100% 50%;
-  box-shadow: 0 0 8px var(--cor-cadente, var(--amarelo));
-  translate: var(--x) var(--y); rotate: var(--ang);
+    linear-gradient(112deg, transparent 30%, #ffffff09 44%, #ffffff03 50%, transparent 60%),
+    radial-gradient(120% 60% at 50% 0%, #19191d 0%, transparent 62%),
+    linear-gradient(180deg, #0b0b0d 0%, #050506 55%, #020203 100%);
+  background-attachment: fixed;
 }
-.cadente.vai { animation: cadente 1.4s cubic-bezier(.3,.1,.4,1) forwards; }
-@keyframes cadente {
-  0% { opacity: 0; translate: var(--x) var(--y); }
-  12% { opacity: 1; }
-  100% { opacity: 0; translate: calc(var(--x) + var(--dx)) calc(var(--y) + 22vh); }
-}
-/* planeta azul de anel amarelo e uma estrela amarela, no céu fixo (andam devagar na rolagem) */
-.planeta { position: absolute; left: 46vw; top: 7vh; width: clamp(84px, 8.5vw, 150px); aspect-ratio: 1; will-change: transform; }
-.planeta-corpo {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #d8e5ff 0, #6b98ff 16%, #2b52d8 44%, #10205f 72%, #060a1f 100%);
-  box-shadow: 0 0 50px #3f7cff70, 0 0 130px #3f7cff38, inset -12px -10px 28px #000b;
-}
-.planeta-anel {
-  position: absolute; left: 50%; top: 50%; width: 200%; height: 44%; margin: -22% 0 0 -100%;
-  border-radius: 50%; border: 2px solid var(--amarelo); box-shadow: 0 0 14px #ffc93c88; rotate: -20deg;
-}
-.planeta-anel.tras { opacity: .55; }
-.planeta-anel.frente { clip-path: inset(50% 0 0 0); }
-.planeta-lua {
-  position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%;
-  background: var(--amarelo); box-shadow: 0 0 12px var(--amarelo);
-  animation: lua-planeta 9s linear infinite;
-}
-@keyframes lua-planeta { from { transform: rotate(0deg) translateX(clamp(70px, 8vw, 130px)) rotate(0deg); } to { transform: rotate(360deg) translateX(clamp(70px, 8vw, 130px)) rotate(-360deg); } }
-.estrela-amarela { position: absolute; left: 7vw; top: 74vh; width: 12px; height: 12px; will-change: transform; }
-.estrela-amarela::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff6d6;
-  box-shadow: 0 0 10px 3px var(--amarelo), 0 0 50px 14px #ffc93c55;
-}
-.estrela-amarela::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px;
-  background: linear-gradient(90deg, transparent 40%, #ffd970cc 50%, transparent 60%), linear-gradient(0deg, transparent 40%, #ffd970cc 50%, transparent 60%);
-  -webkit-mask: radial-gradient(circle, #000 0, #0000 65%); mask: radial-gradient(circle, #000 0, #0000 65%);
-  animation: brilho-estrela 3.4s ease-in-out 4 alternate;  /* algumas vezes e para: mask + animação sem fim pesa */
-}
-@keyframes brilho-estrela { from { opacity: .5; transform: scale(.8) rotate(0deg); } to { opacity: 1; transform: scale(1.1) rotate(12deg); } }
-@media (max-width: 700px) { .planeta { left: auto; right: 6vw; top: 9vh; width: 64px; } .estrela-amarela { top: 82vh; } }
-
 main, .rodape { position: relative; z-index: 1; }
-body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden e o scrollTo ainda anda pro lado */
-/* seções de fundo cinza deixam o céu passar de leve */
+/* seções de fundo cinza deixam o preto passar de leve */
 .servicos, .duvidas, .rodape { background: #161518d9; }
-.pacotes { background: #161518d9; }
-/* Quem somos: preto piano, opaco (o céu não passa), com um reflexo de verniz na diagonal */
+.pacotes { background: #161518d9; }  /* atrás dos cantos da folha clara: continua o cinza dos serviços */
+/* Quem somos: preto piano próprio, com o reflexo na diagonal */
 .quem {
   background:
     linear-gradient(112deg, transparent 32%, #ffffff0b 44%, #ffffff03 50%, transparent 58%),
     radial-gradient(110% 55% at 50% 0%, #1c1c20 0%, transparent 65%),
     linear-gradient(180deg, #0b0b0d 0%, #050506 60%, #020203 100%);
-}  /* atrás dos cantos da folha clara: continua o cinza dos serviços */
+}
 
-/* ---------- Abertura: nada de espaço aqui, o fundo tapa o céu ---------- */
+/* ---------- Abertura ---------- */
 .visor { z-index: 1; }
 .abertura { background: var(--tinta); }
-.mira.hero .mira-orbita { display: none; }
 
-/* ---------- Número de seção com satélite ---------- */
-.cabeca .num, .orcamento .num {
-  position: relative; display: inline-flex; align-items: center; justify-self: start;
-  height: 30px; padding: 0 0 0 42px; white-space: nowrap;
-}
-.cabeca .num::before, .orcamento .num::before {
-  content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; border: 1px dashed #fc117670;
-}
-.cabeca .num::after, .orcamento .num::after {
-  content: ""; position: absolute; left: 12px; top: -3px; width: 6px; height: 6px;
-  border-radius: 50%; background: var(--amarelo); box-shadow: 0 0 8px var(--amarelo);
-  transform-origin: 3px 18px; animation: girar 4.5s linear infinite;
-}
-@keyframes girar { to { transform: rotate(360deg); } }
+/* ---------- Número de seção (sem o satélite) ---------- */
+.cabeca .num, .orcamento .num { display: inline-flex; align-items: center; justify-self: start; white-space: nowrap; }
 
-/* ---------- Sinal no orçamento: anéis que giram com a rolagem ---------- */
-.orcamento { overflow: clip; }  /* clip, não hidden: hidden quebra o sticky do formulário */
-.orcamento-texto { position: relative; }
-.sinal { position: absolute; z-index: -1; width: min(760px, 120vw); aspect-ratio: 1; left: -18%; top: -22%; pointer-events: none; rotate: var(--giro, 0deg); }
-.sinal span { position: absolute; border-radius: 50%; border: 1px solid #ffffff1c; }
-.sinal span:nth-child(1) { inset: 0; border-style: dashed; }
-.sinal span:nth-child(2) { inset: 14%; border-color: #3f7cff4d; }
-.sinal span:nth-child(3) { inset: 30%; }
-.sinal span::after {
-  content: ""; position: absolute; top: 50%; right: -5px; width: 9px; height: 9px; margin-top: -4.5px;
-  border-radius: 50%; background: var(--rosa); box-shadow: 0 0 14px var(--rosa);
-}
-.sinal span:nth-child(2)::after { right: auto; left: -4px; background: var(--azul-claro); box-shadow: 0 0 12px var(--azul); }
-.sinal span:nth-child(3)::after { background: var(--amarelo); box-shadow: 0 0 14px var(--amarelo); }
-.sinal span:nth-child(1) { animation: girar 60s linear infinite; }
-.sinal span:nth-child(2) { animation: girar 38s linear infinite reverse; }
-.sinal span:nth-child(3) { animation: girar 24s linear infinite; }
-
-/* ---------- Ficha técnica: satélite em volta da foto no hover ---------- */
-.equipe li { position: relative; }
-.equipe li::after {
-  content: ""; position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
-  background: var(--rosa); box-shadow: 0 0 12px var(--rosa); opacity: 0; pointer-events: none;
-  offset-path: inset(-6px round var(--raio)); offset-distance: 0%; offset-rotate: 0deg;
-  transition: opacity .3s;
-}
-.equipe li:hover::after { opacity: 1; animation: contorno 2.4s linear infinite; }
-@keyframes contorno { to { offset-distance: 100%; } }
-@supports not (offset-path: inset(0)) { .equipe li::after { display: none; } }
-
-/* ---------- Cursor com satélite (só mouse) ---------- */
+/* ---------- Cursor (só mouse) ---------- */
 .mira, .mira-ponto { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity .3s; }
 .mira.on, .mira-ponto.on { opacity: 1; }
 .mira-ponto { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--rosa); }
@@ -133,21 +41,12 @@ body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden 
   position: absolute; inset: 0; border-radius: 50%; border: 1px solid #ffffff80;
   transition: transform .35s var(--mola, ease), border-color .25s, background-color .25s;
 }
-.mira-orbita { position: absolute; inset: 0; transition: transform .35s; }
-.mira.on .mira-orbita { animation: girar 2.6s linear infinite; }
-.mira-orbita::after {
-  content: ""; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px;
-  border-radius: 50%; background: var(--amarelo); box-shadow: 0 0 6px var(--amarelo);
-}
 .mira-txt { position: absolute; inset: 0; display: grid; place-items: center; font: 600 11px var(--display); color: var(--tinta); opacity: 0; transition: opacity .2s; text-transform: uppercase; }
 .mira.alvo .mira-anel { transform: scale(1.7); border-color: var(--rosa); background: #fc11761f; }
-.mira.alvo .mira-orbita { transform: scale(1.7); animation-duration: 1s; }
 .mira.som .mira-anel { transform: scale(2); background: var(--rosa); border-color: var(--rosa); }
-.mira.som .mira-orbita { transform: scale(2); }
 .mira.som .mira-txt { opacity: 1; }
 .mira.som .mira-txt { transform: scale(1); }
 .mira.claro .mira-anel { border-color: #0b0b0c80; }
-.mira.claro .mira-orbita::after { background: var(--tinta); box-shadow: none; }
 
 /* Botão do rodapé: pausar animações */
 .pausar { background: none; border: 1px solid var(--linha); border-radius: var(--raio-p); color: var(--cinza); font: 12px var(--mono); padding: 8px 12px; display: inline-flex; gap: 8px; align-items: center; justify-self: start; }
@@ -156,7 +55,3 @@ body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden 
 .parado .pausar i { background: var(--cinza); }
 .parado *, .parado *::before, .parado *::after { animation-play-state: paused !important; }
 
-/* Animações infinitas só rodam com o elemento na tela (o orbita.js liga .orb-visivel).
-   Fora da tela elas seguiam vivas e pesavam ~30% da rolagem no PC fraco. */
-.cabeca .num:not(.orb-visivel)::after, .orcamento .num:not(.orb-visivel)::after,
-.sinal:not(.orb-visivel) span { animation: none; }
