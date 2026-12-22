@@ -65,7 +65,14 @@ main, .rodape { position: relative; z-index: 1; }
 body { overflow-x: clip; }  /* o html já corta, mas no html o clip vira hidden e o scrollTo ainda anda pro lado */
 /* seções de fundo cinza deixam o céu passar de leve */
 .servicos, .duvidas, .rodape { background: #161518d9; }
-.pacotes { background: #161518d9; }  /* atrás dos cantos da folha clara: continua o cinza dos serviços */
+.pacotes { background: #161518d9; }
+/* Quem somos: preto piano, opaco (o céu não passa), com um reflexo de verniz na diagonal */
+.quem {
+  background:
+    linear-gradient(112deg, transparent 32%, #ffffff0b 44%, #ffffff03 50%, transparent 58%),
+    radial-gradient(110% 55% at 50% 0%, #1c1c20 0%, transparent 65%),
+    linear-gradient(180deg, #0b0b0d 0%, #050506 60%, #020203 100%);
+}  /* atrás dos cantos da folha clara: continua o cinza dos serviços */
 
 /* ---------- Abertura: nada de espaço aqui, o fundo tapa o céu ---------- */
 .visor { z-index: 1; }
