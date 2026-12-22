@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mídia Pronta · Produções de áudio e vídeo em Recife</title>
+<meta name="description" content="Desde 1999 gravando chamadas de show, spots, vídeos e campanhas para empresas, artistas, emissoras e órgãos públicos. Entrega em até 48 horas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="/img/icone.png">
+<link rel="preload" href="/fonts/clash-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/img/hero.webp">
+<link rel="stylesheet" href="/v2/v2.css?v=1">
+<link rel="stylesheet" href="/v2/cenas.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="topo-logo" href="#inicio" aria-label="Mídia Pronta, início"><img src="/img/logo-midia-pronta.svg" alt="" width="220" height="53"></a>
+  <nav class="topo-nav" id="menu" aria-label="Seções">
+    <a href="#em-cartaz">Portfólio</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#pacotes">Pacotes</a>
+    <a href="#quem-somos">Quem somos</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <p class="topo-rec" aria-hidden="true"><i></i>REC <span id="timecode">00:00:00:00</span></p>
+  <a class="topo-cta" href="#orcamento">Orçamento</a>
+  <button class="topo-abrir" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+
+<!-- ABERTURA: a tela do cinema acende e abre com a rolagem -->
+<section class="abertura" id="inicio">
+  <div class="abertura-palco">
+    <p class="cartela"><span>Mídia Pronta</span> apresenta</p>
+    <div class="barra barra-cima" aria-hidden="true"><i></i></div>
+    <div class="barra barra-baixo" aria-hidden="true"><i></i></div>
+    <div class="barra barra-esq" aria-hidden="true"><i></i></div>
+    <div class="barra barra-dir" aria-hidden="true"><i></i></div>
+    <div class="tela">
+      <video id="video-abertura" src="/video/hero.mp4" poster="/img/hero.webp" muted playsinline autoplay preload="metadata" aria-label="André Welker gravando no estúdio, com o diretor lendo o roteiro"></video>
+    </div>
+    <h1 class="abertura-titulo"><span class="linha-1"><b>Produções de áudio</b></span> <span class="linha-2"><b>e vídeo</b></span></h1>
+    <p class="abertura-dados" aria-label="Em números"><span>Recife · gravando desde 1999</span><span>+1.000 produções</span><span><i aria-hidden="true"></i>Atendimento 24h</span></p>
+    <a class="abertura-cta" href="#orcamento">Pedir orçamento <span aria-hidden="true">↘</span></a>
+    <p class="abertura-legenda" aria-hidden="true">Cena 01 · Estúdio Mídia Pronta, Recife</p>
+  </div>
+</section>
+
+<!-- PORTFÓLIO: sala de cinema + cartazes -->
+<section class="cartaz" id="em-cartaz" aria-labelledby="t-cartaz">
+  <p class="claquinha" aria-hidden="true">Cena 02 <b>Em cartaz</b></p>
+  <div class="cartaz-cabeca">
+    <h2 id="t-cartaz">Veeeeeeeeeeem aiiiiiiii!!!!!!!</h2>
+    <p>Aqui os comerciais viram chiclete e não saem da cabeça. Gravou, vendeu. Dá o play aí.</p>
+  </div>
+
+  <div class="sala" id="sala">
+    <canvas class="sala-luz" width="32" height="18" aria-hidden="true"></canvas>
+    <div class="sala-tela">
+      <video id="sala-video" src="/video/galo-camarote.mp4" poster="/img/galo-camarote.webp" preload="none" playsinline loop muted></video>
+    </div>
+    <div class="sala-info">
+      <p class="sala-sessao" id="sala-sessao">Sessão 1 de 2</p>
+      <h3 id="sala-titulo">Camarote Galo Privilege · 10 anos</h3>
+      <button class="som" id="sala-som" type="button" aria-pressed="false"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Ouvir a chamada</b></button>
+      <div class="sala-trocar" role="group" aria-label="Escolher vídeo">
+        <button type="button" data-src="/video/galo-camarote.mp4" data-poster="/img/galo-camarote.webp" data-titulo="Camarote Galo Privilege · 10 anos" aria-pressed="true">Sessão 1</button>
+        <button type="button" data-src="/video/galo-abertura.mp4" data-poster="/img/galo-abertura.webp" data-titulo="Galo Privilege · abertura animada" aria-pressed="false">Sessão 2</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cartazes-topo">
+    <h3>Cartazes</h3>
+    <div class="cartazes-setas"><button data-dir="-1" aria-label="Cartaz anterior">←</button><button data-dir="1" aria-label="Próximo cartaz">→</button></div>
+  </div>
+  <ul class="cartazes" id="cartazes" tabindex="0" aria-label="Artes de shows, role para o lado">
+    <li><img src="/img/port-priscila.webp" srcset="/img/port-priscila-480.webp 480w, /img/port-priscila.webp 900w" sizes="(max-width: 700px) 72vw, 30vw" alt="Arte do show Priscila Senna, 27 de agosto, Marco Zero, Recife" loading="lazy" width="900" height="1114"><span>Priscila Senna · Marco Zero</span></li>
+    <li><img src="/img/port-saojoao.webp" srcset="/img/port-saojoao-480.webp 480w, /img/port-saojoao.webp 900w" sizes="(max-width: 700px) 72vw, 30vw" alt="Arte Man São da Copa, São João de Caruaru 2026" loading="lazy" width="900" height="1202"><span>São João · Caruaru 2026</span></li>
+    <li><img src="/img/port-zk.webp" srcset="/img/port-zk-480.webp 480w, /img/port-zk.webp 900w" sizes="(max-width: 700px) 72vw, 30vw" alt="Arte de evento ZK com atrações de 31 de janeiro de 2026" loading="lazy" width="900" height="1074"><span>ZK · 31 de janeiro</span></li>
+    <li><img src="/img/port-veraotamandare.webp" srcset="/img/port-veraotamandare-480.webp 480w, /img/port-veraotamandare.webp 900w" sizes="(max-width: 700px) 72vw, 30vw" alt="Arte Verão Tamandaré, virada de lote, sexta 26 de dezembro" loading="lazy" width="900" height="1059"><span>Verão Tamandaré · virada de lote</span></li>
+    <li><img src="/img/port-pegavareta.webp" srcset="/img/port-pegavareta-480.webp 480w, /img/port-pegavareta.webp 900w" sizes="(max-width: 700px) 72vw, 30vw" alt="Arte Pega Vareta, vendas liberadas, open bar, 7 de fevereiro" loading="lazy" width="900" height="1074"><span>Pega Vareta · vendas liberadas</span></li>
+  </ul>
+</section>
+
+<!-- SERVIÇOS: uma página de roteiro -->
+<section class="roteiro" id="servicos" aria-labelledby="t-servicos">
+  <div class="folha">
+    <p class="folha-pagina" aria-hidden="true">1.</p>
+    <p class="folha-capa">um roteiro da Mídia Pronta</p>
+    <h2 id="t-servicos">O que fazemos</h2>
+    <ol class="cenas">
+      <li><span class="slug" aria-hidden="true">EXT. PALCO — NOITE</span><h3>Chamadas de shows</h3></li>
+      <li><span class="slug" aria-hidden="true">INT. AGÊNCIA — DIA</span><h3>Publicidade e marketing</h3></li>
+      <li><span class="slug" aria-hidden="true">EXT. FESTIVAL — NOITE</span><h3>Shows e entretenimento</h3></li>
+      <li><span class="slug" aria-hidden="true">INT. GABINETE — DIA</span><h3>Comunicação institucional</h3></li>
+      <li><span class="slug" aria-hidden="true">INT. REUNIÃO — MADRUGADA</span><h3>Estratégias comerciais</h3></li>
+    </ol>
+    <p class="folha-corta" aria-hidden="true">CORTA PARA:</p>
+  </div>
+</section>
+
+<!-- PACOTES: bilheteria -->
+<section class="bilheteria" id="pacotes" aria-labelledby="t-pacotes">
+  <p class="claquinha" aria-hidden="true">Cena 03 <b>Bilheteria</b></p>
+  <div class="bilheteria-cabeca">
+    <h2 id="t-pacotes">Planos e pacotes</h2>
+    <p>Opções avulsas ou fechadas. Precisa de algo específico? <a href="#orcamento" data-pacote="Produção avulsa (sob medida)">Pedir proposta</a></p>
+  </div>
+  <div class="abas" role="tablist" aria-label="Tipo de pacote">
+    <button role="tab" id="aba-shows" aria-controls="painel-shows" aria-selected="true">Shows &amp; entretenimento</button>
+    <button role="tab" id="aba-publicidade" aria-controls="painel-publicidade" aria-selected="false" tabindex="-1">Publicidade &amp; marketing</button>
+  </div>
+  <div class="painel bilhetes" id="painel-shows" role="tabpanel" aria-labelledby="aba-shows"></div>
+  <div class="painel letreiro" id="painel-publicidade" role="tabpanel" aria-labelledby="aba-publicidade" hidden></div>
+  <p class="bilheteria-avulso">Precisa de uma peça só? <a href="#orcamento" data-pacote="Produção avulsa (sob medida)">Peça uma produção avulsa</a>.</p>
+</section>
+
+<!-- QUEM SOMOS: elenco -->
+<section class="elenco" id="quem-somos" aria-labelledby="t-quem">
+  <p class="claquinha" aria-hidden="true">Cena 04 <b>Elenco</b></p>
+  <h2 id="t-quem">Quem faz acontecer</h2>
+
+  <article class="ator">
+    <figure class="ator-foto"><img src="/img/andre.webp" srcset="/img/andre-480.webp 480w, /img/andre.webp 900w" sizes="(max-width: 800px) 92vw, 52vw" alt="André Welker" loading="lazy" width="747" height="916"></figure>
+    <div class="ator-texto">
+      <p class="ator-cargo">Apresentador · Direção Artística · Locutor Profissional</p>
+      <h3>André Welker</h3>
+      <p class="ator-frase">A voz que todo mundo conhece.</p>
+      <p>Reconhecido pela versatilidade e presença marcante, transita com naturalidade entre estilos, do tom alegre ao impacto dramático. Com experiência em direção artística, entrega identidade sonora e alto padrão de qualidade em cada produção. Com ele, seu texto não volta.</p>
+    </div>
+  </article>
+  <article class="ator ator-b">
+    <figure class="ator-foto"><img src="/img/jr.webp" srcset="/img/jr-480.webp 480w, /img/jr.webp 900w" sizes="(max-width: 800px) 92vw, 52vw" alt="JR Vilarim" loading="lazy" width="900" height="900"></figure>
+    <div class="ator-texto">
+      <p class="ator-cargo">Diretor de Produção · Diretor Comercial</p>
+      <h3>JR Vilarim</h3>
+      <p class="ator-frase">Criatividade, velocidade e resultado.</p>
+      <p>Com mais de 20 anos de mercado, é um dos profissionais mais respeitados quando o assunto é eficiência e qualidade. Da voz à finalização, da direção à edição, domina cada etapa da produção com visão estratégica.</p>
+    </div>
+  </article>
+
+  <div class="pelicula" tabindex="0" aria-label="Equipe, role para o lado">
+    <ul class="equipe" aria-label="Equipe">
+      <li><img src="/img/mago-480.webp" alt="" loading="lazy" width="480" height="578"><b>O Mago</b><span>Filmmaker · Storymaker</span><p>Captação de imagens, making of, cobertura audiovisual e produção de conteúdos para campanhas e eventos.</p></li>
+      <li><img src="/img/panda-480.webp" alt="" loading="lazy" width="480" height="534"><b>Panda</b><span>Editor de Vídeo · Fotógrafo</span><p>Edição, tratamento de imagens, fotografia, montagem e finalização audiovisual para campanhas, eventos, shows e produções institucionais.</p></li>
+      <li><img src="/img/christiane-480.webp" alt="" loading="lazy" width="480" height="609"><b>Christiane Hugguins</b><span>Jornalista · Assessoria de Imprensa</span><p>Uma das jornalistas mais reconhecidas de Pernambuco, responsável pela comunicação institucional, direção de jornalismo e relacionamento com a imprensa.</p></li>
+      <li><img src="/img/yaly-480.webp" alt="" loading="lazy" width="480" height="615"><b>Yaly</b><span>Designer · Social Media</span><p>Identidades visuais, campanhas publicitárias, materiais gráficos e conteúdos para redes sociais.</p></li>
+      <li><img src="/img/ph-480.webp" alt="" loading="lazy" width="480" height="620"><b>PH</b><span>Editor de Vídeo</span><p>Especialista em edição, pós-produção e finalização audiovisual.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
+  <div class="duvidas-cabeca">
+    <h2 id="t-duvidas">Pra que não reste dúvida</h2>
+    <p>Não achou a sua? <a data-wa href="#">Falar no WhatsApp</a></p>
+  </div>
+  <div class="duvidas-lista" id="duvidas-lista"></div>
+</section>
+
+<!-- ORÇAMENTO: a claquete -->
+<section class="acao" id="orcamento" aria-labelledby="t-orcamento">
+  <div class="acao-texto">
+    <p class="claquinha" aria-hidden="true">Cena 05 <b>Ação</b></p>
+    <h2 id="t-orcamento">Solicitar orçamento</h2>
+    <p>Preencha a claquete e revise no WhatsApp antes de enviar.</p>
+    <ul class="porque">
+      <li>Atendimento 24h</li>
+      <li>Entrega em até 48 horas</li>
+      <li>Presencial ou online</li>
+      <li>100% personalizado</li>
+      <li>Flexibilidade na contratação</li>
+    </ul>
+    <p class="acao-aviso">O envio é feito no WhatsApp. Se você informar seu número, guardamos seu contato só pra responder o pedido.</p>
+  </div>
+
+  <form class="claquete" id="form" novalidate>
+    <div class="claquete-bastao" aria-hidden="true"><i></i></div>
+    <div class="claquete-quadro">
+      <p class="claquete-marca"><img src="/img/logo-midia-pronta.svg" alt="" width="150" height="36"><span>Prod. Nº <b id="claquete-num">0001</b></span></p>
+      <p class="form-cupom" id="form-cupom" hidden></p>
+      <label class="campo campo-largo"><span>Produção · o que você precisa</span>
+        <select name="tipo" required>
+          <option value="">Escolha…</option>
+          <option>Chamada de show ou evento</option>
+          <option>Spot ou locução comercial</option>
+          <option>Vídeo ou motion</option>
+          <option>Campanha completa</option>
+          <option>Assessoria de imprensa</option>
+          <option>Outra coisa</option>
+        </select><em class="erro" aria-live="polite"></em></label>
+      <label class="campo"><span>Direção · seu nome</span><input name="nome" autocomplete="name" required maxlength="80"><em class="erro" aria-live="polite"></em></label>
+      <label class="campo"><span>WhatsApp <small>(opcional)</small></span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(81) 9 9999-9999"><em class="erro" aria-live="polite"></em></label>
+      <label class="campo"><span>Take · pacote <small>(opcional)</small></span><select name="pacote" id="campo-pacote"><option value="">Ainda não sei</option></select></label>
+      <label class="campo"><span>Data do evento <small>(opcional)</small></span><input name="data" type="date"></label>
+      <label class="campo campo-largo"><span>Atração ou tema <small>(opcional)</small></span><input name="tema" maxlength="120"></label>
+      <label class="campo campo-largo"><span>Observações <small>(local, músicas, patrocínio, tempo do comercial…)</small></span><textarea name="detalhes" rows="3" maxlength="1200"></textarea></label>
+      <button class="claquete-enviar" type="submit"><b>Ação!</b> Lançar no WhatsApp</button>
+      <p class="form-nota">Abre o WhatsApp com tudo escrito. Você revisa e só aperta enviar.</p>
+    </div>
+  </form>
+</section>
+
+<!-- CRÉDITOS FINAIS -->
+<section class="creditos" aria-label="Créditos">
+  <div class="creditos-janela">
+    <div class="creditos-rolo" id="creditos-rolo">
+      <p class="creditos-abre">Uma produção</p>
+      <img class="creditos-logo" src="/img/logo-midia-pronta.svg" alt="Mídia Pronta" width="320" height="77" loading="lazy">
+      <dl class="creditos-lista" id="creditos-equipe"></dl>
+      <p class="creditos-titulo">Quem já deu o play</p>
+      <ul class="creditos-clientes" id="creditos-clientes"></ul>
+      <p class="creditos-fim">Gravado em Recife, desde 1999.</p>
+      <a class="creditos-cta" href="#orcamento">Sua produção é a próxima</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <p class="rodape-privacidade" id="privacidade">Sem cookies de anúncios. O nome e o WhatsApp que você informa no cupom ou no orçamento ficam salvos pra gente falar com você. O envio abre no WhatsApp (política da Meta). Contato: (81) 99751-0008.</p>
+  <nav aria-label="Contato">
+    <a href="https://www.instagram.com/avalonstudiorec" target="_blank" rel="noopener">Instagram @avalonstudiorec</a>
+    <a data-wa href="#">WhatsApp (81) 99751-0008</a>
+  </nav>
+  <p class="rodape-fim">© 2026 Mídia Pronta · Avalon Produções e Comunicação LTDA · <a href="#privacidade">Privacidade</a> · Por Wellington Buarque.</p>
+</footer>
+
+<!-- Cupom: popup + aba que fica depois de fechar (mesmo do site atual) -->
+<div class="cupom" id="cupom" role="dialog" aria-modal="true" aria-labelledby="cupom-titulo" hidden>
+  <div class="cupom-fundo" data-fechar></div>
+  <div class="cupom-ingresso">
+    <button class="cupom-x" data-fechar aria-label="Fechar">×</button>
+    <div class="cupom-corpo">
+      <p class="cupom-setor">Ingresso promocional · Mídia Pronta</p>
+      <p class="cupom-valor" id="cupom-titulo"><b id="cupom-valor"></b> <span id="cupom-desc"></span></p>
+      <p class="cupom-regra" id="cupom-regra"></p>
+    </div>
+    <form class="cupom-canhoto cupom-passo" id="cupom-form" novalidate>
+      <span>Pra liberar o código</span>
+      <label class="cupom-campo"><small>Seu nome</small><input name="nome" autocomplete="name" maxlength="80" required></label>
+      <label class="cupom-campo"><small>WhatsApp com DDD</small><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 9 9999-9999" maxlength="20" required></label>
+      <label class="cupom-armadilha" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+      <p class="cupom-erro" id="cupom-erro" role="alert"></p>
+      <button class="botao botao-preto" type="submit">Liberar meu cupom</button>
+      <span class="cupom-lgpd">A Mídia Pronta usa seu contato só pra falar do cupom e do orçamento.</span>
+    </form>
+    <div class="cupom-canhoto" id="cupom-liberado" hidden>
+      <span>Código</span>
+      <button class="cupom-codigo" id="cupom-copiar" type="button"><b id="cupom-codigo"></b><small id="cupom-copiado">toque pra copiar</small></button>
+      <a class="botao botao-preto" id="cupom-usar" href="#">Usar no WhatsApp</a>
+      <span class="cupom-validade" id="cupom-validade"></span>
+    </div>
+  </div>
+</div>
+<button class="cupom-aba" id="cupom-aba" hidden>Cupom <b></b></button>
+
+<script src="/js/vendor/lenis.min.js?v=3"></script>
+<script src="/js/dados.js?v=v2-1"></script>
+<script src="/v2/v2.js?v=1"></script>
+<script src="/v2/cenas.js?v=1"></script>
+<script src="/js/cupom.js?v=v2-1"></script>
+</body>
+</html>
