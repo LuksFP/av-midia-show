@@ -157,7 +157,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .servicos-lista li:hover { background: #1d1b20; }
 
 /* ---------- Quem somos ---------- */
-.socios { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(20px, 2.4vw, 40px); padding: 0 var(--margem); }
+.socios { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(56px, 7vw, 120px); padding: 0 var(--margem); }
 /* cada sócio ocupa 82% da coluna encostado no meio: as duas fotos ficam perto uma da outra */
 .socio { width: 82%; justify-self: end; }
 .socio-b { justify-self: start; }
