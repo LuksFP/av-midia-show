@@ -11,9 +11,9 @@
 <link rel="apple-touch-icon" href="img/icone.png?v=2">
 <link rel="preload" href="fonts/clash-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero.webp">
-<link rel="stylesheet" href="css/base.css?v=16">
+<link rel="stylesheet" href="css/base.css?v=17">
 <link rel="stylesheet" href="css/zap.css?v=8">
-<link rel="stylesheet" href="css/secoes.css?v=28">
+<link rel="stylesheet" href="css/secoes.css?v=29">
 <link rel="stylesheet" href="css/pacotes.css?v=8">
 <link rel="stylesheet" href="css/movimento.css?v=8">
 <link rel="stylesheet" href="css/extra.css?v=6">
@@ -36,12 +36,13 @@
 <header class="topo" id="topo">
   <a class="topo-logo" href="#inicio" aria-label="Mídia Pronta, início"><span class="logo-pecas" aria-hidden="true"><img class="logo-peca logo-sobe" src="img/logo-midia-pronta.svg" alt="" width="220" height="53"><img class="logo-peca logo-desce" src="img/logo-midia-pronta.svg" alt="" width="220" height="53"><img class="logo-peca logo-texto" src="img/logo-midia-pronta.svg" alt="" width="220" height="53"></span></a>
   <nav class="topo-nav" id="menu" aria-label="Seções">
-    <a href="#quem-da-o-play">Clientes</a>
-    <a href="#portfolio">Portfólio</a>
     <a href="#servicos">Serviços</a>
-    <a href="#pacotes">Orçamento</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#quem-da-o-play">Clientes</a>
     <a href="#quem-somos">Quem somos</a>
     <a href="#duvidas">Dúvidas</a>
+    <a class="topo-orcamento" href="#pacotes">Orçamento</a>
+    <a href="#contato">Contato</a>
   </nav>
   <p class="topo-rec" aria-hidden="true"><i></i>REC <span id="timecode">00:00:00:00</span></p>
   <button class="topo-abrir" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -66,13 +67,19 @@
   </ul>
 </section>
 
-<!-- 01 CLIENTES -->
-<section class="clientes" id="quem-da-o-play" aria-labelledby="t-clientes">
+<!-- 01 SERVIÇOS -->
+<section class="servicos" id="servicos" aria-labelledby="t-servicos">
   <div class="cabeca">
-    <span class="num">01 / Quem dá o play</span>
-    <h2 id="t-clientes">No rádio, na TV e nas redes sociais</h2>
+    <span class="num">01 / Serviços</span>
+    <h2 id="t-servicos"><button type="button" class="servicos-abrir" id="servicos-abrir" aria-expanded="false" aria-controls="servicos-lista">O que fazemos</button></h2>
   </div>
-  <div class="clientes-fileiras" id="clientes"></div>
+  <ol class="servicos-lista" id="servicos-lista">
+    <li><h3>Chamadas de shows</h3></li>
+    <li><h3>Publicidade e marketing</h3></li>
+    <li><h3>Shows e entretenimento</h3></li>
+    <li><h3>Comunicação institucional</h3></li>
+    <li><h3>Estratégias comerciais</h3></li>
+  </ol>
 </section>
 
 <!-- 02 PORTFÓLIO -->
@@ -108,49 +115,19 @@
  </div>
 </section>
 
-<!-- 03 SERVIÇOS -->
-<section class="servicos" id="servicos" aria-labelledby="t-servicos">
+<!-- 03 CLIENTES -->
+<section class="clientes" id="quem-da-o-play" aria-labelledby="t-clientes">
   <div class="cabeca">
-    <span class="num">03 / Serviços</span>
-    <h2 id="t-servicos"><button type="button" class="servicos-abrir" id="servicos-abrir" aria-expanded="false" aria-controls="servicos-lista">O que fazemos</button></h2>
+    <span class="num">03 / Quem dá o play</span>
+    <h2 id="t-clientes">No rádio, na TV e nas redes sociais</h2>
   </div>
-  <ol class="servicos-lista" id="servicos-lista">
-    <li><h3>Chamadas de shows</h3></li>
-    <li><h3>Publicidade e marketing</h3></li>
-    <li><h3>Shows e entretenimento</h3></li>
-    <li><h3>Comunicação institucional</h3></li>
-    <li><h3>Estratégias comerciais</h3></li>
-  </ol>
+  <div class="clientes-fileiras" id="clientes"></div>
 </section>
 
-<!-- 04 PACOTES -->
-<section class="pacotes" id="pacotes" aria-labelledby="t-pacotes">
-  <div class="cabeca">
-    <span class="num">04 / Orçamento</span>
-    <h2 id="t-pacotes">Orçamento</h2>
-    <p>Não precisa fechar pacote: dá pra pedir só um serviço. <a href="#avulso">Ver serviços avulsos</a></p>
-  </div>
-  <div class="abas" role="tablist" aria-label="Tipo de pacote">
-    <button role="tab" id="aba-shows" aria-controls="painel-shows" aria-selected="true">Shows &amp; entretenimento</button>
-    <button role="tab" id="aba-publicidade" aria-controls="painel-publicidade" aria-selected="false" tabindex="-1">Publicidade &amp; marketing</button>
-  </div>
-  <div class="painel ingressos" id="painel-shows" role="tabpanel" aria-labelledby="aba-shows"></div>
-  <div class="painel planos" id="painel-publicidade" role="tabpanel" aria-labelledby="aba-publicidade" hidden></div>
-  <!-- Avulso: contratar um serviço sem fechar pacote -->
-  <div class="avulso" id="avulso">
-    <h3>Só quer um serviço?</h3>
-    <div class="avulso-texto">
-      <p>Peça avulso, sem comprar pacote. São mais de 50 serviços de áudio, vídeo, design e comunicação.</p>
-      <p class="avulso-preco">O orçamento depende do serviço e da quantidade.</p>
-      <a class="botao botao-preto" data-wa="Olá! Quero contratar um serviço avulso, sem pacote. Como fica o valor?" href="#">Pedir orçamento no WhatsApp</a>
-    </div>
-  </div>
-</section>
-
-<!-- 05 QUEM SOMOS -->
+<!-- 04 QUEM SOMOS -->
 <section class="quem" id="quem-somos" aria-labelledby="t-quem">
   <div class="cabeca">
-    <span class="num">05 / Quem somos</span>
+    <span class="num">04 / Quem somos</span>
     <h2 id="t-quem">Quem faz acontecer</h2>
   </div>
 
@@ -186,14 +163,52 @@
 
 <div class="faixa faixa-rosa" data-dir="1" aria-hidden="true"><div class="faixa-trilho"><span>Empresas</span><span>Artistas</span><span>Bandas</span><span>Agências</span><span>Prefeituras</span><span>Emissoras</span><span>Eventos</span><span>Produtoras</span><span>Empresas</span><span>Artistas</span><span>Bandas</span><span>Agências</span><span>Prefeituras</span><span>Emissoras</span><span>Eventos</span><span>Produtoras</span></div></div>
 
-<!-- 06 DÚVIDAS -->
+<!-- 05 DÚVIDAS -->
 <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
   <div class="cabeca">
-    <span class="num">06 / Dúvidas</span>
+    <span class="num">05 / Dúvidas</span>
     <h2 id="t-duvidas">Pra que não reste dúvida</h2>
     <p>Não achou a sua? <a data-wa href="#">Falar no WhatsApp</a></p>
   </div>
   <div class="duvidas-lista" id="duvidas-lista"></div>
+</section>
+
+<!-- 06 PACOTES -->
+<section class="pacotes" id="pacotes" aria-labelledby="t-pacotes">
+  <div class="cabeca">
+    <span class="num">06 / Orçamento</span>
+    <h2 id="t-pacotes">Orçamento</h2>
+    <p>Não precisa fechar pacote: dá pra pedir só um serviço. <a href="#avulso">Ver serviços avulsos</a></p>
+  </div>
+  <div class="abas" role="tablist" aria-label="Tipo de pacote">
+    <button role="tab" id="aba-shows" aria-controls="painel-shows" aria-selected="true">Shows &amp; entretenimento</button>
+    <button role="tab" id="aba-publicidade" aria-controls="painel-publicidade" aria-selected="false" tabindex="-1">Publicidade &amp; marketing</button>
+  </div>
+  <div class="painel ingressos" id="painel-shows" role="tabpanel" aria-labelledby="aba-shows"></div>
+  <div class="painel planos" id="painel-publicidade" role="tabpanel" aria-labelledby="aba-publicidade" hidden></div>
+  <!-- Avulso: contratar um serviço sem fechar pacote -->
+  <div class="avulso" id="avulso">
+    <h3>Só quer um serviço?</h3>
+    <div class="avulso-texto">
+      <p>Peça avulso, sem comprar pacote. São mais de 50 serviços de áudio, vídeo, design e comunicação.</p>
+      <p class="avulso-preco">O orçamento depende do serviço e da quantidade.</p>
+      <a class="botao botao-preto" data-wa="Olá! Quero contratar um serviço avulso, sem pacote. Como fica o valor?" href="#">Pedir orçamento no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CONTATO -->
+<section class="contato" id="contato" aria-labelledby="t-contato">
+  <div class="cabeca">
+    <span class="num">07 / Contato</span>
+    <h2 id="t-contato">Fala com a gente</h2>
+    <p>Manda o texto, a referência e o prazo. O orçamento volta pelo WhatsApp.</p>
+  </div>
+  <a class="contato-numero" data-wa="Olá! Vim pelo site da Mídia Pronta e quero falar com vocês." href="#"><span>WhatsApp</span><b>(81) 99751-0008</b></a>
+  <dl class="contato-canais">
+    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/avalonstudiorec" target="_blank" rel="noopener">@avalonstudiorec</a></dd></div>
+    <div><dt>Onde estamos</dt><dd>Recife, Pernambuco</dd><dd class="contato-obs">Atendimento presencial ou online</dd></div>
+  </dl>
 </section>
 
 </main>
@@ -250,7 +265,7 @@
 <script src="js/site.js?v=12"></script>
 <script src="js/pacotes.js?v=7"></script>
 <script src="js/cupom.js?v=9"></script>
-<script src="js/movimento.js?v=25"></script>
+<script src="js/movimento.js?v=26"></script>
 <script src="js/extra.js?v=6"></script>
 <script src="js/orbita.js?v=15"></script>
 <script src="js/micro.js?v=10"></script>
