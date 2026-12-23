@@ -1,14 +1,11 @@
-/* ---------- Rodapé: uma faixa baixa (logo, frase, onda, contatos, seta) e uma linha de aviso ---------- */
-.rodape { padding: 30px var(--margem) 22px; border-top: 1px solid var(--linha); display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: 20px clamp(22px, 2.6vw, 52px); align-items: center; }
+/* ---------- Rodapé: fecha a seção Contato, no mesmo fundo e sem emenda (logo, frase, onda, seta e avisos) ---------- */
+.contato { padding-bottom: 0; }
+.rodape { background: var(--tinta); padding: clamp(36px, 3vw, 72px) var(--margem) 22px; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 20px clamp(22px, 2.6vw, 52px); align-items: center; }
 .rodape .logo-peca { width: 100%; height: 100%; }
 .rodape .logo-pecas-rodape { width: 150px; }
 .rodape-frase { font: 600 clamp(19px, 1.5vw, 28px)/1.08 var(--display); letter-spacing: -.01em; color: #fff; white-space: nowrap; }
 .rodape-frase > span:not(.rl-lida) { display: block; }
 .rodape-frase > span:last-child { color: var(--rosa); }
-.rodape nav { display: flex; gap: clamp(20px, 2vw, 40px); }
-.rodape nav a { text-decoration: none; font: 500 16px/1.3 var(--display); white-space: nowrap; transition: color .25s; }
-.rodape nav small { display: block; font: 400 13px/1.4 var(--texto); color: var(--cinza); }
-.rodape nav a:hover, .rodape nav a:focus-visible { color: var(--rosa); }
 .rodape .foguete { position: relative; right: auto; top: auto; width: 44px; height: 44px; padding: 0; }
 .rodape .foguete svg { width: 18px; height: 18px; }
 .foguete-dica { display: none; }
@@ -29,7 +26,7 @@
 /* ---------- Onda de áudio ---------- */
 .rodape-onda { height: 48px; display: flex; align-items: center; min-width: 0; }
 .rodape-onda i { flex: 1; height: 100%; display: grid; place-items: center; transition: scale .35s var(--mola); }
-.rodape-onda b { width: clamp(2px, 40%, 5px); height: calc(var(--h) * 60%); border-radius: 8px; background: var(--rosa); transform: scaleY(0); }
+.rodape-onda b { width: clamp(2px, 40%, 7px); height: calc(var(--h) * 60%); border-radius: 8px; background: var(--rosa); transform: scaleY(0); }
 .entrou .rodape-onda i { animation: onda-entra .7s var(--mola) calc(.3s + var(--i) * 18ms) both; }
 .tocando .rodape-onda b { transform: none; animation: onda-toca var(--t) ease-in-out calc(var(--i) * -130ms) infinite alternate; }
 /* pausado desde a abertura: a onda aparece parada em vez de ficar presa no zero */
@@ -53,19 +50,16 @@
   .rodape .logo-pecas-rodape { grid-column: 1; }
   .rodape-frase { grid-column: 2; }
   .rodape-onda { grid-column: 3; }
-  .rodape nav { grid-column: 4; }
-  .rodape .foguete { grid-column: 5; }
+  .rodape .foguete { grid-column: 4; }
   .rodape-fim { grid-row: 2; }
   .rodape-privacidade { grid-row: 3; }
 }
 @media (max-width: 1000px) {
-  .rodape { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 20px; padding-block: 26px 24px !important; }  /* o texto já desvia do botão do WhatsApp pela direita */
+  .rodape { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 20px; padding-block: 32px 24px !important; }  /* o texto já desvia do botão do WhatsApp pela direita */
   .rodape .logo-pecas-rodape { grid-column: 1; grid-row: 1; }
   .rodape .foguete { grid-column: 2; grid-row: 1; justify-self: end; }
   .rodape-frase { grid-column: 1; grid-row: 2; }
   .rodape-onda { grid-column: 2; grid-row: 2; width: 38vw; height: 40px; }
-  .rodape nav { grid-column: 1 / -1; grid-row: 3; flex-wrap: wrap; gap: 12px 26px; }
-  .rodape nav a { font-size: 15px; }
-  .rodape-fim { grid-row: 4; }
-  .rodape-privacidade { grid-row: 5; margin-top: -10px; }
+  .rodape-fim { grid-row: 3; }
+  .rodape-privacidade { grid-row: 4; margin-top: -10px; }
 }

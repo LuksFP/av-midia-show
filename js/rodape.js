@@ -1,6 +1,12 @@
 // Rodapé: frase letra por letra, onda de áudio que toca e cresce perto do mouse.
 // Tudo só roda com o rodapé na tela (.tocando); a classe .parado para.
 (() => {
+  // Contato: nome solto em letras pra pularem no hover; o leitor de tela lê a versão inteira
+  document.querySelectorAll(".contato-linhas a b").forEach((b) => {
+    const t = b.textContent;
+    b.innerHTML = `<span class="rl-lida">${t}</span><i aria-hidden="true">${[...t].map((c, i) => `<i class="lt" style="--i:${i}">${c}</i>`).join("")}</i>`;
+  });
+
   const rodape = document.querySelector(".rodape"), frase = rodape?.querySelector(".rodape-frase");
   if (!frase) return;
 
