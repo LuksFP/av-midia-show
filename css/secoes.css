@@ -165,6 +165,12 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .socio-b { margin-top: 0; }
 .socio h3 { font-size: clamp(44px, 5.6vw, 88px); text-transform: uppercase; margin: 8px 0 6px; }
 .socio-cargo { font: 13px var(--mono); color: var(--cinza); }
+/* Nivelado: os dois nomes quebram em duas linhas (ANDRÉ / WELKER e JR / VILARIM), e o cargo reserva duas linhas
+   nos dois, pro nome começar na mesma altura. A quebra usa as palavras que o movimento.js separa em .pal. */
+@media (min-width: 901px) {
+  .socio-cargo { line-height: 1.4; min-height: 2.8em; }
+  .socio h3 .pal:first-child { display: block; width: fit-content; }
+}
 .socio-frase { font: 600 20px var(--display); color: var(--rosa); margin-bottom: 16px; text-transform: uppercase; }
 .socio p:not([class]) { color: #d9d5dc; max-width: 52ch; }
 
