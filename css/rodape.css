@@ -1,0 +1,61 @@
+/* ---------- Rodapé: composição ---------- */
+.rodape { padding: 72px var(--margem) 44px; border-top: 1px solid var(--linha); display: grid; grid-template-columns: auto 1fr auto; gap: 28px clamp(32px, 4vw, 88px); align-items: center; }
+.rodape .logo-peca { width: 100%; height: 100%; }
+.rodape-frase { font: 600 clamp(34px, 4.4vw, 104px)/1.02 var(--display); letter-spacing: -.03em; color: #fff; white-space: nowrap; }
+.rodape-frase > span:not(.rl-lida) { display: block; }
+.rodape-frase > span:last-child { color: var(--rosa); }
+.rodape nav { display: flex; flex-direction: column; gap: 20px; }
+.rodape nav a { position: relative; text-decoration: none; font: 500 clamp(20px, 1.6vw, 36px)/1.2 var(--display); white-space: nowrap; padding-bottom: 6px; transition: color .25s, translate .45s var(--mola); }
+.rodape nav small { display: block; font: 400 15px/1.4 var(--texto); color: var(--cinza); margin-bottom: 2px; }
+.rodape nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rosa); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .5s var(--mola); }
+.rodape nav a:hover, .rodape nav a:focus-visible { color: var(--rosa); translate: -8px 0; }
+.rodape nav a:hover::after, .rodape nav a:focus-visible::after { transform: scaleX(1); transform-origin: 0 50%; }
+.rodape-privacidade { grid-column: 1 / 3; font-size: clamp(17px, .85vw, 21px); line-height: 1.5; color: var(--cinza); max-width: 54ch; margin-top: 20px; }
+.rodape .pausar { font-size: 14px; padding: 11px 16px; margin-top: 20px; }
+.rodape-fim { grid-column: 1 / -1; font-size: 15px; color: var(--cinza); padding: 24px 90px 0 0; border-top: 1px solid var(--linha); }
+
+/* ---------- Frase letra por letra ---------- */
+.js [data-rev="letras"] { opacity: 1; transform: none; }
+.rl-lida { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.rl-pal, .rl i, .rl b { display: inline-block; font-style: normal; font-weight: inherit; }
+.rl i { opacity: 0; transform: translateY(70%) rotate(14deg) scale(.6); transform-origin: 50% 100%; }
+.entrou .rl i { opacity: 1; transform: none; transition: transform .8s cubic-bezier(.3, 1.7, .5, 1) calc(var(--i) * 32ms), opacity .25s calc(var(--i) * 32ms); }
+/* depois de montada, uma onda passa pelas letras de tempos em tempos */
+.tocando .rl b { animation: rl-onda 4.5s ease-in-out calc(1.6s + var(--i) * 55ms) infinite; }
+@keyframes rl-onda { 0%, 16%, 100% { transform: none; } 7% { transform: translateY(-.16em); } }
+
+/* ---------- Onda de áudio ---------- */
+.rodape-onda { height: clamp(120px, 8vw, 210px); display: flex; align-items: center; min-width: 0; }
+.rodape-onda i { flex: 1; height: 100%; display: grid; place-items: center; transition: scale .35s var(--mola); }
+.rodape-onda b { width: clamp(3px, 45%, 11px); height: calc(var(--h) * 60%); border-radius: 8px; background: var(--rosa); transform: scaleY(0); }
+.entrou .rodape-onda i { animation: onda-entra .7s var(--mola) calc(.3s + var(--i) * 18ms) both; }
+.tocando .rodape-onda b { transform: none; animation: onda-toca var(--t) ease-in-out calc(var(--i) * -130ms) infinite alternate; }
+/* pausado desde a abertura: a onda aparece parada em vez de ficar presa no zero */
+.parado .rodape-onda i { animation: none; }
+.parado .rodape-onda b { transform: none; }
+@keyframes onda-entra { from { transform: scaleY(0); } }
+@keyframes onda-toca { from { transform: scaleY(.3); } to { transform: scaleY(1.45); } }
+
+/* ---------- Seta: sobe, some em cima e volta por baixo ---------- */
+.foguete { overflow: visible; }
+.tocando .foguete svg { animation: seta-sobe 2.6s cubic-bezier(.6, 0, .2, 1) infinite; }
+@keyframes seta-sobe {
+  0%, 45% { transform: none; opacity: 1; }
+  65% { transform: translateY(-18px); opacity: 0; }
+  66% { transform: translateY(18px); opacity: 0; }
+  88%, 100% { transform: none; opacity: 1; }
+}
+
+@media (min-width: 761px) {
+  .rodape .logo-pecas-rodape { grid-column: 1 / 3; grid-row: 1; margin-bottom: 16px; }
+  .rodape-frase { grid-column: 1; grid-row: 2; }
+  .rodape-onda { grid-column: 2; grid-row: 2; }
+  .rodape nav { grid-column: 3; grid-row: 2; }
+}
+@media (max-width: 760px) {
+  .rodape { grid-template-columns: minmax(0, 1fr); padding-top: 48px; }
+  .rodape-onda { height: 84px; }
+  .rodape-privacidade { grid-column: 1; }
+  .rodape-privacidade, .rodape .pausar { margin-top: 0; }
+  .rodape-fim { padding-right: 0; }
+}

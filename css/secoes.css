@@ -272,22 +272,4 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .contato-canais .contato-obs { font: 400 16px/1.5 var(--texto); color: var(--cinza); margin-top: 6px; }
 @media (max-width: 900px) { .contato-canais { margin-left: var(--margem); } }
 
-/* ---------- Rodapé ---------- */
-.rodape { padding: 64px var(--margem) 40px; border-top: 1px solid var(--linha); display: grid; grid-template-columns: auto 1fr auto; gap: 24px 48px; align-items: center; }
-.rodape .logo-peca { width: 100%; height: 100%; }
-.rodape > p { color: var(--cinza); max-width: 36ch; font-size: 15px; }
-.rodape nav { display: flex; flex-direction: column; gap: 8px; text-align: right; }
-.rodape nav a { text-decoration: none; font: 500 15px var(--display); }
-.rodape nav a:hover { color: var(--rosa); }
-.rodape-fim { grid-column: 1 / -1; font-size: 13px !important; color: #6d6a71 !important; max-width: none !important; padding-top: 24px; border-top: 1px solid var(--linha); }
-@media (max-width: 760px) {
-  .rodape { grid-template-columns: 1fr; }
-  .rodape nav { text-align: left; }
-}
-
 .orcamento-aviso { color: var(--cinza); font-size: 14px; border-left: 3px solid var(--rosa); padding-left: 12px; margin-top: 14px; }
-.rodape-privacidade { font-size: 13px !important; max-width: 64ch !important; }
-@media (min-width: 761px) {
-  .rodape nav { grid-column: 3; grid-row: 1; }
-  .rodape .rodape-privacidade { grid-column: 1 / 3; grid-row: 2; }
-}

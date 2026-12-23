@@ -67,7 +67,8 @@ p { margin: 0; }
 .topo-nav { display: flex; gap: 24px; margin-left: auto; }
 .topo-nav a { white-space: nowrap; text-decoration: none; font: 500 15px var(--display); color: #e9e6ec; position: relative; }
 .topo-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 2px; background: var(--rosa); transition: right .25s; }
-.topo-nav a:hover::after, .topo-nav a.ativo::after { right: 0; }
+.topo-nav a:hover::after { right: 0; }
+.topo-nav a.ativo:not(.topo-orcamento) { color: var(--rosa); }  /* seção atual: só a cor, sem linha embaixo */
 /* Orçamento é o botão do menu; os outros são link */
 .topo-nav { align-items: center; }
 .topo-nav .topo-orcamento, .topo-nav .topo-orcamento.embaralha { background: var(--rosa); color: #0b0b0c; font-weight: 600; padding: 10px 17px 9px; border-radius: var(--raio-p); transition: background-color .2s; }

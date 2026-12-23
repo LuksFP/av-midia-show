@@ -36,7 +36,7 @@
 .logo-desce { clip-path: polygon(21% 0, 49.5% 0, 49.5% 100%, 29% 100%); animation: logo-desce 1.5s cubic-bezier(.2,.9,.25,1) .15s both; }
 .logo-texto { clip-path: polygon(49.5% 0, 100% 0, 100% 100%, 49.5% 100%); animation: logo-texto .85s cubic-bezier(.2,.9,.25,1) 1.35s both; }
 /* rodapé: mesma logo, maior, e as setinhas só se encontram quando ele entra na tela */
-.logo-pecas-rodape { width: 196px; }
+.logo-pecas-rodape { width: 240px; }
 .logo-pecas-rodape .logo-sobe, .logo-pecas-rodape .logo-desce { animation-delay: .1s; }
 .logo-pecas-rodape .logo-texto { animation-delay: 1.3s; }
 .logo-pecas-rodape:not(.visto) .logo-peca { animation-play-state: paused; }
@@ -216,11 +216,10 @@
 
 /* Voltar ao topo: seta no rodapé (era um foguete) */
 .foguete {
-  position: absolute; right: var(--margem); top: 24px; z-index: 2; width: 64px; height: 64px; border-radius: 50%;
+  position: absolute; right: var(--margem); top: 44px; z-index: 2; width: 64px; height: 64px; border-radius: 50%;
   display: grid; place-items: center; background: #121114; border: 1px solid var(--linha); color: #fff;
   transition: border-color .3s, background-color .3s;
 }
-@media (min-width: 761px) { .rodape { padding-top: 116px; } }  /* abre lugar pra seta entre a faixa e os links */
 .foguete svg { width: 22px; height: 22px; transition: transform .45s var(--mola); }
 .foguete-dica {
   position: absolute; right: calc(100% + 12px); top: 50%; translate: 6px -50%; white-space: nowrap;

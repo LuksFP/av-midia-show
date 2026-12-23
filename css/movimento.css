@@ -91,8 +91,6 @@
 .abertura-ficha li:hover { background: var(--tinta-2); }
 .abertura-ficha b { font-variant-numeric: tabular-nums; }
 
-/* Barrinha de progresso do REC no topo */
-.topo::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--rosa); transform: scaleX(var(--prog, 0)); transform-origin: 0 50%; }
 
 /* Fotos dos trabalhos e da equipe acompanham o mouse, de leve */
 .inclina { transition: transform .5s var(--mola); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }

@@ -145,9 +145,8 @@
     }
   }
 
-  // Faixas e barra de progresso ligadas à rolagem
+  // Faixas ligadas à rolagem
   const faixas = $$(".faixa").map((f) => ({ f, t: f.querySelector(".faixa-trilho"), dir: Number(f.dataset.dir || -1) }));
-  const topo = document.getElementById("topo");
   let pedido = false;
   // medidas fora da rolagem (ler layout depois de escrever estilo força a página inteira a recalcular)
   let max = 0;
@@ -158,7 +157,6 @@
   const quadro = () => {
     pedido = false;
     const y = window.AV?.sy ?? scrollY;
-    topo.style.setProperty("--prog", (max > 0 ? y / max : 0).toFixed(4));
     // no fim da página a margem do vigia não deixa o rodapé entrar: libera o que estiver na tela
     if (y >= max - 4) $$("[data-rev]:not(.visto)").forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("visto"); });
   };
