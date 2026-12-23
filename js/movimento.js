@@ -40,8 +40,7 @@
   cascata(".duvidas-lista", "details", "sobe", 0.07);
   cascata(".porque", "li", "esquerda", 0.08, 0.3);
   marcar(".form", "direita", 0, 0.15);
-  marcar(".contato-numero", "sobe", 0, 0.15);
-  cascata(".contato-canais", "div", "sobe", 0.1, 0.2);
+  cascata(".contato-linhas", "li", "esquerda", 0.12, 0.15);
   cascata(".rodape", ":scope > *", "sobe", 0.08);
 
   // Elemento com clip-path fica invisível pro IntersectionObserver no Chrome:
