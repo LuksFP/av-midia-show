@@ -26,13 +26,14 @@
 .zap-bola {
   position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%;
   overflow: hidden; transform-style: preserve-3d; will-change: translate, rotate;
-  background: radial-gradient(circle at 32% 24%, #6ff2ab 0%, #25d366 36%, #128a43 70%, #0a5c2c 100%);
+  /* verde do WhatsApp (#25d366) na esfera toda; só a borda escurece um pouco pra dar volume */
+  background: radial-gradient(circle at 32% 24%, #5cf09a 0%, #25d366 42%, #25d366 78%, #1eb956 100%);
   box-shadow:
     inset 0 2px 3px #ffffffa6,
-    inset 0 -9px 15px #043d1da6,
+    inset 0 -8px 14px #0f7a3a66,
     inset -7px 0 13px #00000038,
     0 14px 28px #00000066,
-    0 4px 12px #128a4359;
+    0 4px 12px #25d36659;
   transition: transform .35s cubic-bezier(.3, 1.6, .5, 1);
   animation: zap-flutua 2.8s ease-in-out infinite;
 }
