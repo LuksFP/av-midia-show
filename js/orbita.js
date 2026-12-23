@@ -1,4 +1,4 @@
-// Cursor (anel que segue o mouse), botão "Pausar animações" e pausa das animações infinitas fora da tela.
+// Cursor (anel que segue o mouse) e pausa das animações infinitas fora da tela.
 // O céu espacial (estrelas, planeta, estrela cadente) e os satélites saíram: o fundo agora é preto piano (orbita.css).
 // Um laço só de requestAnimationFrame, que dorme quando o mouse para.
 (() => {
@@ -7,8 +7,6 @@
   const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   let mx = innerWidth / 2, my = innerHeight / 2;  // mouse em px
-  let parado = false;
-  try { parado = localStorage.getItem("ms-parado") === "1"; } catch { /* anônimo */ }
 
   // ---------- Animações infinitas só na tela ----------
   // carrossel de logos (regra no secoes.css)
@@ -31,17 +29,6 @@
     });
     document.addEventListener("pointerleave", () => { mira.classList.remove("on"); ponto.classList.remove("on"); });
   }
-
-  // ---------- Botão de pausar (rodapé) ----------
-  const pausar = document.createElement("button");
-  pausar.type = "button"; pausar.className = "pausar";
-  const rotulo = () => { pausar.innerHTML = `<i></i>${parado ? "Animações pausadas · ligar" : "Pausar animações"}`; pausar.setAttribute("aria-pressed", String(parado)); };
-  pausar.addEventListener("click", () => {
-    parado = !parado; html.classList.toggle("parado", parado); rotulo();
-    try { localStorage.setItem("ms-parado", parado ? "1" : "0"); } catch { /* anônimo */ }
-  });
-  rotulo(); html.classList.toggle("parado", parado);
-  $(".rodape-fim")?.before(pausar);
 
   // ---------- Laço do cursor ----------
   let rodando = false;

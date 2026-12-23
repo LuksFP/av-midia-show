@@ -1,5 +1,5 @@
 // Rodapé: frase letra por letra, onda de áudio que toca e cresce perto do mouse.
-// Tudo só roda com o rodapé na tela (.tocando); "Pausar animações" (.parado) para.
+// Tudo só roda com o rodapé na tela (.tocando); a classe .parado para.
 (() => {
   const rodape = document.querySelector(".rodape"), frase = rodape?.querySelector(".rodape-frase");
   if (!frase) return;
@@ -16,7 +16,7 @@
   // Onda: alturas de uma fala (sobe e desce em sílabas), iguais em toda visita
   const onda = document.createElement("div");
   onda.className = "rodape-onda"; onda.setAttribute("aria-hidden", "true");
-  const TOTAL = innerWidth > 1700 ? 72 : 44;
+  const TOTAL = innerWidth > 1700 ? 56 : innerWidth > 1000 ? 36 : 24;
   onda.innerHTML = Array.from({ length: TOTAL }, (_, i) => {
     const silaba = Math.abs(Math.sin(i * 0.42) * Math.cos(i * 0.17 + 0.5));
     const h = 0.16 + 0.84 * silaba * (0.65 + 0.35 * Math.abs(Math.sin(i * 2.3)));

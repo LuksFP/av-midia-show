@@ -1,5 +1,5 @@
 /* O site já foi "espacial" (céu, planeta, satélites, foguete). Tudo isso saiu: o fundo agora é
-   preto piano, um preto fundo com reflexo de verniz. Aqui ficam o fundo, o cursor e o botão de pausar
+   preto piano, um preto fundo com reflexo de verniz. Aqui ficam o fundo e o cursor
    (js/orbita.js). As cores azul e amarelo continuam como cor de destaque em outras partes. */
 :root { --azul: #3f7cff; --azul-claro: #8fb4ff; --amarelo: #ffc93c; }
 @keyframes girar { to { transform: rotate(360deg); } }  /* estrela da faixa (movimento.css) */
@@ -48,10 +48,5 @@ main, .rodape { position: relative; z-index: 1; }
 .mira.som .mira-txt { transform: scale(1); }
 .mira.claro .mira-anel { border-color: #0b0b0c80; }
 
-/* Botão do rodapé: pausar animações */
-.pausar { background: none; border: 1px solid var(--linha); border-radius: var(--raio-p); color: var(--cinza); font: 12px var(--mono); padding: 8px 12px; display: inline-flex; gap: 8px; align-items: center; justify-self: start; }
-.pausar i { width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); }
-.pausar:hover { color: #fff; border-color: #fff5; }
-.parado .pausar i { background: var(--cinza); }
 .parado *, .parado *::before, .parado *::after { animation-play-state: paused !important; }
 

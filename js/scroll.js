@@ -36,7 +36,6 @@
   registrar(".equipe-titulo", { x: 48 });
   registrar(".equipe img", (i) => ({ y: alt(i, 44) }));
   registrar(".duvidas-lista details", (i) => ({ x: alt(i, 14) }));
-  registrar(".rodape .logo-pecas-rodape", { y: -26 });
 
   const hero = document.querySelector(".abertura-texto");
   if (hero) hero.dataset.plx = "";
