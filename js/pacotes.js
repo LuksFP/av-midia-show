@@ -15,7 +15,7 @@
 
   const msg = (p, grupo) => {
     const valor = p.preco ? ` (R$ ${p.preco})` : "";
-    const cupom = AV.cupomAtivo?.() ? `\nTenho o cupom ${AV.cupom.codigo}.` : "";
+    const cupom = AV.textoVoucher?.() ?? "";
     return `Olá! Quero o pacote ${p.nome}${valor} de ${grupo}.${cupom}`;
   };
 
@@ -58,7 +58,6 @@
     atualizar();
     a.addEventListener("pointerdown", atualizar);
     a.addEventListener("focus", atualizar);
-    a.addEventListener("click", () => AV.registrar?.("evento", { tipo: "clique_pacote", pacote: p.nome }));
   });
 
   document.querySelectorAll(".mais-itens").forEach((b) => b.addEventListener("click", () => {

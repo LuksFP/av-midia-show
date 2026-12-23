@@ -17,16 +17,10 @@
   // ---------- WhatsApp ----------
   AV.linkWhats = (texto) => `https://wa.me/${AV.whatsapp}?text=${encodeURIComponent(texto)}`;
 
-  // Manda pro painel /crm sem segurar a pessoa: sendBeacon sobrevive à troca de aba pro WhatsApp.
-  AV.registrar = (rota, dados) => {
-    const corpo = new Blob([JSON.stringify(dados)], { type: "application/json" });
-    if (navigator.sendBeacon?.(`/api/${rota}`, corpo)) return;
-    fetch(`/api/${rota}`, { method: "POST", body: corpo, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
-  };
   $$("[data-wa]").forEach((a) => {
     // data-wa="texto" troca a mensagem; montado no clique também, pra levar o cupom se a pessoa pegou um
     const atualizar = () => {
-      const cupom = a.dataset.wa && AV.cupomAtivo?.() ? `\nTenho o cupom ${AV.cupom.codigo}.` : "";
+      const cupom = (a.dataset.wa && AV.textoVoucher?.()) || "";
       a.href = AV.linkWhats((a.dataset.wa || "Olá! Vim pelo site da Mídia Pronta.") + cupom);
     };
     atualizar();

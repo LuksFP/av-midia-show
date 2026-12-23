@@ -1,19 +1,11 @@
-// Popup de oferta em forma de ingresso. Aparece uma vez (depois de rolar um pouco,
-// ou quando o mouse vai sair da página); fechado, vira uma aba no canto.
-// O código só aparece depois de nome + WhatsApp: isso vai pra /api/inscrever e cai
-// no painel /crm. Quem copia ou usa o código fica com o cupom "pego": ele entra
-// sozinho em toda mensagem de WhatsApp.
-(async () => {
+// Voucher promocional. Na abertura ele entra como claquete (bate, voa e vira a aba do canto);
+// o popup em forma de ingresso abre no clique, ou sozinho uma vez, depois de rolar um pouco
+// ou quando o mouse vai sair da página.
+// O código só aparece depois de nome + CPF + WhatsApp. O site não guarda esses dados: eles
+// vão escritos na mensagem do WhatsApp. Quem copia ou usa o código fica com o voucher "pego":
+// ele entra sozinho em toda mensagem. Código, desconto e validade ficam em dados.js.
+(() => {
   const AV = window.AV;
-  // A configuração vem do painel (/crm → /api/cupom). Sem API (arquivo local, queda),
-  // fica o que está em dados.js.
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 4000);
-    const r = await fetch("/api/cupom", { signal: ctrl.signal });
-    clearTimeout(t);
-    if (r.ok) Object.assign(AV.cupom, (await r.json()).cupom);
-  } catch { /* segue com dados.js */ }
   const c = AV.cupom;
   const $ = (s) => document.querySelector(s);
   const CHAVE = "midiashow-cupom";
@@ -26,6 +18,8 @@
   const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; } };
   const gravar = (mudanca) => { try { localStorage.setItem(CHAVE, JSON.stringify({ ...ler(), ...mudanca })); } catch { /* modo anônimo */ } };
   AV.cupomAtivo = () => ler().pegou === c.codigo;
+  let dados = ""; // só na memória da página: CPF não vai pro armazenamento do navegador
+  AV.textoVoucher = () => (AV.cupomAtivo() ? `\nTenho o voucher ${c.codigo}.${dados}` : "");
 
   const caixa = $("#cupom"), aba = $("#cupom-aba");
   const passoForm = $("#cupom-form"), passoCodigo = $("#cupom-liberado"), erro = $("#cupom-erro");
@@ -37,14 +31,16 @@
   aba.querySelector("b").textContent = c.valor;
 
   const usar = $("#cupom-usar");
-  usar.href = AV.linkWhats(`Olá! Peguei o cupom ${c.codigo} (${c.valor} ${c.titulo}) no site e quero fazer um orçamento.`);
+  const montarUsar = () => { usar.href = AV.linkWhats(`Olá! Peguei o voucher ${c.codigo} (${c.valor} ${c.titulo}) no site e quero fazer um orçamento.${dados}`); };
+  montarUsar();
   usar.target = "_blank"; usar.rel = "noopener";
 
   const pegar = () => { gravar({ pegou: c.codigo }); };
 
-  let focoAntes = null;
+  let focoAntes = null, claquete = null;
   const abrir = () => {
     if (!caixa.hidden) return;
+    claquete?.remove(); claquete = null;
     focoAntes = document.activeElement;
     caixa.hidden = false;
     AV.lenis?.stop();
@@ -68,8 +64,14 @@
       { rotate: "0deg", scale: 1, boxShadow: "0 0 0 #fc117600" },
     ], { duration: 1000, easing: "ease-in-out" });
   };
-  const mostrarAba = () => {
+  const mostrarAba = (girando = true) => {
     aba.hidden = false;
+    clearInterval(chamada);
+    chamada = setInterval(chamar, 10000);
+    if (!girando) { // a claquete acabou de pousar aqui: aparece na hora, sem deslizar
+      aba.style.transition = "none"; aba.classList.add("visivel"); void aba.offsetWidth; aba.style.transition = "";
+      return;
+    }
     requestAnimationFrame(() => {
       aba.classList.add("visivel");
       if (!quieto()) aba.animate([
@@ -78,8 +80,38 @@
         { translate: "0 0", rotate: "0deg", scale: 1, opacity: 1, transformOrigin: "50% 50%" },
       ], { duration: 1700, easing: "cubic-bezier(.3, .55, .25, 1)" });
     });
-    clearInterval(chamada);
-    chamada = setInterval(chamar, 10000);
+  };
+
+  // ---------- Entrada: claquete na abertura que voa e vira a aba ----------
+  const voar = () => {
+    const el = claquete;
+    if (!el || !caixa.hidden) return;
+    const pousar = () => { if (claquete !== el) return; el.remove(); claquete = null; mostrarAba(false); chamar(); };
+    if (quieto()) return pousar();
+    aba.hidden = false; // sem .visivel ela está fora da tela: serve só pra medir
+    const x = el.offsetLeft + el.offsetWidth / 2, y = el.offsetTop + el.offsetHeight / 2;
+    const dx = document.documentElement.clientWidth - aba.offsetWidth / 2 - x, dy = innerHeight / 2 - y;
+    const s = aba.offsetHeight / el.offsetWidth;
+    el.animate([
+      { translate: "0 0", rotate: "-4deg", scale: 1, easing: "cubic-bezier(.4, 0, .7, 1)" },
+      { translate: `${-Math.min(60, x * .2)}px ${dy * .35 - 30}px`, rotate: "-22deg", scale: 1.08, offset: .3, easing: "cubic-bezier(.5, 0, .3, 1)" },
+      { translate: `${dx}px ${dy}px`, rotate: "450deg", scale: s },
+    ], { duration: 1150, fill: "forwards" }).finished.then(pousar, () => {});
+  };
+  const entrarComClaquete = async () => {
+    const html = document.documentElement, video = $("#video-abertura");
+    if (html.classList.contains("intro")) await new Promise((ok) => document.addEventListener("av:pronto", ok, { once: true }));
+    if (video && (video.paused || video.readyState < 3)) await new Promise((ok) => { video.addEventListener("playing", ok, { once: true }); setTimeout(ok, 2500); });
+    await new Promise((ok) => setTimeout(ok, 900));
+    if (!caixa.hidden || aba.classList.contains("visivel")) return; // o popup já abriu nesse meio-tempo
+    if ((AV.sy ?? scrollY) > innerHeight * .5) return mostrarAba(); // já saiu da abertura
+    claquete = document.createElement("button");
+    claquete.type = "button"; claquete.className = "voucher";
+    claquete.innerHTML = '<i aria-hidden="true"></i>Voucher promocional <b></b>';
+    claquete.querySelector("b").textContent = c.valor;
+    claquete.addEventListener("click", abrir);
+    document.body.append(claquete);
+    setTimeout(voar, 3600);
   };
   const fechar = () => {
     caixa.hidden = true;
@@ -129,18 +161,28 @@
   });
   usar.addEventListener("click", pegar);
 
-  // ---------- Passo 1: nome + WhatsApp ----------
+  // ---------- Passo 1: nome + CPF + WhatsApp ----------
   const focaveis = () => [...caixa.querySelectorAll("button, a[href], input:not([tabindex='-1'])")]
     .filter((el) => !el.closest("[hidden]"));
   const primeiroFocavel = () => focaveis().find((el) => !el.matches(".cupom-x"));
   const mostrarPasso = () => {
-    const liberou = Boolean(ler().liberou);
+    const liberou = Boolean(dados) || AV.cupomAtivo();
     passoForm.hidden = liberou;
     passoCodigo.hidden = !liberou;
     ajustarCorte();
   };
 
   const digitos = (s) => s.replace(/\D/g, "");
+  const cpfValido = (d) => {
+    if (!/^\d{11}$/.test(d) || /^(\d)\1+$/.test(d)) return false;
+    const dv = (n) => { let s = 0; for (let i = 0; i < n; i++) s += d[i] * (n + 1 - i); return ((s * 10) % 11) % 10; };
+    return dv(9) === +d[9] && dv(10) === +d[10];
+  };
+  // 000.000.000-00 enquanto digita
+  passoForm.cpf.addEventListener("input", (e) => {
+    const d = digitos(e.target.value).slice(0, 11);
+    e.target.value = d.replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3}\.\d{3})(\d)/, "$1-$2");
+  });
   // (81) 9 9999-9999 enquanto digita
   passoForm.whatsapp.addEventListener("input", (e) => {
     const d = digitos(e.target.value).replace(/^55(?=\d{10,11}$)/, "").slice(0, 11);
@@ -152,36 +194,21 @@
 
   const marcar = (campo, msg) => {
     erro.textContent = msg;
-    [passoForm.nome, passoForm.whatsapp].forEach((c) => c.setAttribute("aria-invalid", String(c === campo)));
+    [passoForm.nome, passoForm.cpf, passoForm.whatsapp].forEach((c) => c.setAttribute("aria-invalid", String(c === campo)));
     campo?.focus();
   };
 
-  passoForm.addEventListener("submit", async (e) => {
+  passoForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const nome = passoForm.nome.value.trim();
-    const zap = digitos(passoForm.whatsapp.value);
+    const cpf = digitos(passoForm.cpf.value), zap = digitos(passoForm.whatsapp.value);
     if (nome.length < 2) return marcar(passoForm.nome, "Diz seu nome pra gente saber com quem fala.");
+    if (!cpfValido(cpf)) return marcar(passoForm.cpf, "Confere o CPF: são 11 números e algum não bateu.");
     if (zap.length < 10 || zap.length > 11) return marcar(passoForm.whatsapp, "Confere o WhatsApp: DDD + número.");
     marcar(null, "");
 
-    const botao = passoForm.querySelector("button[type=submit]");
-    botao.disabled = true; botao.textContent = "Liberando…";
-    try {
-      const r = await fetch("/api/inscrever", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome, whatsapp: zap, cupom: c.codigo, site: passoForm.site.value }),
-      });
-      if (r.status === 422) {
-        const { erro: msg, campo } = await r.json();
-        botao.disabled = false; botao.textContent = "Liberar meu cupom";
-        return marcar(passoForm[campo] ?? passoForm.whatsapp, msg);
-      }
-      if (!r.ok) console.warn("cupom: não salvou", r.status);
-    } catch (err) {
-      console.warn("cupom: sem conexão com a API", err); // não trava o visitante por falha nossa
-    }
-    gravar({ liberou: Date.now() });
+    dados = `\nNome: ${nome}\nCPF: ${passoForm.cpf.value}\nWhatsApp: ${passoForm.whatsapp.value}`;
+    montarUsar();
     mostrarPasso();
     $("#cupom-copiar").focus({ preventScroll: true });
   });
@@ -190,7 +217,8 @@
   // Quando aparecer
   const estado = ler();
   const viuRecente = estado.visto && Date.now() - estado.visto < DOIS_DIAS;
-  if (viuRecente) { mostrarAba(); return; }
+  entrarComClaquete();
+  if (viuRecente) return;
 
   const inicio = Date.now();
   let disparou = false;

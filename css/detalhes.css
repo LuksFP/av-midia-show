@@ -122,25 +122,25 @@
 .tp-cursor { display: none; }
 .duvidas p.digitando .tp-cursor { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -2px; background: var(--amarelo, #ffc93c); animation: piscar .6s steps(2) infinite; }
 
-/* ---------- Claquete "Em mais uma produção" ----------
-   Pula na abertura quando o vídeo já está rodando, bate e sai sozinha (js/detalhes.js). */
-.no-set {
-  position: absolute; z-index: 3; right: calc(var(--margem) + 18px); bottom: 168px; pointer-events: none;
+/* ---------- Voucher promocional em claquete ----------
+   Pula na abertura quando o vídeo já está rodando, bate, voa até a borda e vira a aba (js/cupom.js). */
+.voucher {
+  position: fixed; z-index: 31; right: calc(var(--margem) + 18px); bottom: 252px; border: 0; cursor: pointer;
   padding: 19px 26px 18px 22px; border-radius: 3px 3px 13px 13px; background: var(--rosa); color: var(--tinta);
   font: 700 clamp(21px, 1.9vw, 31px)/1 var(--display); letter-spacing: -.01em; white-space: nowrap;
-  rotate: -4deg; transform-origin: 100% 100%; animation: set-entra .6s cubic-bezier(.2,1.5,.4,1) both, set-tranco .32s .98s ease-out;
+  rotate: -4deg; transform-origin: 50% 50%; animation: set-entra .6s cubic-bezier(.2,1.5,.4,1) both, set-tranco .32s .98s ease-out;
 }
-.no-set i { position: absolute; left: 0; right: 0; bottom: 100%; height: 17px; border-radius: 3px 3px 0 0;
+.voucher i { position: absolute; left: 0; right: 0; bottom: 100%; height: 17px; border-radius: 3px 3px 0 0;
   background: repeating-linear-gradient(115deg, var(--papel) 0 20px, var(--tinta) 20px 40px);
   transform-origin: 0 100%; animation: set-bate .42s .6s cubic-bezier(.8,0,.9,.5) both; }
-.no-set.sai { animation: set-sai .45s cubic-bezier(.6,-.3,.8,.4) forwards; }
+.voucher b { font: 400 .92em/1 var(--mono); margin-left: .25em; }
+.voucher:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @keyframes set-entra { from { transform: translateY(150%) rotate(16deg) scale(.6); opacity: 0; } }
 @keyframes set-bate { from { transform: rotate(-21deg); } 35% { transform: rotate(-27deg); } to { transform: none; } }
 @keyframes set-tranco { 30% { transform: translateY(7px) rotate(1.6deg); } 65% { transform: translateY(-2px) rotate(-.6deg); } }
-@keyframes set-sai { to { transform: translateX(130%) rotate(12deg); opacity: 0; } }
-.parado .no-set, .parado .no-set i { animation: none; }
+.parado .voucher, .parado .voucher i { animation: none; }
 /* no celular o título ocupa a parte de baixo: a claquete vai pro alto, sobre o vídeo */
 @media (max-width: 900px) {
-  .no-set { right: var(--margem); bottom: auto; top: 94px; font-size: 17px; padding: 11px 15px 11px 13px; rotate: -2deg; }
-  .no-set i { height: 12px; }
+  .voucher { right: var(--margem); bottom: auto; top: 94px; font-size: 17px; padding: 11px 15px 11px 13px; rotate: -2deg; }
+  .voucher i { height: 12px; }
 }

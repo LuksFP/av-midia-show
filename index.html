@@ -11,15 +11,15 @@
 <link rel="apple-touch-icon" href="img/icone.png?v=2">
 <link rel="preload" href="fonts/clash-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero.webp">
-<link rel="stylesheet" href="css/base.css?v=15">
+<link rel="stylesheet" href="css/base.css?v=16">
 <link rel="stylesheet" href="css/zap.css?v=8">
 <link rel="stylesheet" href="css/secoes.css?v=28">
-<link rel="stylesheet" href="css/pacotes.css?v=7">
+<link rel="stylesheet" href="css/pacotes.css?v=8">
 <link rel="stylesheet" href="css/movimento.css?v=8">
 <link rel="stylesheet" href="css/extra.css?v=6">
 <link rel="stylesheet" href="css/orbita.css?v=18">
 <link rel="stylesheet" href="css/micro.css?v=21">
-<link rel="stylesheet" href="css/detalhes.css?v=7">
+<link rel="stylesheet" href="css/detalhes.css?v=8">
 <link rel="stylesheet" href="css/scroll.css?v=6">
 <script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("ms-intro"))document.documentElement.classList.add("intro")}catch(e){}</script>
 </head>
@@ -202,7 +202,7 @@
   <button class="foguete" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg><span class="foguete-dica" aria-hidden="true">Voltar ao topo</span></button>
   <span class="logo-pecas logo-pecas-rodape" role="img" aria-label="Mídia Pronta"><img class="logo-peca logo-sobe" src="img/logo-midia-pronta.svg" alt="" width="220" height="53" loading="lazy"><img class="logo-peca logo-desce" src="img/logo-midia-pronta.svg" alt="" width="220" height="53" loading="lazy"><img class="logo-peca logo-texto" src="img/logo-midia-pronta.svg" alt="" width="220" height="53" loading="lazy"></span>
   <p>Áudio e vídeo sob medida.</p>
-  <p class="rodape-privacidade" id="privacidade">Sem cookies de anúncios. O nome e o WhatsApp que você informa no cupom ficam salvos pra gente falar com você. O envio abre no WhatsApp (política da Meta). Contato: (81) 99751-0008.</p>
+  <p class="rodape-privacidade" id="privacidade">Sem cookies de anúncios. O nome, o CPF e o WhatsApp que você informa no voucher não ficam salvos no site: vão na mensagem que você envia pelo WhatsApp (política da Meta), pra gente liberar o desconto. Contato: (81) 99751-0008.</p>
   <nav aria-label="Contato">
     <a href="https://www.instagram.com/avalonstudiorec" target="_blank" rel="noopener">Instagram @avalonstudiorec</a>
     <a data-wa href="#">WhatsApp (81) 99751-0008</a>
@@ -222,18 +222,18 @@
   <div class="cupom-ingresso">
     <button class="cupom-x" data-fechar aria-label="Fechar">×</button>
     <div class="cupom-corpo">
-      <p class="cupom-setor">Ingresso promocional · Mídia Pronta</p>
+      <p class="cupom-setor">Voucher promocional · Mídia Pronta</p>
       <p class="cupom-valor" id="cupom-titulo"><b id="cupom-valor"></b> <span id="cupom-desc"></span></p>
       <p class="cupom-regra" id="cupom-regra"></p>
     </div>
     <form class="cupom-canhoto cupom-passo" id="cupom-form" novalidate>
       <span>Pra liberar o código</span>
       <label class="cupom-campo"><small>Seu nome</small><input name="nome" autocomplete="name" maxlength="80" required></label>
+      <label class="cupom-campo"><small>CPF</small><input name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required></label>
       <label class="cupom-campo"><small>WhatsApp com DDD</small><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 9 9999-9999" maxlength="20" required></label>
-      <label class="cupom-armadilha" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
       <p class="cupom-erro" id="cupom-erro" role="alert"></p>
-      <button class="botao botao-preto" type="submit">Liberar meu cupom</button>
-      <span class="cupom-lgpd">A Mídia Pronta usa seu contato só pra falar do cupom e do orçamento.</span>
+      <button class="botao botao-preto" type="submit">Liberar meu voucher</button>
+      <span class="cupom-lgpd">Seus dados vão na mensagem do WhatsApp, só pra liberar o voucher. O site não guarda.</span>
     </form>
     <div class="cupom-canhoto" id="cupom-liberado" hidden>
       <span>Código</span>
@@ -243,18 +243,18 @@
     </div>
   </div>
 </div>
-<button class="cupom-aba" id="cupom-aba" hidden>Cupom <b></b></button>
+<button class="cupom-aba" id="cupom-aba" hidden>Voucher promocional <b></b></button>
 
 <script src="js/vendor/lenis.min.js?v=3"></script>
 <script src="js/dados.js?v=8"></script>
-<script src="js/site.js?v=11"></script>
-<script src="js/pacotes.js?v=6"></script>
-<script src="js/cupom.js?v=8"></script>
+<script src="js/site.js?v=12"></script>
+<script src="js/pacotes.js?v=7"></script>
+<script src="js/cupom.js?v=9"></script>
 <script src="js/movimento.js?v=25"></script>
 <script src="js/extra.js?v=6"></script>
 <script src="js/orbita.js?v=15"></script>
 <script src="js/micro.js?v=10"></script>
-<script src="js/detalhes.js?v=5"></script>
+<script src="js/detalhes.js?v=6"></script>
 <script src="js/scroll.js?v=13"></script>
 </body>
 </html>
