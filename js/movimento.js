@@ -40,8 +40,9 @@
   cascata(".duvidas-lista", "details", "sobe", 0.07);
   cascata(".porque", "li", "esquerda", 0.08, 0.3);
   marcar(".form", "direita", 0, 0.15);
-  cascata(".contato-linhas", "li", "esquerda", 0.12, 0.15);
-  cascata(".rodape", ":scope > *", "sobe", 0.08);
+  marcar(".barra", "salta");
+  marcar(".logo-pecas-rodape, .rodape-fim", "sobe");
+  cascata(".rodape-colunas", ":scope > div", "sobe", 0.1);
 
   // Elemento com clip-path fica invisível pro IntersectionObserver no Chrome:
   // nesses casos quem é vigiado é o pai, e a classe vai pro filho.

@@ -1,42 +1,66 @@
-/* ---------- Rodapé: fecha a seção Contato, no mesmo fundo e sem emenda (logo, frase, onda, seta e avisos) ---------- */
-.contato { padding-bottom: 0; }
-.rodape { background: var(--tinta); padding: clamp(36px, 3vw, 72px) var(--margem) 22px; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 20px clamp(22px, 2.6vw, 52px); align-items: center; }
-.rodape .logo-peca { width: 100%; height: 100%; }
-.rodape .logo-pecas-rodape { width: 150px; }
-.rodape-frase { font: 600 clamp(19px, 1.5vw, 28px)/1.08 var(--display); letter-spacing: -.01em; color: #fff; white-space: nowrap; }
-.rodape-frase > span:not(.rl-lida) { display: block; }
-.rodape-frase > span:last-child { color: var(--rosa); }
-.rodape .foguete { position: relative; right: auto; top: auto; width: 44px; height: 44px; padding: 0; }
-.rodape .foguete svg { width: 18px; height: 18px; }
-.foguete-dica { display: none; }
-.rodape-privacidade, .rodape-fim { font-size: 13.5px; line-height: 1.5; color: var(--cinza); }
-.rodape-fim { grid-column: 1 / -1; padding: 14px 80px 0 0; border-top: 1px solid var(--linha); }
-.rodape-privacidade { grid-column: 1 / -1; margin-top: -14px; padding-right: 80px; }
+/* ---------- Contato: barra rosa montada na divisa entre o bloco claro e o rodapé ---------- */
+.contato { padding: 0 var(--margem); background: linear-gradient(var(--papel) 50%, var(--tinta) 50%); }
+.barra {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px clamp(16px, 2vw, 48px); align-items: center;
+  padding: clamp(24px, 2.4vw, 56px) clamp(22px, 2.6vw, 64px); border-radius: clamp(16px, 1.2vw, 26px); background: var(--rosa); color: var(--tinta);
+}
+.barra h2 { font: 600 clamp(24px, 2.1vw, 48px)/1.1 var(--display); letter-spacing: -.01em; text-transform: none; }
+.barra input, .barra button { width: 100%; height: clamp(52px, 3.2vw, 76px); border: 0; border-radius: 999px; padding: 0 clamp(22px, 1.6vw, 36px); font: 500 clamp(16px, 1vw, 22px)/1 var(--texto); }
+.barra input { background: #ffffff40; color: var(--tinta); transition: background-color .3s; }
+.barra input::placeholder { color: var(--tinta); opacity: .85; }
+.barra input:focus { background: #fff; outline: 3px solid var(--tinta); }
+.barra button { background: #fff; color: var(--tinta); font: 600 clamp(16px, 1vw, 22px)/1 var(--display); white-space: nowrap; transition: background-color .3s, color .3s, transform .45s var(--mola); }
+.barra button:is(:hover, :focus-visible) { background: var(--tinta); color: #fff; transform: translateY(-3px) scale(1.03); }
+.lido { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* ---------- Frase letra por letra ---------- */
-.js [data-rev="letras"] { opacity: 1; transform: none; }
-.rl-lida { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.rl-pal, .rl i, .rl b { display: inline-block; font-style: normal; font-weight: inherit; }
-.rl i { opacity: 0; transform: translateY(70%) rotate(14deg) scale(.6); transform-origin: 50% 100%; }
-.entrou .rl i { opacity: 1; transform: none; transition: transform .8s cubic-bezier(.3, 1.7, .5, 1) calc(var(--i) * 32ms), opacity .25s calc(var(--i) * 32ms); }
-/* depois de montada, uma onda passa pelas letras de tempos em tempos */
-.tocando .rl b { animation: rl-onda 4.5s ease-in-out calc(1.6s + var(--i) * 55ms) infinite; }
-@keyframes rl-onda { 0%, 16%, 100% { transform: none; } 7% { transform: translateY(-.16em); } }
+/* ---------- Rodapé: marca e redes, quatro colunas, avisos ---------- */
+.rodape { background: var(--tinta); padding: clamp(44px, 4vw, 96px) var(--margem) 28px; }
+.rodape-topo { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.rodape .logo-pecas-rodape { width: clamp(230px, 20vw, 440px); }
+.rodape-colunas { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 36px 24px; margin: clamp(36px, 3vw, 72px) 0; }
+.rodape-colunas h3 { font: 600 clamp(17px, 1vw, 23px)/1.2 var(--display); margin-bottom: clamp(16px, 1.1vw, 26px); }
+.rodape-colunas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(10px, .7vw, 16px); }
+.rodape-colunas li { font-size: clamp(16px, .95vw, 21px); line-height: 1.35; color: var(--cinza); }
+.rodape-colunas a {
+  display: inline-block; color: var(--cinza); text-decoration: none; padding-bottom: 2px;
+  background: linear-gradient(var(--rosa), var(--rosa)) 0 100% / 0 2px no-repeat; transition: color .25s, background-size .45s var(--mola), transform .45s var(--mola);
+}
+.rodape-colunas a:is(:hover, :focus-visible) { color: #fff; background-size: 100% 2px; transform: translateX(6px); }
+.rodape-fim { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 84px 0 0; border-top: 1px solid var(--linha); }
+.rodape-fim p { font-size: clamp(14px, .75vw, 17px); line-height: 1.6; color: var(--cinza); }
 
-/* ---------- Onda de áudio ---------- */
-.rodape-onda { height: 48px; display: flex; align-items: center; min-width: 0; }
-.rodape-onda i { flex: 1; height: 100%; display: grid; place-items: center; transition: scale .35s var(--mola); }
-.rodape-onda b { width: clamp(2px, 40%, 7px); height: calc(var(--h) * 60%); border-radius: 8px; background: var(--rosa); transform: scaleY(0); }
-.entrou .rodape-onda i { animation: onda-entra .7s var(--mola) calc(.3s + var(--i) * 18ms) both; }
-.tocando .rodape-onda b { transform: none; animation: onda-toca var(--t) ease-in-out calc(var(--i) * -130ms) infinite alternate; }
-/* pausado desde a abertura: a onda aparece parada em vez de ficar presa no zero */
-.parado .rodape-onda i { animation: none; }
-.parado .rodape-onda b { transform: none; }
-@keyframes onda-entra { from { transform: scaleY(0); } }
-@keyframes onda-toca { from { transform: scaleY(.3); } to { transform: scaleY(1.45); } }
+/* ---------- Redes: ícones redondos que pulam em fila e reagem ao mouse ---------- */
+.redes { display: flex; gap: clamp(10px, .7vw, 16px); }
+.redes > * {
+  width: clamp(48px, 3vw, 70px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; background: var(--cor); transition: transform .45s cubic-bezier(.3, 1.7, .5, 1), box-shadow .3s;
+}
+.redes > :is(:hover, :focus-visible) { transform: translateY(-8px) scale(1.12); box-shadow: 0 0 0 3px var(--tinta), 0 0 0 5px #fff; }
+.redes > :active { transform: scale(.94); }
+.rede-wa { --cor: #1fa855; } .rede-ig { --cor: #d62e73; } .rede-gm { --cor: #d93025; } .rede-tt { --cor: #000; box-shadow: inset 0 0 0 1.5px #fff6; } .rede-yt { --cor: #f00; }
+.ic { width: 48%; height: 48%; overflow: visible; }
+.lente { transform-origin: 12px 12px; }
+.aba { transform-origin: 12px 7px; }
+.tocando .redes > * { animation: rede-pula 5s ease-in-out infinite; }
+.redes > :nth-child(2) { animation-delay: .12s !important; } .redes > :nth-child(3) { animation-delay: .24s !important; }
+.redes > :nth-child(4) { animation-delay: .36s !important; } .redes > :nth-child(5) { animation-delay: .48s !important; }
+:is(:hover, :focus-visible) > .ic-wa { animation: ic-toca .7s ease-in-out 2; }
+:is(:hover, :focus-visible) > :is(.ic-ig, .ic-gm) { animation: ic-gira .6s var(--mola); }
+:is(:hover, :focus-visible) > .ic .lente { animation: ic-lente .7s ease .15s; }
+:is(:hover, :focus-visible) > .ic .aba { animation: ic-aba .7s ease; }
+:is(:hover, :focus-visible) > .ic-tt { animation: ic-treme .5s steps(5) 2; }
+:is(:hover, :focus-visible) > .ic-yt { animation: ic-pulsa .5s ease 2; }
+@keyframes rede-pula { 0%, 14%, 100% { translate: 0 0; } 7% { translate: 0 -10px; } }
+@keyframes ic-toca { 15%, 55% { transform: rotate(-16deg) scale(1.2); } 35%, 75% { transform: rotate(16deg) scale(1.2); } }
+@keyframes ic-gira { 45% { transform: rotate(-14deg) scale(1.3); } }
+@keyframes ic-lente { 45% { transform: scale(.35); } }
+@keyframes ic-aba { 45% { transform: scaleY(-.6); } }
+@keyframes ic-treme { 25% { transform: translate(-3px, 1px); } 50% { transform: translate(3px, -1px); } 75% { transform: translate(-2px, -2px); } }
+@keyframes ic-pulsa { 45% { transform: scale(1.32); } }
 
 /* ---------- Seta: sobe, some em cima e volta por baixo ---------- */
-.foguete { overflow: visible; }
+.rodape .foguete { position: relative; right: auto; top: auto; flex: none; width: 48px; height: 48px; padding: 0; overflow: hidden; }
+.foguete-dica { display: none; }
 .tocando .foguete svg { animation: seta-sobe 2.6s cubic-bezier(.6, 0, .2, 1) infinite; }
 @keyframes seta-sobe {
   0%, 45% { transform: none; opacity: 1; }
@@ -45,21 +69,9 @@
   88%, 100% { transform: none; opacity: 1; }
 }
 
-@media (min-width: 1001px) {
-  .rodape > * { grid-row: 1; }
-  .rodape .logo-pecas-rodape { grid-column: 1; }
-  .rodape-frase { grid-column: 2; }
-  .rodape-onda { grid-column: 3; }
-  .rodape .foguete { grid-column: 4; }
-  .rodape-fim { grid-row: 2; }
-  .rodape-privacidade { grid-row: 3; }
+@media (max-width: 900px) {
+  .barra { grid-template-columns: minmax(0, 1fr); }
+  .rodape-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: normal; }
 }
-@media (max-width: 1000px) {
-  .rodape { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 20px; padding-block: 32px 24px !important; }  /* o texto já desvia do botão do WhatsApp pela direita */
-  .rodape .logo-pecas-rodape { grid-column: 1; grid-row: 1; }
-  .rodape .foguete { grid-column: 2; grid-row: 1; justify-self: end; }
-  .rodape-frase { grid-column: 1; grid-row: 2; }
-  .rodape-onda { grid-column: 2; grid-row: 2; width: 38vw; height: 40px; }
-  .rodape-fim { grid-row: 3; }
-  .rodape-privacidade { grid-row: 4; margin-top: -10px; }
-}
+@media (max-width: 760px) { .rodape { padding-bottom: 28px !important; } }  /* o texto já desvia do botão do WhatsApp pela direita */
+@media (max-width: 480px) { .rodape-colunas { padding-right: 26px; gap: 32px 16px; } .rodape-fim { flex-wrap: wrap; gap: 14px; } }
