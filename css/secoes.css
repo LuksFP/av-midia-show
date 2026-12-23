@@ -168,8 +168,13 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 /* Nivelado: os dois nomes quebram em duas linhas (ANDRÉ / WELKER e JR / VILARIM), e o cargo reserva duas linhas
    nos dois, pro nome começar na mesma altura. A quebra usa as palavras que o movimento.js separa em .pal. */
 @media (min-width: 901px) {
-  .socio-cargo { line-height: 1.4; min-height: 2.8em; }
+  .socio-cargo { line-height: 1.4; }
   .socio h3 .pal:first-child { display: block; width: fit-content; }
+  /* subgrid: foto, cargo, nome, frase e texto dos dois sócios dividem as mesmas linhas da grade,
+     então o que quebra num lado empurra o outro junto e tudo começa na mesma altura */
+  .socios { grid-template-rows: repeat(5, auto); row-gap: 0; }
+  .socio { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; }
+  .socio > div { display: contents; }
 }
 .socio-frase { font: 600 20px var(--display); color: var(--rosa); margin-bottom: 16px; text-transform: uppercase; }
 .socio p:not([class]) { color: #d9d5dc; max-width: 52ch; }
