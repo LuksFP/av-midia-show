@@ -79,14 +79,15 @@
   new IntersectionObserver(([e]) => { e.isIntersecting ? videoAbertura.play().catch(() => {}) : videoAbertura.pause(); }).observe(videoAbertura);
 
   // ---------- Clientes ----------
+  // Misturados de propósito: nunca duas rádios, duas TVs ou duas empresas seguidas, nem na emenda.
+  // A primeira metade é a fileira de cima, a segunda é a de baixo.
   const clientes = [
-    ["hits", "Hits FM 103.1"], ["globo", "TV Globo"], ["sbt", "SBT"], ["tvjornal", "TV Jornal"],
-    ["jpfm", "Jovem Pan FM Recife"], ["novabrasil", "Nova Brasil FM"], ["recife975", "Recife FM 97.5"],
-    ["clube", "Clube FM 99.1"], ["maranata", "Maranata FM"], ["topgospel", "Top Gospel FM"],
-    ["guararapes", "TV Guararapes"], ["playhits", "Play Hits TV"], ["classichall", "Classic Hall"],
-    ["zezo", "Bodega do Zezo"], ["tvasabranca", "Tvasa Branca"], ["alx", "ALX Entretenimento"],
-    ["evenyx", "Evenyx"], ["aloha", "Aloha Influencer"], ["esproducoes", "ES Produções"],
-    ["conexaok", "Conexão K"], ["dlp", "DLP Vinhos e Destilados"], ["bg", "BG"],
+    ["hits", "Hits FM 103.1"], ["globo", "TV Globo"], ["classichall", "Classic Hall"], ["jpfm", "Jovem Pan FM Recife"],
+    ["sbt", "SBT"], ["alx", "ALX Entretenimento"], ["novabrasil", "Nova Brasil FM"], ["aloha", "Aloha Influencer"],
+    ["clube", "Clube FM 99.1"], ["tvjornal", "TV Jornal"], ["esproducoes", "ES Produções"],
+    ["tvasabranca", "Tvasa Branca"], ["recife975", "Recife FM 97.5"], ["zezo", "Bodega do Zezo"], ["guararapes", "TV Guararapes"],
+    ["evenyx", "Evenyx"], ["maranata", "Maranata FM"], ["conexaok", "Conexão K"], ["playhits", "Play Hits TV"],
+    ["dlp", "DLP Vinhos e Destilados"], ["topgospel", "Top Gospel FM"], ["bg", "BG"],
   ];
   const escuros = new Set(["bg", "zezo", "classichall"]);
   // duas fileiras que passam sozinhas, uma pra cada lado (secoes.css). Cada uma repete a
