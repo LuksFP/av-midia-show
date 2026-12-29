@@ -51,7 +51,6 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .abertura-ficha li { padding: 20px clamp(18px, 2.6vw, 40px) 24px; color: #cfcbd4; font-size: 14px; border-left: 1px solid #ffffff21; }
 .abertura-ficha li:first-child { border-left: 0; border-radius: var(--canto) 0 0 var(--canto); }  /* o fundo do hover acompanha a curva */
 .abertura-ficha li:last-child { border-radius: 0 var(--canto) var(--canto) 0; }
-.ficha-entrega { white-space: nowrap; }
 .abertura-ficha b { display: block; font: 600 clamp(28px, 3.4vw, 50px)/1 var(--display); color: #fff; margin-bottom: 6px;
   font-variant-numeric: tabular-nums; }
 
