@@ -79,38 +79,48 @@
   new IntersectionObserver(([e]) => { e.isIntersecting ? videoAbertura.play().catch(() => {}) : videoAbertura.pause(); }).observe(videoAbertura);
 
   // ---------- Clientes ----------
-  // A ordem aqui não importa: a cada visita as logos são sorteadas entre as duas fileiras.
-  const clientes = [
-    ["hits", "Hits FM 103.1"], ["globo", "TV Globo"], ["classichall", "Classic Hall"], ["jpfm", "Jovem Pan FM Recife"],
-    ["sbt", "SBT"], ["alx", "ALX Entretenimento"], ["novabrasil", "Nova Brasil FM"], ["aloha", "Aloha Influencer"],
-    ["clube", "Clube FM 99.1"], ["tvjornal", "TV Jornal"], ["esproducoes", "ES Produções"],
-    ["tvasabranca", "Tvasa Branca"], ["recife975", "Recife FM 97.5"], ["zezo", "Bodega do Zezo"], ["guararapes", "TV Guararapes"],
-    ["evenyx", "Evenyx"], ["maranata", "Maranata FM"], ["conexaok", "Conexão K"], ["playhits", "Play Hits TV"],
-    ["dlp", "DLP Vinhos e Destilados"], ["topgospel", "Top Gospel FM"], ["bg", "BG"],
+  // Pedido do cliente: a fileira segue sempre 1 rádio, 3 clientes, 1 TV, e repete.
+  // A cada visita muda quem cai em cada lugar, nunca o ritmo.
+  const radios = [
+    ["hits", "Hits FM 103.1"], ["jpfm", "Jovem Pan FM Recife"], ["novabrasil", "Nova Brasil FM"], ["clube", "Clube FM 99.1"],
+    ["recife975", "Recife FM 97.5"], ["maranata", "Maranata FM"], ["topgospel", "Top Gospel FM"],
+  ];
+  const tvs = [
+    ["globo", "TV Globo"], ["sbt", "SBT"], ["tvjornal", "TV Jornal"], ["tvasabranca", "Tvasa Branca"],
+    ["guararapes", "TV Guararapes"], ["playhits", "Play Hits TV"],
+  ];
+  const empresas = [
+    ["classichall", "Classic Hall"], ["alx", "ALX Entretenimento"], ["aloha", "Aloha Influencer"], ["esproducoes", "ES Produções"],
+    ["zezo", "Bodega do Zezo"], ["evenyx", "Evenyx"], ["conexaok", "Conexão K"], ["dlp", "DLP Vinhos e Destilados"], ["bg", "BG"],
   ];
   const escuros = new Set(["bg", "zezo", "classichall"]);
-  // duas fileiras que passam sozinhas, uma pra cada lado (secoes.css). Cada uma repete a
-  // lista uma vez pra nunca sobrar buraco na ponta; a cópia fica fora do leitor de tela.
-  const logo = ([id, nome], copia) =>
-    `<li${copia ? ' aria-hidden="true"' : ""}><img src="img/cli-${id}.webp" alt="${copia ? "" : nome}"${escuros.has(id) ? ' class="escuro"' : ""}></li>`;
-  const radios = new Set(["hits", "jpfm", "novabrasil", "clube", "recife975", "maranata", "topgospel"]);
-  const tvs = new Set(["globo", "sbt", "tvjornal", "tvasabranca", "guararapes", "playhits"]);
-  const meio = Math.ceil(clientes.length / 2);
-  // sorteia de novo se cair rádio com rádio ou TV com TV lado a lado (inclusive na emenda da fileira)
-  const colou = (f) => f.some(([id], i) => {
-    const [vizinho] = f[(i + 1) % f.length];
-    return [radios, tvs].some((g) => g.has(id) && g.has(vizinho));
-  });
-  let fileiras, voltas = 0;
-  do {
-    for (let i = clientes.length - 1; i > 0; i--) {
+  const sorteia = (lista) => {
+    const l = [...lista];
+    for (let i = l.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [clientes[i], clientes[j]] = [clientes[j], clientes[i]];
+      [l[i], l[j]] = [l[j], l[i]];
     }
-    fileiras = [clientes.slice(0, meio), clientes.slice(meio)];
-  } while (fileiras.some(colou) && ++voltas < 3000);
+    return l;
+  };
+  const r = sorteia(radios), t = sorteia(tvs), e = sorteia(empresas), e2 = sorteia(empresas);
+  const monta = (rs, es, ts) => rs.flatMap((radio, i) => [radio, ...es.slice(i * 3, i * 3 + 3), ts[i]]);
+  // 4 blocos em cima e 3 embaixo: entram todas as rádios e TVs. São só 9 empresas, então em cima
+  // três voltam no último bloco (as do segundo, as mais longe possível, contando a emenda).
+  const fileiras = [
+    monta(r.slice(0, 4), [...e, ...e.slice(3, 6)], t.slice(0, 4)),
+    monta(r.slice(4), e2, [t[4], t[0], t[5]]),
+  ];
+  // duas fileiras que passam sozinhas, uma pra cada lado (secoes.css). Cada uma repete a
+  // lista uma vez pra nunca sobrar buraco na ponta; logo repetida fica fora do leitor de tela.
+  const lidas = new Set();
+  const logo = ([id, nome]) => {
+    const copia = lidas.has(id);
+    lidas.add(id);
+    return `<li${copia ? ' aria-hidden="true"' : ""}><img src="img/cli-${id}.webp" alt="${copia ? "" : nome}"${escuros.has(id) ? ' class="escuro"' : ""}></li>`;
+  };
+  // o tempo acompanha o tamanho da fileira, pra velocidade ser a mesma nas duas
   $("#clientes").innerHTML = fileiras.map((f) =>
-    `<ul>${f.map((c) => logo(c, false)).join("")}${f.map((c) => logo(c, true)).join("")}</ul>`).join("");
+    `<ul style="animation-duration:${Math.round(f.length * 4.4)}s">${[...f, ...f].map(logo).join("")}</ul>`).join("");
 
   // ---------- Portfólio ----------
   const rolo = $("#rolo");
