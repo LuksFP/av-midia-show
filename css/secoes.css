@@ -195,6 +195,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 
 @media (max-width: 900px) {
   .socios { grid-template-columns: 1fr; }
+  .quem .cabeca { margin-bottom: 96px; }  /* a foto sobe com a rolagem: sem essa folga ela cobre a 3ª linha do título */
   .socio, .socio-b { width: 100%; justify-self: stretch; }
   .socio-b { margin-top: 40px; }
   .socio img { width: 100%; aspect-ratio: 5 / 4; }

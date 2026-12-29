@@ -45,7 +45,7 @@
 
 /* Títulos: cada palavra sobe de trás de uma máscara */
 .js [data-rev="palavras"] { opacity: 1; }
-.pal { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.pal { display: inline-block; overflow: hidden; vertical-align: top; padding: .2em 0 .1em; margin: -.2em 0 -.1em; }  /* folga em cima: o recorte não come til nem acento */
 .pal > span { display: inline-block; transform: translateY(110%) rotate(6deg); transform-origin: 0 100%; transition: transform 1s var(--mola); transition-delay: calc(var(--d, 0s) + var(--i) * 70ms); }
 .visto .pal > span { transform: none; }
 
