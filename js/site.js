@@ -79,8 +79,7 @@
   new IntersectionObserver(([e]) => { e.isIntersecting ? videoAbertura.play().catch(() => {}) : videoAbertura.pause(); }).observe(videoAbertura);
 
   // ---------- Clientes ----------
-  // Misturados de propósito: nunca duas rádios, duas TVs ou duas empresas seguidas, nem na emenda.
-  // A primeira metade é a fileira de cima, a segunda é a de baixo.
+  // A ordem aqui não importa: a cada visita as logos são sorteadas entre as duas fileiras.
   const clientes = [
     ["hits", "Hits FM 103.1"], ["globo", "TV Globo"], ["classichall", "Classic Hall"], ["jpfm", "Jovem Pan FM Recife"],
     ["sbt", "SBT"], ["alx", "ALX Entretenimento"], ["novabrasil", "Nova Brasil FM"], ["aloha", "Aloha Influencer"],
@@ -94,8 +93,23 @@
   // lista uma vez pra nunca sobrar buraco na ponta; a cópia fica fora do leitor de tela.
   const logo = ([id, nome], copia) =>
     `<li${copia ? ' aria-hidden="true"' : ""}><img src="img/cli-${id}.webp" alt="${copia ? "" : nome}"${escuros.has(id) ? ' class="escuro"' : ""}></li>`;
+  const radios = new Set(["hits", "jpfm", "novabrasil", "clube", "recife975", "maranata", "topgospel"]);
+  const tvs = new Set(["globo", "sbt", "tvjornal", "tvasabranca", "guararapes", "playhits"]);
   const meio = Math.ceil(clientes.length / 2);
-  $("#clientes").innerHTML = [clientes.slice(0, meio), clientes.slice(meio)].map((f) =>
+  // sorteia de novo se cair rádio com rádio ou TV com TV lado a lado (inclusive na emenda da fileira)
+  const colou = (f) => f.some(([id], i) => {
+    const [vizinho] = f[(i + 1) % f.length];
+    return [radios, tvs].some((g) => g.has(id) && g.has(vizinho));
+  });
+  let fileiras, voltas = 0;
+  do {
+    for (let i = clientes.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [clientes[i], clientes[j]] = [clientes[j], clientes[i]];
+    }
+    fileiras = [clientes.slice(0, meio), clientes.slice(meio)];
+  } while (fileiras.some(colou) && ++voltas < 3000);
+  $("#clientes").innerHTML = fileiras.map((f) =>
     `<ul>${f.map((c) => logo(c, false)).join("")}${f.map((c) => logo(c, true)).join("")}</ul>`).join("");
 
   // ---------- Portfólio ----------
