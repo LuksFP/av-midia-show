@@ -29,7 +29,7 @@
   marcar(".cabeca p", "sobe", 0, 0.35);
   cascata(".rolo", ".peca", "direita", 0.09);
   marcar(".rolo-setas", "sobe", 0, 0.3);
-  cascata(".servicos-lista", "li", "cai", 0.09);
+  cascata(".servicos-lista", "li", "cai", 0);
   marcar(".abas", "sobe");
   cascata("#painel-shows", ".ingresso", "gira", 0.1, 0.1);
   cascata("#painel-publicidade", ".plano", "sobe", 0.1);
@@ -52,30 +52,40 @@
     (alvoDe.get(e.target) || [e.target]).forEach((el) => el.classList.add("visto"));
     vigia.unobserve(e.target);
   }), { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
-  // Serviços: clicar no título abre a lista e eles caem um por um; clicar de novo recolhe
+  // Serviços: clicar no título abre a lista; clicar de novo recolhe. Cada serviço desce quando
+  // entra na tela, sempre um pouco depois do anterior, então a cascata continua na rolagem.
   const abrir = document.getElementById("servicos-abrir"), lista = document.getElementById("servicos-lista");
   if (abrir && lista) {
     const itens = $$("li", lista);
-    let anim = null;
+    itens.forEach((li, i) => li.style.setProperty("--n", i));
+    let anim = null, ultimo = 0;
+    const queda = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const agora = performance.now();
+      ultimo = Math.min(Math.max(agora, ultimo + 120), agora + 600);
+      e.target.style.setProperty("--d", `${((ultimo - agora) / 1000).toFixed(2)}s`);
+      e.target.classList.add("visto");
+      queda.unobserve(e.target);
+    }), { rootMargin: "0px 0px -6% 0px" });
     abrir.addEventListener("click", () => {
       const abrindo = abrir.getAttribute("aria-expanded") !== "true";
-      const de = lista.offsetHeight;                    // no meio da animação, parte de onde está
+      const tela = (h) => Math.min(h, innerHeight);     // só anima o que cabe na tela: o resto da altura muda fora da vista
+      const de = tela(lista.offsetHeight);              // no meio da animação, parte de onde está
       anim?.cancel(); anim = null;
       abrir.setAttribute("aria-expanded", String(abrindo));
       const fim = () => {
         anim = null; lista.style.overflow = "";
         if (!abrindo) lista.classList.remove("aberta");
       };
+      queda.disconnect();
       if (abrindo) {
         lista.classList.add("aberta");
-        itens.forEach((li) => li.classList.remove("visto"));
-        void lista.offsetWidth;                         // reinicia a queda a cada abertura
-        itens.forEach((li) => li.classList.add("visto"));
+        itens.forEach((li) => { li.classList.remove("visto"); queda.observe(li); });
       }
       if (document.documentElement.classList.contains("parado") || !lista.animate) return fim();
       lista.style.overflow = "hidden";
-      anim = lista.animate({ height: [`${de}px`, `${abrindo ? lista.offsetHeight : 0}px`] },
-        { duration: abrindo ? 1100 : 450, easing: abrindo ? "cubic-bezier(.3,.6,.4,1)" : "cubic-bezier(.6,0,.2,1)" });
+      anim = lista.animate({ height: [`${de}px`, `${abrindo ? tela(lista.offsetHeight) : 0}px`] },
+        { duration: abrindo ? 800 : 450, easing: "cubic-bezier(.4,0,.1,1)" });
       anim.onfinish = fim;
     });
   }

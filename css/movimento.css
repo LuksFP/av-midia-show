@@ -28,20 +28,15 @@
 .js .socio-b img[data-rev="cortina"] { clip-path: inset(0 0 0 100% round var(--raio)); transform: translateX(110px) rotate(4deg) scale(1.06); transition-delay: .18s; }
 .js .socio img[data-rev="cortina"].visto { opacity: 1; clip-path: inset(0 0 0 0 round var(--raio)); transform: none; }
 
-/* Serviços: caem de cima um por um e quicam ao pousar */
-.js [data-rev="cai"] { transition: background-color .3s; }
-.js [data-rev="cai"].visto { animation: cai .95s both; animation-delay: var(--d, 0s); }
-.js.parado [data-rev="cai"].visto { animation: none; }
-@keyframes cai {
-  0%   { opacity: 0; transform: translateY(-180px) rotate(-2.5deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  30%  { opacity: 0; }
-  50%  { opacity: 1; }
-  58%  { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-  74%  { transform: translateY(-26px) rotate(.6deg); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  88%  { transform: none; animation-timing-function: ease-out; }
-  94%  { transform: translateY(-6px); animation-timing-function: ease-in; }
-  100% { opacity: 1; transform: none; }
-}
+/* Serviços: descem em cascata conforme entram na tela. Número e linha primeiro, depois o título
+   e o texto. Só opacity e transform; "backwards" devolve o transform pro hover no fim. */
+.js [data-rev="cai"] { transform: none; transition: background-color .3s; }
+.js .servicos-lista .visto { animation: cai-luz .5s ease-out var(--d, 0s) backwards; }
+.js .servicos-lista .visto > * { animation: cai 1.05s cubic-bezier(.16, 1, .3, 1) calc(var(--d, 0s) + .04s) backwards; }
+.js .servicos-lista .visto > div { --queda: -46px; animation-delay: calc(var(--d, 0s) + .13s); }
+.js.parado .servicos-lista .visto, .js.parado .servicos-lista .visto > * { animation: none; }
+@keyframes cai-luz { from { opacity: 0; } }
+@keyframes cai { from { opacity: 0; transform: translateY(var(--queda, -84px)); } }
 
 /* Títulos: cada palavra sobe de trás de uma máscara */
 .js [data-rev="palavras"] { opacity: 1; }

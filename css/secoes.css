@@ -149,6 +149,11 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .servicos-abrir:hover > span:last-child::after { transform: rotate(90deg); }
 .servicos-abrir[aria-expanded="true"] > span:last-child::after { transform: rotate(135deg); }
 @media (max-width: 480px) { .servicos .cabeca h2 { font-size: 8.4vw; } .servicos-abrir > span:last-child::after { background-size: 100% 4px, 4px 100%; } }
+/* Escada: no computador cada serviço começa um degrau mais pra direita, e a linha de cima junto */
+@media (min-width: 901px) {
+  .servicos-lista li { --recuo: calc(var(--n, 0) * clamp(12px, 1.7vw, 46px)); padding-left: var(--recuo); }
+  .js ol.servicos-lista li::after { left: var(--recuo); }
+}
 .servicos-lista li:last-child { border-bottom: 1px solid var(--linha); }
 .servicos-lista li::before { content: counter(s, decimal-leading-zero); font: 14px var(--mono); color: var(--cinza); transition: color .2s; }
 .servicos-lista p { font-size: clamp(16px, 1.05vw, 22px); line-height: 1.55; color: #cfcbd4; max-width: 60ch; }
