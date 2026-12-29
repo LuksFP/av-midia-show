@@ -13,6 +13,9 @@
   const vigiaVisivel = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("orb-visivel", e.isIntersecting)), { rootMargin: "80px" });
   const clientes = $("#clientes");
   if (clientes) vigiaVisivel.observe(clientes);
+  // luzinhas que piscam na abertura
+  const abertura = $(".abertura");
+  if (abertura) vigiaVisivel.observe(abertura);
 
   // ---------- Cursor ----------
   let mira = null, ponto = null, ax = mx, ay = my;

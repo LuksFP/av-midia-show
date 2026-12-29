@@ -84,6 +84,7 @@ section { position: relative; padding: clamp(80px, 11vw, 160px) 0; }
 .clientes-fileiras ul { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: logos-passam 48s linear infinite; }
 .clientes-fileiras ul + ul { margin-left: calc(var(--larg) / -2); animation-direction: reverse; }  /* desencontra da de cima */
 .clientes-fileiras:not(.orb-visivel) ul { animation-play-state: paused; }  /* fora da tela não gasta nada (orbita.js) */
+.js .abertura:not(.orb-visivel) :is(.abertura-desde i, .botao-ponto) { animation-play-state: paused; }
 @keyframes logos-passam { to { transform: translateX(-50%); } }
 .clientes-fileiras li { flex: none; width: var(--larg); height: var(--alt); display: grid; place-items: center; }
 .clientes-fileiras img { max-width: 66%; max-height: var(--alt); width: auto; height: auto; object-fit: contain; opacity: .85; transition: opacity .25s, scale .45s var(--mola); }

@@ -13,7 +13,7 @@
 @property --plx-s { syntax: "<number>"; inherits: false; initial-value: 1; }
 @property --vel { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --plx-g { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --plx-p { syntax: "<number>"; inherits: false; initial-value: .5; }
+@property --sec-p { syntax: "<number>"; inherits: false; initial-value: 0; }
 
 [data-plx] {
   translate: var(--plx-x, 0px) var(--plx-y, 0px);
@@ -22,10 +22,10 @@
 }
 .plx-ativo { will-change: translate, rotate, scale; }
 
-/* Sócios: a foto vem em preto e branco e escura, ganha cor no meio da tela e o enquadramento corre por dentro */
+/* Sócios: a foto vem em preto e branco e escura, ganha cor no meio da tela */
 .socio img[data-plx] {
   filter: grayscale(var(--plx-g, 0)) brightness(calc(1 - var(--plx-g, 0) * .3)) contrast(calc(1 + var(--plx-g, 0) * .08));
-  object-position: 50% calc(8% + var(--plx-p, .5) * 28%);
+  object-position: 50% 22%;  /* fixo: andar com o enquadramento repintava a foto a cada quadro, e o parallax já faz o movimento */
 }
 .parado .socio img[data-plx] { filter: none; object-position: 50% 20%; }
 
@@ -40,6 +40,7 @@
   bottom: -20px; height: 3px; pointer-events: none; border-radius: 3px;
   background: linear-gradient(90deg, var(--rosa), #fc117600);
   box-shadow: 0 0 14px #fc117655;
+  --sec-p: inherit;  /* registrada sem herança: só a linha puxa o valor, o texto do título não recalcula */
   transform-origin: 0 50%; transform: scaleX(var(--sec-p, 0)); opacity: .85;
 }
 

@@ -11,8 +11,16 @@
   let lenis = null;
   if (window.Lenis && !toque) {
     lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 1 });
-    const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
+    // O laço só existe enquanto a página anda: rodando à toa, ele obrigava o Chrome a
+    // refazer estilo e quadro 60 vezes por segundo com tudo parado. Roda do mouse e links
+    // passam todos pelo scrollTo, então é ele que acorda o laço.
+    let laco = 0;
+    const loop = (t) => { lenis.raf(t); laco = lenis.animate.isRunning ? requestAnimationFrame(loop) : 0; };
+    const irPara = lenis.scrollTo.bind(lenis);
+    lenis.scrollTo = (...a) => {
+      if (!laco) { lenis.time = performance.now(); laco = requestAnimationFrame(loop); }  // sem isso o tempo dormido viraria um pulo
+      return irPara(...a);
+    };
     AV.lenis = lenis;
     // links internos passam pelo Lenis, descontando o topo fixo
     document.addEventListener("click", (e) => {

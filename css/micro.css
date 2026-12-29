@@ -161,11 +161,10 @@
    e a legenda ganha o ▶. Rolando: as peças pendem com a velocidade.
    transition própria aqui pra o hover não herdar o atraso em cascata da entrada. */
 .js .rolo .peca {
-  rotate: calc(var(--arrasto, 0) * var(--k, 1) * 1deg);
-  transition: opacity .9s var(--mola), transform 1s var(--mola), translate .45s var(--mola), scale .45s var(--mola), rotate .35s ease-out, filter .35s;
-  transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s, 0s, 0s;
+  /* rotate vem do js/micro.js a cada quadro, já suavizado: sem transition nele */
+  transition: opacity .9s var(--mola), transform 1s var(--mola), translate .45s var(--mola), scale .45s var(--mola), filter .35s;
+  transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s, 0s;
 }
-.js .rolo .peca:nth-child(even) { --k: .7; }
 .rolo .peca :is(img, video) { transition: transform .5s var(--mola), box-shadow .35s; }
 @media (hover: hover) and (pointer: fine) {
   .js .rolo:has(.peca:hover) .peca:not(:hover) { filter: brightness(.45) saturate(.5); }

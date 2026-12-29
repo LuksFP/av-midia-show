@@ -195,17 +195,25 @@
       const m = p.querySelector("img, video");
       if (m) p.style.setProperty("--cap", `${p.offsetHeight - m.offsetHeight}px`);
     }));
-    let ultY = scrollY, arrasto = 0, rodando = false, ultTxt = "";
+    const pecas = $$(".peca", rolo);
+    const port = document.getElementById("portfolio");
+    let perto = false;  // longe do portfólio não calcula nada
+    new IntersectionObserver(([e]) => { perto = e.isIntersecting; }).observe(port);
+    let ultY = scrollY, arrasto = 0, pende = 0, rodando = false, ultTxt = "";
     const laco = () => {
       arrasto *= 0.88;  // volta pro prumo sozinho
-      const txt = Math.abs(arrasto) < 0.05 ? "0" : arrasto.toFixed(2);
-      if (txt !== ultTxt) { ultTxt = txt; rolo.style.setProperty("--arrasto", txt); }
+      pende += (arrasto - pende) * 0.2;  // amortece (antes era uma transition de CSS recomeçando a cada quadro)
+      const txt = Math.abs(arrasto) < 0.05 && Math.abs(pende) < 0.05 ? "0" : pende.toFixed(2);
+      if (txt !== ultTxt) {
+        ultTxt = txt;
+        pecas.forEach((p, i) => { p.style.rotate = txt === "0" ? "" : `${(txt * (i % 2 ? 0.7 : 1)).toFixed(2)}deg`; });
+      }
       if (txt === "0") { rodando = false; return; }
       requestAnimationFrame(laco);
     };
     addEventListener("scroll", () => {
       const y = window.AV?.sy ?? scrollY, dy = y - ultY; ultY = y;
-      if (parado() || !document.getElementById("portfolio").classList.contains("preso")) return;
+      if (!perto || parado() || !port.classList.contains("preso")) return;
       arrasto = Math.max(-5, Math.min(5, arrasto - dy * 0.06));  // rolo anda pra esquerda: peça pende pra trás
       if (!rodando) { rodando = true; requestAnimationFrame(laco); }
     }, { passive: true });

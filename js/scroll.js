@@ -42,6 +42,8 @@
   const visor = document.querySelector(".visor");
   if (visor) visor.dataset.plx = "";
   const secoes = $$("main > section").map((el) => ({ el, cab: el.querySelector(".cabeca"), top: 0, alt: 1, ativo: false }));
+  secoes.forEach((o) => { if (o.cab) o.cabAlvo = { el: o.cab }; });
+  let heroP = -1;
   // --vel vai só em quem usa: escrito no <html>, recalculava o estilo da página
   // inteira a cada quadro da rolagem (medido: dobrava o tempo de estilo)
   const inclinam = $$(".topo-logo, .faixa");
@@ -58,11 +60,17 @@
     secoes.forEach((o) => {
       const r = o.el.getBoundingClientRect();
       o.top = r.top + y; o.alt = Math.max(1, r.height);
+      if (o.cab) o.cabFim = o.cab.offsetTop + o.cab.offsetHeight + 40;
     });
   };
 
   // ---------- laço com scrub suave ----------
   let rodando = false, ultY = window.AV?.sy ?? scrollY, vel = 0;
+  // grava no elemento só quando o valor muda
+  const escreve = (o, nome, v) => {
+    const g = (o.gravado ??= {});
+    if (g[nome] !== v) { g[nome] = v; o.el.style.setProperty(nome, v); }
+  };
   const aplicar = (o, p) => {
     const f = fator(), meio = p - 0.5;
     const y = (o.y || 0) * meio * 2 * f, x = (o.x || 0) * meio * 2 * f;
@@ -74,15 +82,14 @@
         (!o.cor || Math.abs(p - o.aplicadoP) < 0.001)) return;
     o.aplicadoP = p;
     o.aplicadoX = x; o.aplicadoY = y; o.aplicadoR = r; o.aplicadoS = s;
-    o.el.style.setProperty("--plx-y", `${y.toFixed(1)}px`);
-    o.el.style.setProperty("--plx-x", `${x.toFixed(1)}px`);
-    o.el.style.setProperty("--plx-r", `${r.toFixed(2)}deg`);
-    o.el.style.setProperty("--plx-s", s.toFixed(4));
-    if (o.cor) {
-      // 0 no centro da tela, 1 nas bordas: pinta e enquadra a foto conforme passa
-      o.el.style.setProperty("--plx-g", Math.min(1, Math.abs(meio) * 2.4).toFixed(3));
-      o.el.style.setProperty("--plx-p", p.toFixed(3));
-    }
+    // só as variáveis que o alvo usa
+    if (o.y) escreve(o, "--plx-y", `${y.toFixed(1)}px`);
+    if (o.x) escreve(o, "--plx-x", `${x.toFixed(1)}px`);
+    if (o.r) escreve(o, "--plx-r", `${r.toFixed(2)}deg`);
+    if (o.s ?? o.s0) escreve(o, "--plx-s", s.toFixed(4));
+    // 0 no centro da tela, 1 nas bordas: pinta a foto conforme passa. Em degraus de 5%,
+    // porque cada valor novo de filter refaz a foto inteira
+    if (o.cor) escreve(o, "--plx-g", (Math.round(Math.min(1, Math.abs(meio) * 2.4) * 20) / 20).toFixed(2));
   };
   const quadro = () => {
     const y = window.AV?.sy ?? scrollY, vh = innerHeight;
@@ -98,22 +105,23 @@
       secoes.forEach((o) => {
         if (!o.ativo) return;
         const p = clamp((y + vh * 0.85 - o.top) / o.alt);
-        if (o.cab) o.cab.style.setProperty("--sec-p", p.toFixed(4)); // só a .cabeca, não a seção toda
+        // só na .cabeca, e só enquanto ela está perto da tela
+        if (o.cab && y < o.top + o.cabFim) escreve(o.cabAlvo, "--sec-p", p.toFixed(4));
         o.el.classList.toggle("sec-ativa", y + vh * 0.5 > o.top && y + vh * 0.5 < o.top + o.alt);
       });
       // abertura: texto fica pra trás e some, visor acelera pra cima (profundidade)
       const p = clamp(y / (vh * 0.9)), f = fator();
-      if (hero) {
+      if (hero && p !== heroP) {
         hero.style.setProperty("--plx-y", `${(p * 130 * f).toFixed(1)}px`);
         hero.style.setProperty("--plx-s", (1 - p * 0.05).toFixed(4));
         hero.style.opacity = (1 - p * 0.9).toFixed(3);
       }
-      if (visor) {
+      if (visor && p !== heroP) {
         // vídeo em tela cheia: aproxima devagar ao rolar, sem abrir buraco nas bordas
         visor.style.setProperty("--plx-y", `${(-p * 26 * f).toFixed(1)}px`);
         visor.style.setProperty("--plx-s", (1 + p * 0.07).toFixed(4));
-        visor.style.opacity = "1";
       }
+      heroP = p;
       // velocidade da rolagem (decai sozinha) inclina logo e faixas via --vel
       vel += (Math.max(-1, Math.min(1, (y - ultY) / 55)) - vel) * 0.18;
       if (Math.abs(vel) > 0.004) mexendo = true; else vel = 0;
@@ -132,7 +140,7 @@
     o.ativo = e.isIntersecting;
     e.target.classList.toggle("plx-ativo", e.isIntersecting);
     if (e.isIntersecting) acordar();
-  }), { rootMargin: "25% 0px 25% 0px" });
+  }), { rootMargin: "10% 0px 10% 0px" });
   itens.forEach((o) => vigia.observe(o.el));
   secoes.forEach((o) => vigia.observe(o.el));
 
@@ -142,7 +150,9 @@
   addEventListener("resize", () => { medir(); acordar(); });
   addEventListener("load", () => { medir(); acordar(); });
   // ligar/desligar "Pausar animações" no meio da rolagem
-  new MutationObserver(() => { if (parado()) { velAplicada = "0"; inclinam.forEach((el) => el.style.setProperty("--vel", "0")); } else { medir(); acordar(); } })
+  // (o Lenis troca classes no <html> a cada rolagem: só interessa quando .parado muda de fato)
+  let estavaParado = parado();
+  new MutationObserver(() => { if (parado() === estavaParado) return; estavaParado = parado(); if (estavaParado) { velAplicada = "0"; inclinam.forEach((el) => el.style.setProperty("--vel", "0")); } else { medir(); acordar(); } })
     .observe(html, { attributes: true, attributeFilter: ["class"] });
   medir();
   acordar();

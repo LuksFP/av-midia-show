@@ -7,11 +7,15 @@
 /* ---------- Fundo preto piano (fixo atrás da página) ---------- */
 body {
   overflow-x: clip;  /* o html já corta, mas no html o clip vira hidden e o scrollTo ainda anda pro lado */
+  background: #050506;
+}
+/* camada própria: com background-attachment: fixed a tela inteira era repintada a cada rolagem */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; will-change: transform;
   background:
     linear-gradient(112deg, transparent 30%, #ffffff09 44%, #ffffff03 50%, transparent 60%),
     radial-gradient(120% 60% at 50% 0%, #19191d 0%, transparent 62%),
     linear-gradient(180deg, #0b0b0d 0%, #050506 55%, #020203 100%);
-  background-attachment: fixed;
 }
 main, .rodape { position: relative; z-index: 1; }
 /* seções de fundo cinza deixam o preto passar de leve */
