@@ -69,19 +69,11 @@ window.AV = {
     ],
   },
 
-  // Respostas: no Framer as 6 perguntas abriam vazias.
+  // Texto do cliente. Prazo de 24 horas igual ao da abertura.
   duvidas: [
-    ["Quanto tempo leva a entrega?",
-      "Chamadas, spots e locuções saem em até 48 horas depois que o texto é aprovado. Vídeo, cobertura e campanha completa têm o prazo combinado no orçamento."],
-    ["Quais as formas de pagamento?", // CONFERIR
-      "A forma de pagamento é combinada no orçamento, direto com a gente pelo WhatsApp."],
-    ["Vocês enviam para emissoras de rádio, TV ou agência?", // CONFERIR
-      "Sim. A gente entrega o arquivo no formato que a emissora ou a agência pedir, pronto pra ir ao ar."],
-    ["Posso acompanhar minha gravação no estúdio?",
-      "Pode. Atendemos presencial ou online, e no Frontstage a gravação é feita com a sua direção, acompanhando o locutor e o editor."],
-    ["Oferecem produção pontual ou só pacote?",
-      "Os dois. Dá pra contratar uma peça só, sob medida, ou fechar um pacote completo."],
-    ["Posso enviar o meu texto pelo WhatsApp e receber a mídia pronta?",
-      "Pode. Manda o texto, a referência e o prazo pelo WhatsApp que a mídia volta pronta, sem precisar vir ao estúdio."],
+    ["Demora muito?", "Que nada. A entrega é em até 24 horas."],
+    ["Sou obrigado a fechar pacote?", "Não. Pede só o que precisar."],
+    ["É caro?", "Depende do serviço e da quantidade. Pergunta sem compromisso."],
+    ["Preciso ir aí?", "Só se quiser. Dá pra resolver tudo online."],
   ],
 };
