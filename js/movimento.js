@@ -29,7 +29,7 @@
   marcar(".cabeca p", "sobe", 0, 0.35);
   cascata(".rolo", ".peca", "direita", 0.09);
   marcar(".rolo-setas", "sobe", 0, 0.3);
-  cascata(".servicos-lista", "li", "cai", 0.17);
+  cascata(".servicos-lista", "li", "cai", 0.09);
   marcar(".abas", "sobe");
   cascata("#painel-shows", ".ingresso", "gira", 0.1, 0.1);
   cascata("#painel-publicidade", ".plano", "sobe", 0.1);
@@ -52,7 +52,7 @@
     (alvoDe.get(e.target) || [e.target]).forEach((el) => el.classList.add("visto"));
     vigia.unobserve(e.target);
   }), { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
-  // Serviços: clicar em "O que fazemos" abre a lista e eles caem um por um; clicar de novo recolhe
+  // Serviços: clicar no título abre a lista e eles caem um por um; clicar de novo recolhe
   const abrir = document.getElementById("servicos-abrir"), lista = document.getElementById("servicos-lista");
   if (abrir && lista) {
     const itens = $$("li", lista);
