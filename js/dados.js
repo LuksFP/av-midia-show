@@ -21,7 +21,7 @@ window.AV = {
     shows: [
       { nome: "Área VIP", preco: 397 },
       { nome: "Camarote", preco: 497, selo: "Mais contratado" },
-      { nome: "Open Black Premium", preco: 997 },
+      { nome: "Lounge Premium", preco: 997 },
     ],
     publicidade: [
       { nome: "Essencial" },

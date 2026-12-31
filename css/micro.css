@@ -151,6 +151,20 @@
 }
 @keyframes aba-rola { from { rotate: -3deg; } to { rotate: 3deg; } }
 .cupom-aba { transition: transform .35s cubic-bezier(.3,1.5,.5,1), padding .25s, box-shadow .3s; }
+/* Celular e tablet: a aba na lateral tapava texto e botão. Vira um selo redondo em cima do WhatsApp
+   e, enquanto a página rola, sai da tela. */
+@media (max-width: 900px) {
+  .cupom-aba {
+    top: auto; right: calc(17px + env(safe-area-inset-right)); bottom: calc(86px + env(safe-area-inset-bottom));
+    width: 52px; height: 52px; padding: 0; border-radius: 50%; writing-mode: horizontal-tb; transform-origin: center;
+    font-size: 0; line-height: 1; transform: translateX(90px);
+  }
+  .cupom-aba:hover { padding: 0; }
+  .cupom-aba::before { content: "Voucher"; content: "Voucher" / ""; display: block; font-size: 9px; }
+  .cupom-aba b { display: block; margin-top: 3px; font-size: 15px; }
+  .cupom-aba.visivel { transform: none; }
+  .cupom-aba.visivel.rolando { transform: translateX(90px); padding: 0; box-shadow: none; animation: none; }
+}
 
 .parado .onda, .parado .confete, .parado .carimbo { display: none; }
 .abas button[aria-selected="true"], .abas button[aria-selected="true"]:hover { color: #fff; }

@@ -90,12 +90,14 @@
     if (quieto()) return pousar();
     aba.hidden = false; // sem .visivel ela está fora da tela: serve só pra medir
     const x = el.offsetLeft + el.offsetWidth / 2, y = el.offsetTop + el.offsetHeight / 2;
-    const dx = document.documentElement.clientWidth - aba.offsetWidth / 2 - x, dy = innerHeight / 2 - y;
+    const selo = matchMedia("(max-width: 900px)").matches; // no celular a aba é um selo redondo em cima do WhatsApp
+    const dx = document.documentElement.clientWidth - aba.offsetWidth / 2 - x - (selo ? 17 : 0);
+    const dy = (selo ? aba.offsetTop + aba.offsetHeight / 2 : innerHeight / 2) - y;
     const s = aba.offsetHeight / el.offsetWidth;
     el.animate([
       { translate: "0 0", rotate: "-4deg", scale: 1, easing: "cubic-bezier(.4, 0, .7, 1)" },
       { translate: `${-Math.min(60, x * .2)}px ${dy * .35 - 30}px`, rotate: "-22deg", scale: 1.08, offset: .3, easing: "cubic-bezier(.5, 0, .3, 1)" },
-      { translate: `${dx}px ${dy}px`, rotate: "450deg", scale: s },
+      { translate: `${dx}px ${dy}px`, rotate: selo ? "360deg" : "450deg", scale: s },
     ], { duration: 1150, fill: "forwards" }).finished.then(pousar, () => {});
   };
   const entrarComClaquete = async () => {
