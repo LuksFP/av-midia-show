@@ -1,11 +1,11 @@
-/* ---------- Rodapé: chamada, linha, marca + três colunas, avisos (layout mandado pelo Lucas) ---------- */
+/* ---------- Rodapé: chamada, linha, marca, navegue, contato e mapa, avisos (layout mandado pelo Lucas) ---------- */
 .rodape { background: var(--tinta); padding: clamp(36px, 3vw, 72px) var(--margem) 28px; }
 .rodape-abre { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 28px; padding-bottom: clamp(28px, 2.4vw, 56px); border-bottom: 1px solid var(--linha); }
 .rodape-pergunta { font: 600 clamp(22px, 1.7vw, 38px)/1.15 var(--display); }
 .rodape-falar { padding: 12px 22px; border: 1.5px solid #ffffff66; border-radius: 999px; color: #fff; text-decoration: none; font: 600 clamp(15px, .9vw, 20px)/1.2 var(--display); transition: background .25s, color .25s, border-color .25s; }
 .rodape-falar:is(:hover, :focus-visible) { background: #fff; border-color: #fff; color: #0b0b0c; }
 .rodape-abre .redes { margin-left: auto; }
-.rodape-colunas { display: grid; grid-template-columns: 1.55fr 1fr 1.05fr 1.1fr; gap: 40px clamp(24px, 3vw, 72px); margin: clamp(36px, 3vw, 72px) 0; }
+.rodape-colunas { display: grid; grid-template-columns: 1.4fr .65fr 1fr 1.6fr; gap: 40px clamp(24px, 3vw, 72px); margin: clamp(36px, 3vw, 72px) 0; }
 .rodape .logo-pecas-rodape { width: clamp(190px, 13vw, 300px); margin-bottom: clamp(18px, 1.4vw, 32px); }
 .rodape-marca p { font-size: clamp(16px, .95vw, 21px); line-height: 1.6; color: #d9d6dc; max-width: 38ch; }
 .rodape-colunas h3 { font: 600 clamp(14px, .8vw, 18px)/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); margin-bottom: clamp(16px, 1.1vw, 26px); }
@@ -17,6 +17,8 @@
 }
 .rodape-navegue a, .rodape-contato li:nth-child(-n + 2) a { color: #fff; font-weight: 600; }
 .rodape-colunas a:is(:hover, :focus-visible) { color: #fff; background-size: 100% 2px; transform: translateX(6px); }
+.rodape-mapa iframe { display: block; width: 100%; height: clamp(220px, 15vw, 380px); border: 0; border-radius: 14px; background: #2a282d; margin-bottom: 14px; }
+.rodape-mapa a { font-size: clamp(16px, .95vw, 21px); line-height: 1.4; color: #d9d6dc; }
 .rodape-fim { display: grid; grid-template-columns: 1fr auto; gap: 14px 32px; align-items: center; padding: 22px 84px 0 0; border-top: 1px solid var(--linha); }  /* 84px: desvia do botão do WhatsApp */
 .rodape-fim p { font-size: clamp(14px, .75vw, 17px); line-height: 1.6; color: var(--cinza); }
 .rodape-fim p:nth-of-type(n + 2) { text-align: right; }
@@ -60,8 +62,7 @@
 @media (max-width: 900px) {
   .rodape-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
   .rodape-marca { grid-column: 1 / -1; }
-  .rodape-contato { grid-column: 1 / -1; }
-  .rodape-contato ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+  .rodape-mapa { grid-column: 1 / -1; }
   .rodape-abre .redes { margin-left: 0; }
   .rodape-fim { grid-template-columns: 1fr; }
   .rodape-fim p:nth-of-type(n + 2) { text-align: left; }
