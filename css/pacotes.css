@@ -72,6 +72,7 @@
 .plano .lista-itens li { border-color: #0b0b0c18; }
 .plano.destaque .lista-itens li { border-color: #ffffff1c; }
 .plano .botao { margin-top: auto; justify-content: center; }
+.pacotes .plano.destaque .botao { background: var(--rosa); color: var(--tinta); }
 .plano:not(.destaque) .botao { background: var(--tinta); color: #fff; }
 .plano:not(.destaque) .botao:hover { box-shadow: 3px 3px 0 var(--rosa); transform: translate(-3px, -3px); }
 .plano .selo-plano { position: absolute; top: 26px; right: 24px; font: 11px var(--mono); color: var(--rosa); text-transform: uppercase; }
@@ -93,9 +94,12 @@
   .abas { width: auto; }
   .abas button { flex: 1; padding-inline: 10px; font-size: 14px; }
 }
-/* Shows: três ingressos lado a lado; abaixo de 1000px, um por linha (folga maior: eles deslizam na rolagem) */
-#painel-shows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 999px) { #painel-shows { grid-template-columns: 1fr; gap: 48px; } }
+/* Três pacotes por área, lado a lado; abaixo de 1000px, um por linha (nos ingressos a folga é maior: eles deslizam na rolagem) */
+#painel-shows, #painel-publicidade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 999px) {
+  #painel-shows, #painel-publicidade { grid-template-columns: 1fr; }
+  #painel-shows { gap: 48px; }
+}
 
 /* ---------- Cupom (popup) ---------- */
 .cupom { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 18px; }

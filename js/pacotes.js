@@ -39,7 +39,7 @@
     <article class="plano${p.selo === "Mais contratado" ? " destaque" : ""}">
       ${p.selo ? `<span class="selo-plano">${esc(p.selo)}</span>` : ""}
       <h3>${esc(p.nome)}</h3>
-      <p class="ingresso-frase">${esc(p.frase)}</p>
+      ${p.frase ? `<p class="ingresso-frase">${esc(p.frase)}</p>` : ""}
       <p class="plano-preco">Sob consulta</p>
       ${lista(p)}
       <a class="botao botao-rosa" data-quero="publicidade:${i}" href="#" target="_blank" rel="noopener">Pedir valor</a>

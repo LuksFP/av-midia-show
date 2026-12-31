@@ -24,28 +24,9 @@ window.AV = {
       { nome: "Open Black Premium", preco: 997 },
     ],
     publicidade: [
-      {
-        nome: "Pop", frase: "Ideal para quem está começando.",
-        itens: ["Locução", "Spot Comercial", "Arte Estática", "Conteúdo para Redes Sociais"],
-      },
-      {
-        nome: "Plus", frase: "Mais espaço e alcance.", base: "Pop",
-        itens: ["Vídeos Institucionais", "Motion Graphics", "Planejamento de Campanhas",
-          "Mais conteúdo para redes sociais"],
-      },
-      {
-        nome: "Prime", frase: "O pacote mais completo.", base: "Plus", selo: "Mais contratado",
-        itens: ["Produção Audiovisual", "Fotografia", "Gestão de Campanhas", "Conteúdo Multiplataforma",
-          "Rádio", "TV", "Identidade Visual", "Atendimento Prioritário"],
-      },
-      {
-        nome: "Infiniti", frase: "Para quem quer presença total.", base: "Prime", selo: "Solução completa",
-        itens: ["Produção Audiovisual Completa", "Designer Exclusivo", "Direção Criativa",
-          "Motion Graphics Premium", "Produção para TV", "Produção para Rádio",
-          "Conteúdo para todas as redes sociais", "Cobertura de Eventos",
-          "Assessoria de Imprensa Premium", "Direção de Jornalismo", "Produção de Releases",
-          "Gestão de Imagem", "Planejamento Estratégico de Comunicação", "Atendimento Prioritário"],
-      },
+      { nome: "Essencial" },
+      { nome: "Prime", selo: "Mais contratado" },
+      { nome: "360" },
     ],
   },
 
