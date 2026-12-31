@@ -198,7 +198,7 @@
   100% { text-shadow: none; }
 }
 
-/* Serviços: traço rosa→azul→amarelo embaixo do título, número acende, fundo azulado */
+/* Serviços: traço rosa→azul→amarelo embaixo do título, fundo azulado */
 .servicos-lista h3 { position: relative; }
 .servicos-lista h3::after {
   content: ""; position: absolute; left: 0; bottom: -10px; width: min(100%, 12em); height: 2px; border-radius: 2px;
@@ -207,7 +207,6 @@
 }
 .servicos-lista li:hover h3::after { transform: scaleX(1); }
 .servicos-lista li:hover { background: linear-gradient(90deg, #3f7cff1c, #3f7cff05 60%, transparent); }
-.servicos-lista li:hover::before { color: var(--amarelo, #ffc93c); text-shadow: 0 0 12px #ffc93c88; }
 
 
 /* Sócios: a foto volta suave da inclinação do mouse */
