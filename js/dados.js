@@ -17,31 +17,11 @@ window.AV = {
   },
 
   pacotes: {
+    // Vazios por dentro a pedido do André (31/12/2026), até ele mandar o conteúdo novo: aí é só pôr frase e itens.
     shows: [
-      {
-        nome: "Área VIP", preco: 397, frase: "Para começar com o essencial.",
-        itens: ["Chamada Principal", "Chamada Secundária", "Chamada para Redes Sociais",
-          "Vinheta Personalizada", "Versão de Encerramento", "Produção e edição profissional"],
-      },
-      {
-        nome: "Camarote", preco: 497, frase: "Mais espaço e alcance.", selo: "Mais contratado",
-        base: "Área VIP",
-        itens: ["É Hoje", "É Amanhã", "Parte Cantada", "Chamada de Reforço", "Atualizações rápidas"],
-      },
-      {
-        nome: "Frontstage", preco: 597, frase: "O pacote mais completo.", base: "Camarote",
-        itens: ["Tá Chegando a Hora", "Parte Cantada Premium", "Versões especiais para carro de som",
-          "Gravação com a sua direção presencial, acompanhando locutor e editor",
-          "Mais opções de versões para divulgação"],
-      },
-      {
-        nome: "Open Black Premium", preco: 997, frase: "Para quem quer presença total.", base: "Frontstage",
-        itens: ["Produção Audiovisual Completa", "Vídeo Promocional 15s", "Vídeo Promocional 30s",
-          "Fotografia Profissional", "Motion Graphics", "Materiais para Painéis de LED",
-          "Conteúdo para campanhas", "Designer exclusivo dedicado ao seu show ou evento",
-          "Cobertura de Eventos", "Assessoria de Imprensa Premium", "Direção de Jornalismo",
-          "Produção de Releases", "Atendimento Prioritário"],
-      },
+      { nome: "Área VIP", preco: 397 },
+      { nome: "Camarote", preco: 497, selo: "Mais contratado" },
+      { nome: "Open Black Premium", preco: 997 },
     ],
     publicidade: [
       {

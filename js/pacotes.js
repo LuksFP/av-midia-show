@@ -6,6 +6,7 @@
   const VISIVEIS = 6; // acima disso a lista dobra em "ver mais", pra os ingressos não virarem rolo de papel
 
   const lista = (p) => {
+    if (!p.itens?.length) return "";
     const itens = p.itens.map((t, i) => `<li${i >= VISIVEIS ? ' class="oculto"' : ""}>${esc(t)}</li>`).join("");
     const base = p.base ? `<li class="base">Tudo do ${esc(p.base)}, mais:</li>` : "";
     const resto = p.itens.length - VISIVEIS;
@@ -28,7 +29,7 @@
         <p class="ingresso-preco"><small>R$</small>${p.preco}</p>
       </div>
       <div class="ingresso-corpo">
-        <p class="ingresso-frase">${esc(p.frase)}</p>
+        ${p.frase ? `<p class="ingresso-frase">${esc(p.frase)}</p>` : ""}
         ${lista(p)}
         <a class="botao botao-rosa" data-quero="shows:${i}" href="#" target="_blank" rel="noopener">Quero esse pacote</a>
       </div>

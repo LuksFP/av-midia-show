@@ -1,5 +1,5 @@
 /* Pacotes em fundo claro: a única seção de papel, pra quebrar o preto.
-   Shows viram ingressos (os nomes já são setores: Área VIP, Camarote, Frontstage). */
+   Shows viram ingressos (os nomes já são setores: Área VIP, Camarote). */
 .pacotes { background: var(--papel); color: var(--tinta); }
 .pacotes .cabeca h2 { grid-column: 1 / -1; max-width: 20ch; word-spacing: .12em; text-wrap: balance; }
 .pacotes .cabeca p { grid-column: 1 / -1; color: #5d5962; font-size: clamp(17px, 1.15vw, 24px); }
@@ -93,6 +93,9 @@
   .abas { width: auto; }
   .abas button { flex: 1; padding-inline: 10px; font-size: 14px; }
 }
+/* Shows: três ingressos lado a lado; abaixo de 1000px, um por linha (folga maior: eles deslizam na rolagem) */
+#painel-shows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 999px) { #painel-shows { grid-template-columns: 1fr; gap: 48px; } }
 
 /* ---------- Cupom (popup) ---------- */
 .cupom { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 18px; }
